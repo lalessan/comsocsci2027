@@ -8,10 +8,14 @@ views API. Only the Python standard library is needed:
 
 It is run once by the GitHub Actions workflow "Fetch class 3 data".
 """
-import csv, json, time, urllib.parse, urllib.request
+import csv, json, os, time, urllib.parse, urllib.request
 from pathlib import Path
 
-UA = "comsocsci-course-data/1.0 (teaching material; python-urllib)"
+# Wikimedia asks API clients to identify themselves with a way to contact them, and
+# rate-limits anonymous clients hard. In GitHub Actions this defaults to the repository URL.
+CONTACT = os.environ.get("WIKIMEDIA_CONTACT") or (
+    f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}" if "GITHUB_REPOSITORY" in os.environ else "")
+UA = f"comsocsci-course-data/1.0 (teaching material; {CONTACT}) python-urllib"
 CATEGORY = "Category:2024 films"
 START, END = "2025010100", "2025123100"
 OUT = Path(__file__).resolve().parent.parent / "data" / "films_2024_views_2025.csv"
@@ -28,7 +32,9 @@ def get_json(url, tries=8):
                 return None
             err = f"HTTP {e.code}: {e.read()[:300]!r}"
             if e.code == 429:  # rate limited: wait as asked, then retry
-                time.sleep(float(e.headers.get("Retry-After") or 10) + 2 ** k)
+                wait = float(e.headers.get("Retry-After") or 5)
+                print(f"429, waiting {wait}s", flush=True)
+                time.sleep(wait)
                 continue
         except Exception as e:
             err = repr(e)
@@ -61,7 +67,7 @@ def main():
     views = []
     for i, t in enumerate(titles):   # one request at a time, to stay within the API rate limits
         views.append(views_2025(t))
-        time.sleep(0.15)
+        time.sleep(0.05)
         if i % 250 == 0:
             print(f"{i}/{len(titles)}", flush=True)
     rows = sorted(zip(titles, views), key=lambda r: -r[1])

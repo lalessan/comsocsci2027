@@ -1,0 +1,276 @@
+---
+title: "Activity · Mean and standard deviation of heavy-tailed data"
+subtitle: "Class 3 · interactive exercise, runs in your browser · about 30 minutes"
+echo: false
+---
+
+In the lecture we saw that the $k$-th moment of a power law is infinite when $k \ge \alpha$:
+the mean is infinite for $\alpha \le 1$, the variance for $\alpha \le 2$.
+But any real sample has a finite mean and a finite standard deviation. So what does "infinite" look like in data?
+In this exercise you find out, by drawing larger and larger samples and watching the mean and the standard deviation as you add points.
+
+**Notation (as in the slides).** Power law (Pareto) with $x_m = 1$: $P(X > x) = x^{-\alpha}$ for $x \ge 1$.
+The `powerlaw` package and many papers use $\alpha + 1$ instead.
+
+**What you hand in:** the table from Task 2, your answer to Task 3, and 2–3 sentences for Task 4. Work in pairs.
+
+## Task 1 · Predict (5 min, no computer)
+
+::: {.task-box}
+Before you touch the simulation, fill in this table. For each distribution, as the sample size $N$ grows from 100 to 100,000:
+does the **mean** settle to a value? Does the **standard deviation**? Write *settles* or *keeps moving*, and one line on why.
+
+| Distribution | Mean | Standard deviation |
+|---|---|---|
+| Gaussian, $\mu = 10$, $\sigma = 2$ | | |
+| Power law, $\alpha = 2.5$ | | |
+| Power law, $\alpha = 1.5$ | | |
+| Power law, $\alpha = 0.8$ | | |
+
+Hint: slide "When are the mean and the variance infinite?"
+:::
+
+## The simulation
+
+Each line is one sample (one *seed*), drawn point by point. The plots show the mean and the standard deviation
+of the first $n$ points, as $n$ grows to 100,000. Different seeds give different samples from the same distribution.
+
+```{ojs}
+viewof dist = Inputs.radio(["Gaussian", "Power law", "Log-normal"], {value: "Power law", label: "Distribution"})
+viewof alpha = Inputs.range([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
+viewof nSeeds = Inputs.range([1, 10], {step: 1, value: 5, label: "Number of seeds"})
+viewof firstSeed = Inputs.number({value: 1, label: "First seed", step: 1, min: 1})
+viewof opts = Inputs.checkbox(["Log y-axis", "Show theoretical value"], {label: "Options", value: ["Log y-axis"]})
+```
+
+```{ojs}
+//| label: sim
+NMAX = 100000
+checkpoints = [100, 1000, 10000, 100000]
+gridPoints = {
+  const g = new Set(checkpoints);
+  for (let k = 0; k <= 160; k++) g.add(Math.round(10 * Math.pow(10, 4 * k / 160)));
+  return Array.from(g).filter(n => n >= 10 && n <= NMAX).sort((a, b) => a - b);
+}
+
+function sample(dist, alpha, seed, n) {
+  const rng = d3.randomLcg(seed * 7919 + 17);
+  const x = new Float64Array(n);
+  if (dist === "Gaussian") {
+    const g = d3.randomNormal.source(rng)(10, 2);
+    for (let i = 0; i < n; i++) x[i] = g();
+  } else if (dist === "Power law") {
+    for (let i = 0; i < n; i++) x[i] = Math.pow(1 - rng(), -1 / alpha);   // inverse CCDF, x_m = 1
+  } else {
+    const g = d3.randomLogNormal.source(rng)(0, 1.5);
+    for (let i = 0; i < n; i++) x[i] = g();
+  }
+  return x;
+}
+
+// running mean and (sample) standard deviation, Welford's algorithm, recorded on a log grid
+function running(x, seed, grid) {
+  const out = [];
+  let mean = 0, m2 = 0, j = 0;
+  for (let i = 0; i < x.length; i++) {
+    const n = i + 1, d = x[i] - mean;
+    mean += d / n;
+    m2 += d * (x[i] - mean);
+    if (n === grid[j]) { out.push({seed: `seed ${seed}`, n, mean, std: Math.sqrt(m2 / (n - 1))}); j++; }
+  }
+  return out;
+}
+
+runs = {
+  const rows = [];
+  for (let s = firstSeed; s < firstSeed + nSeeds; s++)
+    rows.push(...running(sample(dist, alpha, s, NMAX), s, gridPoints));
+  return rows;
+}
+
+theory = {
+  if (dist === "Gaussian") return {mean: 10, std: 2};
+  if (dist === "Log-normal") { const s2 = 1.5 ** 2; return {mean: Math.exp(s2 / 2), std: Math.sqrt((Math.exp(s2) - 1) * Math.exp(s2))}; }
+  return {
+    mean: alpha > 1 ? alpha / (alpha - 1) : null,
+    std: alpha > 2 ? Math.sqrt(alpha / ((alpha - 1) ** 2 * (alpha - 2))) : null
+  };
+}
+
+colors = ["#58355E", "#EC0B43", "#0F8B8D", "#EC9A29", "#8A7A8D", "#2E86AB", "#A23B72", "#3B1F2B", "#6A994E", "#BC4749"]
+
+function momentPlot(key, label) {
+  const showTheory = opts.includes("Show theoretical value") && theory[key] !== null;
+  return Plot.plot({
+    width: 340, height: 280, marginLeft: 55,
+    x: {type: "log", label: "sample size n"},
+    y: {type: opts.includes("Log y-axis") ? "log" : "linear", label, grid: true},
+    color: {range: colors},
+    marks: [
+      Plot.line(runs, {x: "n", y: key, stroke: "seed", strokeWidth: 1.5}),
+      showTheory ? Plot.ruleY([theory[key]], {stroke: "black", strokeDasharray: "4,3"}) : null,
+      Plot.ruleX(checkpoints, {stroke: "#ccc"})
+    ]
+  });
+}
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+```{ojs}
+momentPlot("mean", "running mean")
+```
+:::
+::: {.g-col-12 .g-col-md-6}
+```{ojs}
+momentPlot("std", "running standard deviation")
+```
+:::
+:::
+
+```{ojs}
+fmt = v => v >= 1e5 ? v.toExponential(2) : v.toPrecision(4)
+checkpointTable = key => d3.groups(runs.filter(d => checkpoints.includes(d.n)), d => d.seed).map(([seed, r]) => {
+  const row = {seed};
+  for (const d of r) row[`N = ${d.n.toLocaleString("en")}`] = fmt(d[key]);
+  return row;
+})
+md`**Values at N = 100, 1,000, 10,000, 100,000** · ${dist}${dist === "Power law" ? `, α = ${alpha}` : ""}`
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+**Mean**
+
+```{ojs}
+Inputs.table(checkpointTable("mean"), {layout: "auto"})
+```
+:::
+::: {.g-col-12 .g-col-md-6}
+**Standard deviation**
+
+```{ojs}
+Inputs.table(checkpointTable("std"), {layout: "auto"})
+```
+:::
+:::
+
+## Task 2 · Measure (10 min)
+
+::: {.task-box}
+For each of the four distributions in Task 1, use 5 seeds and copy the mean and the standard deviation at
+$N$ = 100, 1,000, 10,000 and 100,000 into a table.
+
+For each distribution and each $N$, look across the five seeds. Do they agree? Does the agreement improve as $N$ grows?
+Compare with your predictions in Task 1: where were you wrong?
+:::
+
+## Task 3 · Find the thresholds (10 min)
+
+::: {.task-box}
+Now move α slowly from 0.5 to 4.
+
+1. Above which value of α does the **mean** settle as $N$ grows? Above which value does the **standard deviation** settle?
+   Compare with the slide "When are the mean and the variance infinite?".
+2. Try α = 2.1 and α = 2.5. The standard deviation is finite for both. Does it look settled at $N$ = 100,000 for both? What does this mean for real datasets, which have a few thousand points?
+3. Switch on *Show theoretical value* and check your answers. Then look at the log-normal: are its mean and standard deviation finite? Does the sample tell you so quickly?
+:::
+
+::: {.callout-tip collapse="true"}
+## Hint: what does "keeps moving" look like?
+When a moment is infinite, the running value does not converge. It drifts upward, with sudden jumps each time
+an extreme value enters the sample, and different seeds disagree more and more as $N$ grows.
+:::
+
+## Task 4 · Real data: attention to the films of 2024 (5 min)
+
+Page views in 2025 of the English Wikipedia articles in *Category:2024 films*, the same data as in the lecture.
+Below, the films are added one at a time, in a random order (the seed sets the order).
+
+```{ojs}
+films = FileAttachment("../data/films_2024_views_2025.csv").csv({typed: true})
+viewsAll = films.map(d => +d.views_2025).filter(v => v > 0)
+viewof filmSeeds = Inputs.range([1, 10], {step: 1, value: 5, label: "Number of random orders"})
+```
+
+```{ojs}
+filmRuns = {
+  const rows = [], n = viewsAll.length;
+  const grid = Array.from(new Set(d3.range(0, 121).map(k => Math.round(10 * Math.pow(n / 10, k / 120))))).filter(v => v <= n);
+  for (let s = 1; s <= filmSeeds; s++) {
+    const x = d3.shuffler(d3.randomLcg(s))(Float64Array.from(viewsAll));
+    const r = running(x, s, grid);
+    // running median on the same grid
+    r.forEach(d => { d.median = d3.median(x.subarray(0, d.n)); });
+    rows.push(...r.map(d => ({...d, seed: `order ${s}`})));
+  }
+  return rows;
+}
+filmStats = {
+  const v = Float64Array.from(viewsAll).sort((a, b) => b - a);
+  const mean = d3.mean(v), top = Math.ceil(v.length / 100);
+  return {
+    n: v.length, mean, median: d3.median(v), std: d3.deviation(v), max: v[0],
+    maxTitle: films.find(d => +d.views_2025 === v[0]).title,
+    top1share: d3.sum(v.subarray(0, top)) / d3.sum(v),
+    belowMean: v.filter(x => x < mean).length / v.length
+  };
+}
+filmPlot = (key, label) => Plot.plot({
+  width: 340, height: 260, marginLeft: 60,
+  x: {type: "log", label: "number of films n"},
+  y: {label, grid: true, tickFormat: "s"},
+  color: {range: colors},
+  marks: [Plot.line(filmRuns, {x: "n", y: key, stroke: "seed", strokeWidth: 1.5})]
+})
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+```{ojs}
+filmPlot("mean", "running mean of views")
+```
+:::
+::: {.g-col-12 .g-col-md-4}
+```{ojs}
+filmPlot("median", "running median of views")
+```
+:::
+::: {.g-col-12 .g-col-md-4}
+```{ojs}
+filmPlot("std", "running std of views")
+```
+:::
+:::
+
+```{ojs}
+md`All ${filmStats.n.toLocaleString("en")} films with at least one view:
+mean **${Math.round(filmStats.mean).toLocaleString("en")}** views,
+median **${Math.round(filmStats.median).toLocaleString("en")}**,
+standard deviation **${Math.round(filmStats.std).toLocaleString("en")}**.
+Most viewed: *${filmStats.maxTitle}*, ${filmStats.max.toLocaleString("en")} views.
+The top 1% of films get **${(100 * filmStats.top1share).toFixed(0)}%** of all views;
+**${(100 * filmStats.belowMean).toFixed(0)}%** of films have fewer views than the mean.`
+```
+
+::: {.task-box}
+1. Which of the three running curves settles first? Which never really does?
+2. Does the behaviour of the films data look more like the Gaussian, or like a power law with α above or below 2?
+3. A journalist writes: *"A 2024 film got, on average, X Wikipedia views in 2025."* Is this a meaningful summary of attention to films? What would you report instead?
+:::
+
+## Hand-in
+
+Submit, as one short document per pair:
+
+1. **The table from Task 2**, with the four distributions, mean and standard deviation at the four values of $N$, five seeds each
+   (or, if you prefer, the range across seeds).
+2. **Task 3:** the two thresholds you found, and one sentence on α = 2.1.
+3. **Task 4:** 2–3 sentences: is "average views per film" meaningful for these data, and why? What would you report instead?
+
+::: {.callout-note collapse="true"}
+## About the simulation
+Power-law samples are drawn by inverse transform sampling: if $U$ is uniform on $(0, 1)$, then $X = U^{-1/\alpha}$ has $P(X > x) = x^{-\alpha}$.
+The Gaussian has $\mu = 10$, $\sigma = 2$; the log-normal has $\log X \sim \mathcal N(0, 1.5^2)$.
+The standard deviation is the sample standard deviation (dividing by $n - 1$). All of it runs in your browser.
+:::

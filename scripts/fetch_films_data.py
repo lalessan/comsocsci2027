@@ -9,7 +9,6 @@ views API. Only the Python standard library is needed:
 It is run once by the GitHub Actions workflow "Fetch class 3 data".
 """
 import csv, json, time, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 UA = "comsocsci-course-data/1.0 (teaching material; python-urllib)"
@@ -18,7 +17,7 @@ START, END = "2025010100", "2025123100"
 OUT = Path(__file__).resolve().parent.parent / "data" / "films_2024_views_2025.csv"
 
 
-def get_json(url, tries=5):
+def get_json(url, tries=8):
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -28,6 +27,9 @@ def get_json(url, tries=5):
             if e.code == 404:
                 return None
             err = f"HTTP {e.code}: {e.read()[:300]!r}"
+            if e.code == 429:  # rate limited: wait as asked, then retry
+                time.sleep(float(e.headers.get("Retry-After") or 10) + 2 ** k)
+                continue
         except Exception as e:
             err = repr(e)
         time.sleep(2 ** k)
@@ -56,8 +58,12 @@ def views_2025(title):
 def main():
     titles = category_members(CATEGORY)
     print(f"{len(titles)} articles in {CATEGORY}")
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        views = list(pool.map(views_2025, titles))
+    views = []
+    for i, t in enumerate(titles):   # one request at a time, to stay within the API rate limits
+        views.append(views_2025(t))
+        time.sleep(0.15)
+        if i % 250 == 0:
+            print(f"{i}/{len(titles)}", flush=True)
     rows = sorted(zip(titles, views), key=lambda r: -r[1])
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as f:

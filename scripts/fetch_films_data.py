@@ -27,10 +27,11 @@ def get_json(url, tries=5):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            time.sleep(2 ** k)
-        except Exception:
-            time.sleep(2 ** k)
-    raise RuntimeError(f"failed: {url}")
+            err = f"HTTP {e.code}: {e.read()[:300]!r}"
+        except Exception as e:
+            err = repr(e)
+        time.sleep(2 ** k)
+    raise RuntimeError(f"failed: {url}\n{err}")
 
 
 def category_members(category):
@@ -55,7 +56,7 @@ def views_2025(title):
 def main():
     titles = category_members(CATEGORY)
     print(f"{len(titles)} articles in {CATEGORY}")
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         views = list(pool.map(views_2025, titles))
     rows = sorted(zip(titles, views), key=lambda r: -r[1])
     OUT.parent.mkdir(exist_ok=True)

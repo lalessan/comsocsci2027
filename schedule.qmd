@@ -1,0 +1,14 @@
+---
+title: "Schedule"
+toc: false
+---
+
+::: {.callout-note}
+Dates and rooms will be added here.
+:::
+
+| Class | Date | Topic | Material |
+|------:|------|-------|----------|
+| 1 | TBA | TBA | |
+| 2 | TBA | TBA | |
+| 3 | TBA | Patterns of collective attention · Heavy-tailed distributions | [Class page](classes/class03.qmd) |

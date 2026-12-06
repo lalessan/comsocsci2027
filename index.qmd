@@ -1,0 +1,25 @@
+---
+title: "Computational Social Science"
+subtitle: "DTU Compute · 2027"
+toc: false
+---
+
+Welcome to the course website. Here you will find the [schedule](schedule.qmd), the material for each class,
+and the in-class activities.
+
+## How the activities work
+
+Each class has hands-on activities. There are two kinds:
+
+- **Interactive exercises** run in your browser. Nothing to install: open the page and follow the tasks.
+- **Coding exercises** are Jupyter notebooks. Open them in Google Colab with the
+  ![](https://colab.research.google.com/assets/colab-badge.svg) button at the top of the page,
+  or download the notebook and run it locally.
+
+Every activity ends with a short **hand-in**, described at the end of the page.
+
+## Classes
+
+| Class | Topic | Activities |
+|------:|-------|------------|
+| 3 | [Patterns of collective attention](classes/class03.qmd) | [Mean and std of heavy-tailed data](activities/class03-mean-std.qmd) · [Plotting and fitting heavy tails](activities/class03-plot-fit.ipynb) |

@@ -1,0 +1,66 @@
+---
+title: "Class 3 · Patterns of collective attention"
+subtitle: "Part A: how attention rises and fades · Part B: heavy-tailed distributions"
+---
+
+When something big happens, millions of people look it up at the same time. Today we look at how society's attention
+to news and topics rises and fades, what research has found, and how to measure it ourselves with Wikipedia page views.
+In part B we meet the statistical tool behind result 1: heavy-tailed distributions.
+
+## Part A · Five empirical results on collective attention
+
+| Result | Studies |
+|--------|---------|
+| **1. Attention is heavy-tailed.** Most stories get little attention; a few get a great deal. | 1, 2 |
+| **2. Attention decays quickly.** Most of a story's attention comes within hours or days. | 1, 3 |
+| **3. The shape of a burst reveals its cause.** Exogenous bursts peak suddenly; endogenous bursts build up and fade symmetrically. | 4, 5 |
+| **4. Attention cycles have accelerated.** Topics now rise and fade faster than a few years ago. | 6 |
+| **5. Collective memory decays in two stages.** A fast drop, then a slow decline over decades. | 7 |
+
+### The seven studies
+
+1. Wu & Huberman (2007). Novelty and collective attention. *PNAS*. Digg votes on ≈ 30,000 front-page stories, 2006.
+2. Ratkiewicz, Fortunato, Flammini, Menczer & Vespignani (2010). Characterizing and modeling the dynamics of online popularity. *Phys. Rev. Lett.* Wikipedia and the Chilean Web, 2001–2010.
+3. Leskovec, Backstrom & Kleinberg (2009). Meme-tracking and the dynamics of the news cycle. *KDD*. ≈ 90 million news articles and blog posts, Aug–Oct 2008.
+4. Crane & Sornette (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS*. Daily views of ≈ 5 million YouTube videos.
+5. Lehmann, Gonçalves, Ramasco & Cattuto (2012). Dynamical classes of collective attention in Twitter. *WWW*. ≈ 130 million tweets, 2008–09.
+6. Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). Accelerating dynamics of collective attention. *Nature Communications*.
+7. Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). The universal decay of collective memory and attention. *Nature Human Behaviour*.
+
+Earlier, survey-based work: McCombs & Shaw (1972), *Public Opinion Quarterly*; Downs (1972), *The Public Interest*.
+
+### Data: Wikipedia page views
+
+Daily, monthly or yearly views of every article in every language edition, from July 2015, free and without an account.
+Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), or query the
+[Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html).
+
+## Part B · Heavy-tailed distributions
+
+Key ideas, with the notation used in the slides and in the activities:
+
+- **CCDF (the tail):** $\bar F(x) = P(X > x) = 1 - F(x)$. $X$ is heavy-tailed if its tail is heavier than that of every exponential.
+- **Power law (Pareto):** $P(X > x) = (x / x_m)^{-\alpha}$ for $x \ge x_m$. The density has slope $-(\alpha+1)$ on log–log axes, the CCDF has slope $-\alpha$.
+- **Infinite moments:** the $k$-th moment is infinite when $k \ge \alpha$. So the mean is infinite for $\alpha \le 1$, and the variance for $\alpha \le 2$.
+- **Log-normal:** $\log X$ is normal. Heavy-tailed, but lighter than a power law; on log–log axes it bends down.
+- **For data analysis:** report the median and quantiles, not the mean and the standard deviation; extremes are part of the data.
+- **Is my data heavy-tailed?** (1) Plot it properly: log binning, or the CCDF. (2) Fit candidate distributions by maximum likelihood and compare them.
+
+::: {.callout-warning}
+## Two conventions for α
+Many papers, and the Python package `powerlaw`, write $p(x) \propto x^{-\alpha}$. Their α is **our α + 1**.
+:::
+
+### Readings
+
+- Newman (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351.
+- Clauset, Shalizi & Newman (2009). Power-law distributions in empirical data. *SIAM Review* 51(4), 661–703.
+- Alstott, Bullmore & Plenz (2014). powerlaw: a Python package for analysis of heavy-tailed distributions. *PLoS ONE* 9(1), e85777.
+- Nair, Wierman & Zwart (2022). *The Fundamentals of Heavy Tails*. Cambridge University Press.
+
+## Activities
+
+1. [**Mean and standard deviation of heavy-tailed data**](../activities/class03-mean-std.qmd): interactive, in the browser. About 30 minutes.
+2. [**Plotting and fitting heavy-tailed data**](../activities/class03-plot-fit.ipynb): coding, in Colab or Jupyter. About 60 minutes.
+
+The data for both: page views in 2025 of the English Wikipedia articles about films released in 2024.

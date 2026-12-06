@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+// Colours from the course slides
+$plum: #58355E;
+$crimson: #EC0B43;
+$teal: #0F8B8D;
+$orange: #EC9A29;
+$primary: $plum;
+$link-color: $teal;
+$navbar-bg: $plum;
+
+/*-- scss:rules --*/
+.task-box {
+  border-left: 4px solid $orange;
+  background: rgba(236, 154, 41, 0.08);
+  padding: 0.6rem 1rem;
+  margin: 1rem 0;
+}

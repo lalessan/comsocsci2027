@@ -5,32 +5,34 @@ subtitle: "Class 3 · Collective attention and heavy-tailed distributions"
 
 ::: {.summary}
 **Today.** When something big happens, millions of people look it up at the same time.
-We look at how society's attention rises and fades, and at five results that research has found.
-Then we meet the statistical tool behind the first of them, heavy-tailed distributions,
-and you test it yourself on the Wikipedia page views of the films of 2024.
+We look at how society's attention rises and fades, collect our own attention data from Wikipedia,
+and meet the statistical tool behind it, heavy-tailed distributions. We end with bursts and fading,
+and you try to predict the Oscars from attention data.
 
 | | | |
 |---|---|---|
-| **Lecture A** | Patterns of collective attention | [45 min]{.timing} |
-| **Lecture B** | Heavy-tailed distributions | [45 min]{.timing} |
-| **Activity 1** | Mean and standard deviation of heavy-tailed data | [30 min]{.timing} |
-| **Activity 2** | Plotting and fitting heavy-tailed data | [60 min]{.timing} |
+| **1 · Lecture** | Patterns of collective attention | [time]{.timing} |
+| **2 · Activity** | Download attention data with the Wikipedia API | [time]{.timing} |
+| **3 · Lecture** | Heavy-tailed distributions | [time]{.timing} |
+| **4 · Activity** | The big jump and infinite moments | [time]{.timing} |
+| **5 · Activity** | Plotting and fitting heavy-tailed data | [time]{.timing} |
+| **6 · Lecture** | Bursts and fading | [time]{.timing} |
+| **7 · Activity** | Predicting the Oscars: bursts and fading | [time]{.timing} |
 
 **By the end of today, you can**
 
 1. name five empirical results on collective attention, and the data behind them
-2. explain why the mean and the standard deviation can mislead for heavy-tailed data
-3. plot a heavy-tailed distribution properly, and fit and compare candidate distributions by maximum likelihood
+2. download page views from the Wikipedia API
+3. explain why the mean and the standard deviation can mislead for heavy-tailed data
+4. plot a heavy-tailed distribution properly, and fit and compare candidate distributions by maximum likelihood
+5. describe how attention bursts and fades, and use it to make a prediction
 :::
 
 ::: {.block .lecture}
-## Part A · Patterns of collective attention
+## 1 · Patterns of collective attention
 
-How attention to news and topics rises and fades, what research has found, and how to measure it with Wikipedia page views.
+How attention to news and topics rises and fades, and five results that research has found.
 
-<!-- To add material, put links in the buttons div, e.g.
-[Slides (PDF)](../slides/class03-A.pdf){.primary} [Recording](https://...)
--->
 *Slides and recording will be posted here after class.*
 :::
 
@@ -46,16 +48,24 @@ How attention to news and topics rises and fades, what research has found, and h
 | **5. Collective memory decays in two stages.** A fast drop, then a slow decline over decades. | 7 |
 
 The seven studies are listed under [Readings](#readings).
+:::
 
-**Data: Wikipedia page views.** Daily, monthly or yearly views of every article in every language edition, from July 2015,
-free and without an account. Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), or query the
+::: {.block .activity}
+## 2 · Download attention data with the Wikipedia API
+
+[in pairs · coding]{.timing}
+
+Daily, monthly or yearly views of every article in every language edition, from July 2015, free and without an account.
+Explore it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), then download page views with the
 [Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html).
+
+*Activity coming soon.*
 :::
 
 ::: {.block .lecture}
-## Part B · Heavy-tailed distributions
+## 3 · Heavy-tailed distributions
 
-What a heavy tail is, why the mean and the variance can be infinite, and how to tell whether your data are heavy-tailed.
+What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to tell whether your data are heavy-tailed.
 
 *Slides and recording will be posted here after class.*
 :::
@@ -66,6 +76,7 @@ What a heavy tail is, why the mean and the variance can be infinite, and how to 
 - **CCDF (the tail):** $\bar F(x) = P(X > x) = 1 - F(x)$. $X$ is heavy-tailed if its tail is heavier than that of every exponential.
 - **Power law (Pareto):** $P(X > x) = (x / x_m)^{-\alpha}$ for $x \ge x_m$. The density has slope $-(\alpha+1)$ on log–log axes, the CCDF has slope $-\alpha$.
 - **Infinite moments:** the $k$-th moment is infinite when $k \ge \alpha$. So the mean is infinite for $\alpha \le 1$, and the variance for $\alpha \le 2$.
+- **The big jump:** a large sum of heavy-tailed values is dominated by its largest term.
 - **Log-normal:** $\log X$ is normal. Heavy-tailed, but lighter than a power law; on log–log axes it bends down.
 - **For data analysis:** report the median and quantiles, not the mean and the standard deviation; extremes are part of the data.
 - **Is my data heavy-tailed?** (1) Plot it properly: log binning, or the CCDF. (2) Fit candidate distributions by maximum likelihood and compare them.
@@ -74,7 +85,7 @@ What a heavy tail is, why the mean and the variance can be infinite, and how to 
 :::
 
 ::: {.block .activity}
-## Activity 1 · Mean and standard deviation of heavy-tailed data
+## 4 · The big jump and infinite moments
 
 [30 min · in pairs · interactive]{.timing}
 
@@ -88,7 +99,7 @@ watch the mean and the standard deviation, find the values of α where they stop
 :::
 
 ::: {.block .activity}
-## Activity 2 · Plotting and fitting heavy-tailed data
+## 5 · Plotting and fitting heavy-tailed data
 
 [60 min · in pairs · coding]{.timing}
 
@@ -99,6 +110,24 @@ Log binning, the CCDF, why a straight line on log–log axes is a biased estimat
 [Open the activity](../activities/class03-plot-fit.ipynb){.primary}
 [Open in Colab](https://colab.research.google.com/github/lalessan/comsocsci2027/blob/main/activities/class03-plot-fit.ipynb)
 :::
+:::
+
+::: {.block .lecture}
+## 6 · Bursts and fading
+
+How attention to a single item rises and decays: exogenous and endogenous bursts, and the two stages of collective memory.
+
+*Slides and recording will be posted here after class.*
+:::
+
+::: {.block .activity}
+## 7 · Predicting the Oscars: bursts and fading
+
+[in pairs · coding]{.timing}
+
+Use the attention to this year's nominated films to predict the Oscars, and look at how their attention bursts and fades.
+
+*Activity coming soon.*
 :::
 
 ::: {.block .readings}

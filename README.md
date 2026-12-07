@@ -14,8 +14,9 @@ Quarto website, published to GitHub Pages by `.github/workflows/publish.yml` on 
 
 ## Adding a class
 
-1. Copy `classes/class03.qmd` to `classes/classNN.qmd` and edit it.
-2. Add it to the navbar and sidebar in `_quarto.yml`, and to `schedule.qmd`.
+1. Copy `templates/_class-template.qmd` to `classes/classNN.qmd` and edit it.
+   A class page is a summary box followed by blocks: `.lecture`, `.activity`, `.notes` ("To read") and `.readings`.
+2. Add it to the Classes menu in `_quarto.yml`, to `schedule.qmd`, and to the list on `index.qmd`.
 
 ## Preview locally
 

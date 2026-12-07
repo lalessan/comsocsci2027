@@ -1,13 +1,41 @@
 ---
-title: "Class 3 · Patterns of collective attention"
-subtitle: "Part A: how attention rises and fades · Part B: heavy-tailed distributions"
+title: "Patterns of collective attention"
+subtitle: "Class 3 · Collective attention and heavy-tailed distributions"
 ---
 
-When something big happens, millions of people look it up at the same time. Today we look at how society's attention
-to news and topics rises and fades, what research has found, and how to measure it ourselves with Wikipedia page views.
-In part B we meet the statistical tool behind result 1: heavy-tailed distributions.
+::: {.summary}
+**Today.** When something big happens, millions of people look it up at the same time.
+We look at how society's attention rises and fades, and at five results that research has found.
+Then we meet the statistical tool behind the first of them, heavy-tailed distributions,
+and you test it yourself on the Wikipedia page views of the films of 2024.
 
-## Part A · Five empirical results on collective attention
+| | | |
+|---|---|---|
+| **Lecture A** | Patterns of collective attention | [45 min]{.timing} |
+| **Lecture B** | Heavy-tailed distributions | [45 min]{.timing} |
+| **Activity 1** | Mean and standard deviation of heavy-tailed data | [30 min]{.timing} |
+| **Activity 2** | Plotting and fitting heavy-tailed data | [60 min]{.timing} |
+
+**By the end of today, you can**
+
+1. name five empirical results on collective attention, and the data behind them
+2. explain why the mean and the standard deviation can mislead for heavy-tailed data
+3. plot a heavy-tailed distribution properly, and fit and compare candidate distributions by maximum likelihood
+:::
+
+::: {.block .lecture}
+## Part A · Patterns of collective attention
+
+How attention to news and topics rises and fades, what research has found, and how to measure it with Wikipedia page views.
+
+<!-- To add material, put links in the buttons div, e.g.
+[Slides (PDF)](../slides/class03-A.pdf){.primary} [Recording](https://...)
+-->
+*Slides and recording will be posted here after class.*
+:::
+
+::: {.block .notes}
+## Five results on collective attention
 
 | Result | Studies |
 |--------|---------|
@@ -17,27 +45,23 @@ In part B we meet the statistical tool behind result 1: heavy-tailed distributio
 | **4. Attention cycles have accelerated.** Topics now rise and fade faster than a few years ago. | 6 |
 | **5. Collective memory decays in two stages.** A fast drop, then a slow decline over decades. | 7 |
 
-### The seven studies
+The seven studies are listed under [Readings](#readings).
 
-1. Wu & Huberman (2007). Novelty and collective attention. *PNAS*. Digg votes on ≈ 30,000 front-page stories, 2006.
-2. Ratkiewicz, Fortunato, Flammini, Menczer & Vespignani (2010). Characterizing and modeling the dynamics of online popularity. *Phys. Rev. Lett.* Wikipedia and the Chilean Web, 2001–2010.
-3. Leskovec, Backstrom & Kleinberg (2009). Meme-tracking and the dynamics of the news cycle. *KDD*. ≈ 90 million news articles and blog posts, Aug–Oct 2008.
-4. Crane & Sornette (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS*. Daily views of ≈ 5 million YouTube videos.
-5. Lehmann, Gonçalves, Ramasco & Cattuto (2012). Dynamical classes of collective attention in Twitter. *WWW*. ≈ 130 million tweets, 2008–09.
-6. Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). Accelerating dynamics of collective attention. *Nature Communications*.
-7. Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). The universal decay of collective memory and attention. *Nature Human Behaviour*.
-
-Earlier, survey-based work: McCombs & Shaw (1972), *Public Opinion Quarterly*; Downs (1972), *The Public Interest*.
-
-### Data: Wikipedia page views
-
-Daily, monthly or yearly views of every article in every language edition, from July 2015, free and without an account.
-Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), or query the
+**Data: Wikipedia page views.** Daily, monthly or yearly views of every article in every language edition, from July 2015,
+free and without an account. Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), or query the
 [Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html).
+:::
 
+::: {.block .lecture}
 ## Part B · Heavy-tailed distributions
 
-Key ideas, with the notation used in the slides and in the activities:
+What a heavy tail is, why the mean and the variance can be infinite, and how to tell whether your data are heavy-tailed.
+
+*Slides and recording will be posted here after class.*
+:::
+
+::: {.block .notes}
+## Key ideas on heavy tails
 
 - **CCDF (the tail):** $\bar F(x) = P(X > x) = 1 - F(x)$. $X$ is heavy-tailed if its tail is heavier than that of every exponential.
 - **Power law (Pareto):** $P(X > x) = (x / x_m)^{-\alpha}$ for $x \ge x_m$. The density has slope $-(\alpha+1)$ on log–log axes, the CCDF has slope $-\alpha$.
@@ -46,21 +70,59 @@ Key ideas, with the notation used in the slides and in the activities:
 - **For data analysis:** report the median and quantiles, not the mean and the standard deviation; extremes are part of the data.
 - **Is my data heavy-tailed?** (1) Plot it properly: log binning, or the CCDF. (2) Fit candidate distributions by maximum likelihood and compare them.
 
-::: {.callout-warning}
-## Two conventions for α
-Many papers, and the Python package `powerlaw`, write $p(x) \propto x^{-\alpha}$. Their α is **our α + 1**.
+**Two conventions for α.** Many papers, and the Python package `powerlaw`, write $p(x) \propto x^{-\alpha}$. Their α is **our α + 1**.
 :::
 
-### Readings
+::: {.block .activity}
+## Activity 1 · Mean and standard deviation of heavy-tailed data
 
-- Newman (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351.
+[30 min · in pairs · interactive]{.timing}
+
+What does an "infinite" mean look like in a finite sample? Draw larger and larger samples from a Gaussian and from power laws,
+watch the mean and the standard deviation, find the values of α where they stop settling, and judge whether
+"average views per film" means anything. Runs in the browser, nothing to install.
+
+::: {.buttons}
+[Open the activity](../activities/class03-mean-std.qmd){.primary}
+:::
+:::
+
+::: {.block .activity}
+## Activity 2 · Plotting and fitting heavy-tailed data
+
+[60 min · in pairs · coding]{.timing}
+
+Log binning, the CCDF, why a straight line on log–log axes is a biased estimator, and maximum likelihood fits with the
+`powerlaw` package. Then: is attention to the films of 2024 a power law or a log-normal? A notebook with blanks to fill in.
+
+::: {.buttons}
+[Open the activity](../activities/class03-plot-fit.ipynb){.primary}
+[Open in Colab](https://colab.research.google.com/github/lalessan/comsocsci2027/blob/main/activities/class03-plot-fit.ipynb)
+:::
+:::
+
+::: {.block .readings}
+## Readings {#readings}
+
+[Mandatory]{.reading-label}
+
+- Newman (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351. Sections 1–3.
+- Wu & Huberman (2007). Novelty and collective attention. *PNAS* 104(45), 17599–17601.
+
+[Optional: the studies from the lecture]{.reading-label}
+
+1. Wu & Huberman (2007), above. Digg votes on ≈ 30,000 front-page stories, 2006.
+2. Ratkiewicz, Fortunato, Flammini, Menczer & Vespignani (2010). Characterizing and modeling the dynamics of online popularity. *Phys. Rev. Lett.*
+3. Leskovec, Backstrom & Kleinberg (2009). Meme-tracking and the dynamics of the news cycle. *KDD*.
+4. Crane & Sornette (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS*.
+5. Lehmann, Gonçalves, Ramasco & Cattuto (2012). Dynamical classes of collective attention in Twitter. *WWW*.
+6. Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). Accelerating dynamics of collective attention. *Nature Communications*.
+7. Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). The universal decay of collective memory and attention. *Nature Human Behaviour*.
+
+[Optional: heavy tails]{.reading-label}
+
 - Clauset, Shalizi & Newman (2009). Power-law distributions in empirical data. *SIAM Review* 51(4), 661–703.
 - Alstott, Bullmore & Plenz (2014). powerlaw: a Python package for analysis of heavy-tailed distributions. *PLoS ONE* 9(1), e85777.
 - Nair, Wierman & Zwart (2022). *The Fundamentals of Heavy Tails*. Cambridge University Press.
-
-## Activities
-
-1. [**Mean and standard deviation of heavy-tailed data**](../activities/class03-mean-std.qmd): interactive, in the browser. About 30 minutes.
-2. [**Plotting and fitting heavy-tailed data**](../activities/class03-plot-fit.ipynb): coding, in Colab or Jupyter. About 60 minutes.
-
-The data for both: page views in 2025 of the English Wikipedia articles about films released in 2024.
+- Earlier, survey-based work on attention: McCombs & Shaw (1972), *Public Opinion Quarterly*; Downs (1972), *The Public Interest*.
+:::

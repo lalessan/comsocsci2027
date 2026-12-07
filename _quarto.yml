@@ -10,10 +10,9 @@ project:
     - "data/*.csv"
 
 website:
-  title: "Computational Social Science 2027"
+  title: "Computational Social Science · 2027"
   site-url: "https://lalessan.github.io/comsocsci2027/"
   repo-url: "https://github.com/lalessan/comsocsci2027"
-  page-navigation: true
   navbar:
     left:
       - href: index.qmd
@@ -23,16 +22,7 @@ website:
       - text: Classes
         menu:
           - href: classes/class03.qmd
-            text: "Class 3 · Collective attention"
-  sidebar:
-    - title: "Classes"
-      style: docked
-      contents:
-        - section: "Class 3 · Collective attention"
-          contents:
-            - classes/class03.qmd
-            - activities/class03-mean-std.qmd
-            - activities/class03-plot-fit.ipynb
+            text: "3 · Patterns of collective attention"
   page-footer:
     left: "Laura Alessandretti · DTU Compute"
     right: "Built with [Quarto](https://quarto.org)"
@@ -42,7 +32,12 @@ format:
     theme:
       - cosmo
       - styles.scss
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap" rel="stylesheet">
     toc: true
+    toc-title: "On this page"
     code-copy: true
 
 execute:

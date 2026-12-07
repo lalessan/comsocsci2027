@@ -1,25 +1,39 @@
 ---
 title: "Computational Social Science"
-subtitle: "DTU Compute · 2027"
+subtitle: "Laura Alessandretti · DTU Compute · 2027"
 toc: false
 ---
 
-Welcome to the course website. Here you will find the [schedule](schedule.qmd), the material for each class,
-and the in-class activities.
+::: {.buttons}
+[Schedule](schedule.qmd){.primary}
+[Latest class: Patterns of collective attention](classes/class03.qmd)
+:::
 
-## How the activities work
+::: {.summary}
+How can we use the digital traces people leave behind to study society? In this course you learn to collect
+large-scale social data, analyse it with the right statistical tools, and model what you find.
+:::
 
-Each class has hands-on activities. There are two kinds:
+## How each class works
 
-- **Interactive exercises** run in your browser. Nothing to install: open the page and follow the tasks.
-- **Coding exercises** are Jupyter notebooks. Open them in Google Colab with the
-  ![](https://colab.research.google.com/assets/colab-badge.svg) button at the top of the page,
-  or download the notebook and run it locally.
+Every class has its own page. It starts with a **summary** of the day, then a sequence of blocks:
 
-Every activity ends with a short **hand-in**, described at the end of the page.
+::: {.block .lecture}
+The lecture, with the slides and the recording for those who could not attend.
+:::
+
+::: {.block .activity}
+Hands-on exercises, done in class in pairs. **Interactive** ones run in your browser; **coding** ones are Jupyter notebooks you can open in Google Colab. Each ends with a short hand-in.
+:::
+
+::: {.block .notes}
+Short texts summarising the key ideas.
+:::
+
+::: {.block .readings}
+What to read before the next class: mandatory, and optional for those who want more.
+:::
 
 ## Classes
 
-| Class | Topic | Activities |
-|------:|-------|------------|
-| 3 | [Patterns of collective attention](classes/class03.qmd) | [Mean and std of heavy-tailed data](activities/class03-mean-std.qmd) · [Plotting and fitting heavy tails](activities/class03-plot-fit.ipynb) |
+<a class="class-card" href="classes/class03.qmd"><span class="num">Class 3</span><span class="name">Patterns of collective attention</span>Collective attention and heavy-tailed distributions</a>

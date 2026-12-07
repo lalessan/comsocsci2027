@@ -1,0 +1,63 @@
+---
+title: "Title of the class"
+subtitle: "Class N · one-line description"
+---
+
+<!-- Copy this file to classes/classNN.qmd, then add it to the Classes menu in _quarto.yml,
+     to schedule.qmd and to the list on index.qmd.
+     Block types: .lecture  .activity  .notes ("To read")  .readings  -->
+
+::: {.summary}
+**Today.** Two or three sentences on what we do today and why.
+
+| | | |
+|---|---|---|
+| **Lecture** | Topic | [45 min]{.timing} |
+| **Activity** | Topic | [30 min]{.timing} |
+
+**By the end of today, you can**
+
+1. ...
+2. ...
+:::
+
+::: {.block .lecture}
+## Lecture title
+
+One or two sentences.
+
+::: {.buttons}
+[Slides (PDF)](../slides/classNN.pdf){.primary}
+[Recording](https://...)
+:::
+:::
+
+::: {.block .notes}
+## Key ideas
+
+Text for students to read, e.g. a summary for those who missed the lecture.
+:::
+
+::: {.block .activity}
+## Activity title
+
+[30 min]{.timing}
+
+What students do, in one or two sentences.
+
+::: {.buttons}
+[Open the activity](../activities/classNN-name.qmd){.primary}
+:::
+:::
+
+::: {.block .readings}
+## Readings
+
+[Mandatory]{.reading-label}
+
+- ...
+
+[Optional]{.reading-label}
+
+- ...
+:::

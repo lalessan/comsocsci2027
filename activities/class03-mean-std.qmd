@@ -4,6 +4,10 @@ subtitle: "Class 3 · interactive exercise, runs in your browser · about 30 min
 echo: false
 ---
 
+::: {.buttons}
+[← Class 3](../classes/class03.qmd)
+:::
+
 In the lecture we saw that the $k$-th moment of a power law is infinite when $k \ge \alpha$:
 the mean is infinite for $\alpha \le 1$, the variance for $\alpha \le 2$.
 But any real sample has a finite mean and a finite standard deviation. So what does "infinite" look like in data?

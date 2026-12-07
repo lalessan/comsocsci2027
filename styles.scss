@@ -1,17 +1,79 @@
 /*-- scss:defaults --*/
-// Colours from the course slides
+// Colours and font from the course slides (same look as the mobility-models site)
 $plum: #58355E;
 $crimson: #EC0B43;
 $teal: #0F8B8D;
 $orange: #EC9A29;
+$lilac: #F3EFF4;
+$muted: #8A7A8D;
+
 $primary: $plum;
-$link-color: $teal;
+$body-color: $plum;
+$headings-color: $plum;
+$link-color: $crimson;
 $navbar-bg: $plum;
+$navbar-fg: #fff;
+$font-family-sans-serif: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
 /*-- scss:rules --*/
-.task-box {
-  border-left: 4px solid $orange;
-  background: rgba(236, 154, 41, 0.08);
-  padding: 0.6rem 1rem;
-  margin: 1rem 0;
+h1, h2, h3, .title { font-weight: 700; }
+.subtitle { color: $muted; }
+.navbar .nav-link.active { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Pill buttons */
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1.6rem; }
+.buttons p { display: contents; }
+.buttons a {
+  display: inline-block; padding: .5rem 1.1rem; border-radius: 999px;
+  text-decoration: none; font-weight: 600; border: 2px solid $plum; color: $plum;
 }
+.buttons a.primary { background: $crimson; border-color: $crimson; color: #fff; }
+.buttons a:hover { opacity: .85; }
+
+.timing { font-size: .85em; color: $muted; font-weight: 400; margin-left: .3rem; }
+
+/* Summary box at the top of a class */
+.summary {
+  background: $lilac; border-radius: 14px; padding: 1.1rem 1.4rem; margin: 1rem 0 1.8rem;
+  font-size: 1.05rem;
+}
+.summary > *:last-child { margin-bottom: 0; }
+
+/* Blocks of a class: lecture, activity, notes, readings */
+.block {
+  --c: #{$plum};
+  position: relative;
+  background: #fff; border: 1px solid rgba($plum, .15); border-left: 6px solid var(--c);
+  border-radius: 14px; padding: 2.2rem 1.4rem 1rem; margin: 1.4rem 0;
+}
+.block::before {
+  position: absolute; top: .8rem; left: 1.4rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #fff; background: var(--c); padding: .15rem .6rem; border-radius: 999px;
+}
+.block h2, .block h3 { margin-top: .4rem; border-bottom: none; }
+.block > *:last-child { margin-bottom: 0; }
+.block .buttons { margin: .8rem 0 .4rem; }
+.block .buttons a { border-color: var(--c); color: var(--c); padding: .35rem .9rem; font-size: .92rem; }
+.block .buttons a.primary { background: var(--c); color: #fff; }
+
+.block.lecture  { --c: #{$plum}; }    .block.lecture::before  { content: "Live lecture"; }
+.block.activity { --c: #{$crimson}; } .block.activity::before { content: "Activity"; }
+.block.notes    { --c: #{$teal}; }    .block.notes::before    { content: "To read"; }
+.block.readings { --c: #{$orange}; }  .block.readings::before { content: "Readings"; }
+
+.reading-label { font-weight: 700; margin: .8rem 0 .3rem; }
+
+/* Task boxes inside activities */
+.task-box { background: $lilac; border-radius: 14px; padding: 1rem 1.3rem; margin: 1rem 0; }
+.task-box > *:last-child { margin-bottom: 0; }
+
+/* Class list on the home page */
+.class-card {
+  display: block; background: $lilac; border-radius: 14px; padding: 1rem 1.3rem; margin: .8rem 0;
+  text-decoration: none; color: $plum;
+}
+.class-card:hover { outline: 2px solid $plum; }
+.class-card .num { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: $crimson; }
+.class-card .name { font-size: 1.2rem; font-weight: 700; display: block; }
+.class-card.upcoming { opacity: .55; pointer-events: none; }

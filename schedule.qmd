@@ -1,14 +1,29 @@
 ---
 title: "Schedule"
+subtitle: "Spring 2027 · DTU 13-week period, 1 February to 12 May"
 toc: false
 ---
 
-::: {.summary}
-Dates and rooms will be added here.
-:::
+Classes are on **Wednesday mornings, 9:00–12:00**. Room: to be announced.
 
-| Class | Date | Topic | |
-|------:|------|-------|---|
-| 1 | TBA | TBA | |
-| 2 | TBA | TBA | |
-| 3 | TBA | Patterns of collective attention · Heavy-tailed distributions | [Class page](classes/class03.qmd) |
+| Week | Date | Class | Topic | |
+|-----:|------|-------|-------|---|
+| 1 | Wed 3 Feb | 1 | What is computational social science? | |
+| 2 | Wed 10 Feb | 2 | Collecting digital traces | |
+| 3 | Wed 17 Feb | 3 | Patterns of collective attention | [Class page](classes/class03.qmd) |
+| 4 | Wed 24 Feb | 4 | Inequality | |
+| 5 | Wed 3 Mar | 5 | **Test 1** (1 hour, classes 1–4), then: Social networks | |
+| 6 | Wed 10 Mar | 6 | Polarisation | |
+| 7 | Wed 17 Mar | 7 | Misinformation | |
+| | Wed 24 Mar | | *Easter holiday, no class* | |
+| 8 | Wed 31 Mar | 8 | Online communities | |
+| 9 | Wed 7 Apr | 9 | Mobility | |
+| 10 | Wed 14 Apr | 10 | **Test 2** (1 hour, classes 5–9), then: Project week 1 | |
+| 11 | Wed 21 Apr | 11 | Project week 2 | |
+| 12 | Wed 28 Apr | 12 | Project week 3 | |
+| 13 | Wed 5 May | | Wrap-up and project questions | |
+| | 13 May – 2 Jun | | **Final exam** (date set by DTU) | |
+
+There is no class on Wednesday 12 May: DTU runs a Friday schedule that day.
+
+Dates from the [DTU academic year calendar](https://student.dtu.dk/en/courses-and-teaching/academic-year).

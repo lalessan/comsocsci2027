@@ -1,63 +1,50 @@
 ---
 title: "Title of the class"
-subtitle: "Class N · one-line description"
+subtitle: "Class N"
 ---
 
-<!-- Copy this file to classes/classNN.qmd, then add it to the Classes menu in _quarto.yml,
-     to schedule.qmd and to the list on index.qmd.
-     Block types: .lecture  .activity  .notes ("To read")  .readings  -->
+<!-- Copy to classes/classNN.qmd; add it to the Classes menu in _quarto.yml, to schedule.qmd and to index.qmd.
+     Two block types: .lecture and .activity. data-time is the label shown above the heading. -->
 
-::: {.summary}
-**Today.** Two or three sentences on what we do today and why.
-
-| | | |
-|---|---|---|
-| **Lecture** | Topic | [45 min]{.timing} |
-| **Activity** | Topic | [30 min]{.timing} |
+Two or three sentences on what we do today and why.
 
 **By the end of today, you can**
 
 1. ...
-2. ...
-:::
 
-::: {.block .lecture}
+| | | |
+|---|---|---|
+| 0:00 | Live lecture: ... | 30 min |
+| 0:30 | Activity: ... | 30 min |
+
+::: {.block .lecture data-time="30 min"}
 ## Lecture title
 
-One or two sentences.
+What the lecture covers, and a few key points for those who missed it.
 
-::: {.buttons}
-[Slides (PDF)](../slides/classNN.pdf){.primary}
-[Recording](https://...)
-:::
+[Slides (PDF)](../slides/classNN.pdf) · [Recording](https://...)
 :::
 
-::: {.block .notes}
-## Key ideas
-
-Text for students to read, e.g. a summary for those who missed the lecture.
-:::
-
-::: {.block .activity}
+::: {.block .activity data-time="30 min · in pairs"}
 ## Activity title
-
-[30 min]{.timing}
 
 What students do, in one or two sentences.
 
-::: {.buttons}
-[Open the activity](../activities/classNN-name.qmd){.primary}
-:::
+[Open the activity →](../activities/classNN-name.qmd){.btn-activity}
 :::
 
-::: {.block .readings}
-## Readings
+## Reading list
 
-[Mandatory]{.reading-label}
+**Before the next class**
 
 - ...
 
-[Optional]{.reading-label}
+**If you want more**
 
+- ...
+
+## Bibliography
+
+::: {.bibliography}
 - ...
 :::

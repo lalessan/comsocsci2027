@@ -4,36 +4,20 @@ subtitle: "Laura Alessandretti · DTU Compute · 2027"
 toc: false
 ---
 
-::: {.buttons}
-[Schedule](schedule.qmd){.primary}
-[Latest class: Patterns of collective attention](classes/class03.qmd)
-:::
-
-::: {.summary}
 How can we use the digital traces people leave behind to study society? In this course you learn to collect
 large-scale social data, analyse it with the right statistical tools, and model what you find.
-:::
 
-## How each class works
+See the [schedule](schedule.qmd) for dates.
 
-Every class has its own page. It starts with a **summary** of the day, then a sequence of blocks:
+## How a class works
 
-::: {.block .lecture}
-The lecture, with the slides and the recording for those who could not attend.
-:::
+Each class has its own page. It starts with what we do that day and a timetable, then alternates two kinds of blocks:
 
-::: {.block .activity}
-Hands-on exercises, done in class in pairs. **Interactive** ones run in your browser; **coding** ones are Jupyter notebooks you can open in Google Colab. Each ends with a short hand-in.
-:::
+- **Live lecture.** Slides and recording are posted on the class page, for those who cannot attend.
+- **Activity.** Hands-on work in class, in pairs or groups. Some run in the browser; others are notebooks you open in Google Colab.
 
-::: {.block .notes}
-Short texts summarising the key ideas.
-:::
-
-::: {.block .readings}
-What to read before the next class: mandatory, and optional for those who want more.
-:::
+Each class page ends with a reading list and a bibliography.
 
 ## Classes
 
-<a class="class-card" href="classes/class03.qmd"><span class="num">Class 3</span><span class="name">Patterns of collective attention</span>Collective attention and heavy-tailed distributions</a>
+<a class="class-card" href="classes/class03.qmd"><span class="num">Class 3</span><span class="name">Patterns of collective attention</span></a>

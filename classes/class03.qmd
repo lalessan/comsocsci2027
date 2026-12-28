@@ -1,148 +1,125 @@
 ---
 title: "Patterns of collective attention"
-subtitle: "Class 3 · Collective attention and heavy-tailed distributions"
+subtitle: "Class 3"
 ---
 
-::: {.summary}
-**Today.** When something big happens, millions of people look it up at the same time.
-We start with five facts about collective attention, then collect our own attention data from Wikipedia.
-Two short method lectures follow the facts: heavy tails (why "average attention" can mislead) and bursts and decay
-(how attention rises and fades). We end by asking whether attention can predict an Oscar.
-
-| Start | | | |
-|---|---|---|---|
-| 0:00 | **Lecture** | Five facts about collective attention | [35 min]{.timing} |
-| 0:35 | **Activity** | Collect the data with the Wikipedia API | [30 min]{.timing} |
-| 1:05 | | *Break* | [10 min]{.timing} |
-| 1:15 | **Lecture** | Method 1: heavy tails and why they matter | [30 min]{.timing} |
-| 1:45 | **Activity** | Infinite moments and the big jump | [30 min]{.timing} |
-| 2:15 | | *Break* | [10 min]{.timing} |
-| 2:25 | **Lecture** | Method 2: bursts and decay | [20 min]{.timing} |
-| 2:45 | **Activity** | Can attention predict an Oscar? | [60 min]{.timing} |
-| 3:45 | | *Debrief* | [15 min]{.timing} |
+When something big happens, millions of people look it up at the same time. Today we start with five facts about
+collective attention and collect our own attention data from Wikipedia. Two short method lectures follow:
+heavy tails, and bursts and decay. We end by asking whether attention can predict an Oscar.
 
 **By the end of today, you can**
 
-1. name five empirical facts about collective attention, and the data behind them
+1. name five facts about collective attention, and the data behind them
 2. download daily page views for a list of articles with the Wikimedia API
-3. explain why the mean and the standard deviation mislead for heavy-tailed data, and what the big jump is
-4. measure a burst (peak, half-life) and tell an exponential decay from a power-law decay
-5. test whether attention predicts an outcome, and say what the test can and cannot show
-:::
+3. explain why the mean and the standard deviation mislead for heavy-tailed data
+4. measure a burst and tell an exponential decay from a power-law decay
+5. test whether attention predicts an outcome
 
-::: {.block .lecture}
+| | | |
+|---|---|---|
+| 0:00 | Live lecture: Five facts about collective attention | 35 min |
+| 0:35 | Activity: Collect the data | 30 min |
+| 1:05 | *Break* | 10 min |
+| 1:15 | Live lecture: Heavy tails | 30 min |
+| 1:45 | Activity: Infinite moments and the big jump | 30 min |
+| 2:15 | *Break* | 10 min |
+| 2:25 | Live lecture: Bursts and decay | 20 min |
+| 2:45 | Activity: Can attention predict an Oscar? | 60 min |
+| 3:45 | *Debrief* | 15 min |
+
+::: {.block .lecture data-time="35 min"}
 ## Five facts about collective attention
 
-How attention to news and topics rises and fades, five results that research has found, and Wikipedia page views as data.
+1. **Attention is heavy-tailed.** Most stories get little attention; a few get a great deal.
+2. **Attention decays quickly.** Most of a story's attention comes within hours or days.
+3. **The shape of a burst reveals its cause.** Outside shocks peak suddenly; bursts that spread by word of mouth build up and fade symmetrically.
+4. **Attention cycles have accelerated.** Topics now rise and fade faster than a few years ago.
+5. **Collective memory decays in two stages.** A fast drop, then a slow decline over decades.
 
-*Slides and recording will be posted here after class.*
+We measure attention with Wikipedia page views: daily views of every article, from July 2015, free to download.
+Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org).
+
+Slides and recording: posted after class.
 :::
 
-::: {.block .notes}
-## Five results on collective attention
+::: {.block .activity data-time="30 min · in groups"}
+## Collect the data
 
-| Result | Studies |
-|--------|---------|
-| **1. Attention is heavy-tailed.** Most stories get little attention; a few get a great deal. | 1, 2 |
-| **2. Attention decays quickly.** Most of a story's attention comes within hours or days. | 1, 3 |
-| **3. The shape of a burst reveals its cause.** Exogenous bursts peak suddenly; endogenous bursts build up and fade symmetrically. | 4, 5 |
-| **4. Attention cycles have accelerated.** Topics now rise and fade faster than a few years ago. | 6 |
-| **5. Collective memory decays in two stages.** A fast drop, then a slow decline over decades. | 7 |
+Use the Wikimedia page views API to download the daily views of the Oscar nominees for Best Picture, Director, Actor and
+Actress, 2016–2025, and load the shared file with the 2025 views of all films of 2024. You use both for the rest of the day.
+If your download is not done by the break, load the ready-made copy.
 
-The seven studies are listed under [Readings](#readings).
+Activity page: coming soon.
 :::
 
-::: {.block .activity}
-## Collect the data with the Wikipedia API
-
-[30 min · in groups · coding]{.timing}
-
-Use the [Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html)
-to download the daily views of every Oscar nominee in the race list (Best Picture, Director, Actor and Actress, 2016–2025),
-and load the shared file with the 2025 views of all films of 2024. You use both datasets for the rest of the day.
-If your download is not done by the break, load the ready-made copy so you are not blocked later.
-
-*Activity coming soon.*
-:::
-
-::: {.block .lecture}
-## Method 1 · Heavy tails and why they matter
+::: {.block .lecture data-time="30 min"}
+## Heavy tails
 
 What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to plot heavy-tailed data.
 
-*Slides and recording will be posted here after class.*
+- A power law has $P(X > x) = (x / x_m)^{-\alpha}$. The mean is infinite for $\alpha \le 1$, the variance for $\alpha \le 2$.
+- A large sum of heavy-tailed values is dominated by its largest term: the big jump.
+- So report the median and quantiles, not the mean and the standard deviation.
+- Plot heavy-tailed data with log binning or the CCDF, on log–log axes.
+
+Slides and recording: posted after class.
 :::
 
-::: {.block .notes}
-## Key ideas on heavy tails
-
-- **CCDF (the tail):** $\bar F(x) = P(X > x) = 1 - F(x)$. $X$ is heavy-tailed if its tail is heavier than that of every exponential.
-- **Power law (Pareto):** $P(X > x) = (x / x_m)^{-\alpha}$ for $x \ge x_m$. The density has slope $-(\alpha+1)$ on log–log axes, the CCDF has slope $-\alpha$.
-- **Infinite moments:** the $k$-th moment is infinite when $k \ge \alpha$. So the mean is infinite for $\alpha \le 1$, and the variance for $\alpha \le 2$.
-- **The big jump:** a large sum of heavy-tailed values is dominated by its largest term.
-- **Log-normal:** $\log X$ is normal. Heavy-tailed, but lighter than a power law; on log–log axes it bends down.
-- **For data analysis:** report the median and quantiles, not the mean and the standard deviation; extremes are part of the data.
-- **Is my data heavy-tailed?** Plot it properly: log binning, or the CCDF on log–log axes. (Fitting comes in a later class.)
-
-**Two conventions for α.** Many papers, and the Python package `powerlaw`, write $p(x) \propto x^{-\alpha}$. Their α is **our α + 1**.
-:::
-
-::: {.block .activity}
+::: {.block .activity data-time="30 min · in pairs"}
 ## Infinite moments and the big jump
 
-[30 min · in pairs · interactive]{.timing}
+What does an "infinite" mean look like in a finite sample? Draw larger and larger samples, watch the mean and the
+standard deviation, find where they stop settling, and decide whether "average views per film" means anything.
+Runs in the browser.
 
-What does an "infinite" mean look like in a finite sample? Draw larger and larger samples from a Gaussian and from power laws,
-watch the mean and the standard deviation, find the values of α where they stop settling, and judge whether
-"average views per film" means anything. Runs in the browser, nothing to install.
-
-::: {.buttons}
-[Open the activity](../activities/class03-mean-std.qmd){.primary}
-:::
+[Open the activity →](../activities/class03-mean-std.qmd){.btn-activity}
 :::
 
-::: {.block .lecture}
-## Method 2 · Bursts and decay
+::: {.block .lecture data-time="20 min"}
+## Bursts and decay
 
-The anatomy of a burst on one Oscar nominee (baseline, peak, peak fraction, half-life); which axes make a decay straight
-(exponential on semi-log axes, power law on log–log axes, a kink for a two-stage decay); and fitting the decay after the peak.
+The anatomy of a burst: baseline, peak, half-life. Which axes make a decay a straight line: an exponential on
+semi-log axes, a power law on log–log axes. And how to fit the decay after the peak.
 
-*Slides and recording will be posted here after class.*
+Slides and recording: posted after class.
 :::
 
-::: {.block .activity}
+::: {.block .activity data-time="60 min · in groups"}
 ## Can attention predict an Oscar?
 
-[60 min · in groups · coding]{.timing}
+Does the most-viewed nominee win? How does attention fade after the ceremony: like an exponential or like a power law?
+You work on the data you collected this morning.
 
-Does the most-viewed nominee win? How does attention fade after the ceremony, and does it fade like an exponential or a power law?
-Where do the Best Picture nominees sit in the tail of the 2024 films? You work on the data you collected this morning.
-
-*Activity coming soon.*
+Activity page: coming soon.
 :::
 
-::: {.block .readings}
-## Readings {#readings}
+## Reading list
 
-[Mandatory]{.reading-label}
+**Before the next class**
 
-- Newman (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351. Sections 1–3.
-- Wu & Huberman (2007). Novelty and collective attention. *PNAS* 104(45), 17599–17601.
+- Newman (2005), sections 1–3.
+- Wu & Huberman (2007).
 
-[Optional: the studies from the lecture]{.reading-label}
+**If you want more**
 
-1. Wu & Huberman (2007), above. Digg votes on ≈ 30,000 front-page stories, 2006.
-2. Ratkiewicz, Fortunato, Flammini, Menczer & Vespignani (2010). Characterizing and modeling the dynamics of online popularity. *Phys. Rev. Lett.*
-3. Leskovec, Backstrom & Kleinberg (2009). Meme-tracking and the dynamics of the news cycle. *KDD*.
-4. Crane & Sornette (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS*.
-5. Lehmann, Gonçalves, Ramasco & Cattuto (2012). Dynamical classes of collective attention in Twitter. *WWW*.
-6. Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). Accelerating dynamics of collective attention. *Nature Communications*.
-7. Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). The universal decay of collective memory and attention. *Nature Human Behaviour*.
+- Candia et al. (2019), on how collective memory decays.
+- Lorenz-Spreen et al. (2019), on accelerating attention cycles.
+- Clauset, Shalizi & Newman (2009), on fitting power laws to data.
 
-[Optional: heavy tails]{.reading-label}
+## Bibliography
 
-- Clauset, Shalizi & Newman (2009). Power-law distributions in empirical data. *SIAM Review* 51(4), 661–703.
-- Alstott, Bullmore & Plenz (2014). powerlaw: a Python package for analysis of heavy-tailed distributions. *PLoS ONE* 9(1), e85777.
-- Nair, Wierman & Zwart (2022). *The Fundamentals of Heavy Tails*. Cambridge University Press.
-- Earlier, survey-based work on attention: McCombs & Shaw (1972), *Public Opinion Quarterly*; Downs (1972), *The Public Interest*.
+::: {.bibliography}
+- Alstott, J., Bullmore, E. & Plenz, D. (2014). powerlaw: a Python package for analysis of heavy-tailed distributions. *PLoS ONE* 9(1), e85777.
+- Candia, C., Jara-Figueroa, C., Rodriguez-Sickert, C., Barabási, A.-L. & Hidalgo, C. A. (2019). The universal decay of collective memory and attention. *Nature Human Behaviour* 3, 82–91.
+- Clauset, A., Shalizi, C. R. & Newman, M. E. J. (2009). Power-law distributions in empirical data. *SIAM Review* 51(4), 661–703.
+- Crane, R. & Sornette, D. (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS* 105(41), 15649–15653.
+- Downs, A. (1972). Up and down with ecology: the "issue-attention cycle". *The Public Interest* 28, 38–50.
+- Lehmann, J., Gonçalves, B., Ramasco, J. J. & Cattuto, C. (2012). Dynamical classes of collective attention in Twitter. *Proceedings of WWW 2012*, 251–260.
+- Leskovec, J., Backstrom, L. & Kleinberg, J. (2009). Meme-tracking and the dynamics of the news cycle. *Proceedings of KDD 2009*, 497–506.
+- Lorenz-Spreen, P., Mønsted, B. M., Hövel, P. & Lehmann, S. (2019). Accelerating dynamics of collective attention. *Nature Communications* 10, 1759.
+- McCombs, M. E. & Shaw, D. L. (1972). The agenda-setting function of mass media. *Public Opinion Quarterly* 36(2), 176–187.
+- Nair, J., Wierman, A. & Zwart, B. (2022). *The Fundamentals of Heavy Tails*. Cambridge University Press.
+- Newman, M. E. J. (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351.
+- Ratkiewicz, J., Fortunato, S., Flammini, A., Menczer, F. & Vespignani, A. (2010). Characterizing and modeling the dynamics of online popularity. *Physical Review Letters* 105, 158701.
+- Wu, F. & Huberman, B. A. (2007). Novelty and collective attention. *PNAS* 104(45), 17599–17601.
 :::

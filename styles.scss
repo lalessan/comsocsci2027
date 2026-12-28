@@ -1,79 +1,55 @@
 /*-- scss:defaults --*/
-// Colours and font from the course slides (same look as the mobility-models site)
+// One font, one text colour, one accent.
 $plum: #58355E;
-$crimson: #EC0B43;
-$teal: #0F8B8D;
-$orange: #EC9A29;
-$lilac: #F3EFF4;
-$muted: #8A7A8D;
+$text: #2b2730;
+$muted: #6f6874;
+$rule: #e6e1e8;
 
 $primary: $plum;
-$body-color: $plum;
+$body-color: $text;
 $headings-color: $plum;
-$link-color: $crimson;
+$link-color: $plum;
 $navbar-bg: $plum;
 $navbar-fg: #fff;
-$font-family-sans-serif: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$font-size-base: 1.05rem;
+$line-height-base: 1.65;
 
 /*-- scss:rules --*/
-h1, h2, h3, .title { font-weight: 700; }
+h1.title { font-weight: 700; }
+h2 { font-weight: 650; font-size: 1.45rem; border-bottom: none; margin-top: 2.4rem; }
 .subtitle { color: $muted; }
+a { text-underline-offset: 3px; }
 .navbar .nav-link.active { text-decoration: underline; text-underline-offset: 6px; }
+table { font-size: .97rem; }
+td:first-child { color: $muted; white-space: nowrap; }
 
-/* Pill buttons */
-.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1.6rem; }
-.buttons p { display: contents; }
-.buttons a {
-  display: inline-block; padding: .5rem 1.1rem; border-radius: 999px;
-  text-decoration: none; font-weight: 600; border: 2px solid $plum; color: $plum;
-}
-.buttons a.primary { background: $crimson; border-color: $crimson; color: #fff; }
-.buttons a:hover { opacity: .85; }
-
-.timing { font-size: .85em; color: $muted; font-weight: 400; margin-left: .3rem; }
-
-/* Summary box at the top of a class */
-.summary {
-  background: $lilac; border-radius: 14px; padding: 1.1rem 1.4rem; margin: 1rem 0 1.8rem;
-  font-size: 1.05rem;
-}
-.summary > *:last-child { margin-bottom: 0; }
-
-/* Blocks of a class: lecture, activity, notes, readings */
-.block {
-  --c: #{$plum};
-  position: relative;
-  background: #fff; border: 1px solid rgba($plum, .15); border-left: 6px solid var(--c);
-  border-radius: 14px; padding: 2.2rem 1.4rem 1rem; margin: 1.4rem 0;
-}
+/* The two block types of a class: live lecture and activity.
+   Same shape; a small label above the heading says which one, and how long. */
+.block { border-top: 1px solid $rule; padding-top: 1.4rem; margin-top: 2.2rem; }
 .block::before {
-  position: absolute; top: .8rem; left: 1.4rem;
-  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: #fff; background: var(--c); padding: .15rem .6rem; border-radius: 999px;
+  display: block; font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: $muted; margin-bottom: .2rem;
 }
-.block h2, .block h3 { margin-top: .4rem; border-bottom: none; }
-.block > *:last-child { margin-bottom: 0; }
-.block .buttons { margin: .8rem 0 .4rem; }
-.block .buttons a { border-color: var(--c); color: var(--c); padding: .35rem .9rem; font-size: .92rem; }
-.block .buttons a.primary { background: var(--c); color: #fff; }
+.block h2 { margin-top: 0; }
+.block.lecture::before  { content: "Live lecture · " attr(data-time); }
+.block.activity::before { content: "Activity · " attr(data-time); color: $plum; }
 
-.block.lecture  { --c: #{$plum}; }    .block.lecture::before  { content: "Live lecture"; }
-.block.activity { --c: #{$crimson}; } .block.activity::before { content: "Activity"; }
-.block.notes    { --c: #{$teal}; }    .block.notes::before    { content: "To read"; }
-.block.readings { --c: #{$orange}; }  .block.readings::before { content: "Readings"; }
+/* the one button style */
+.btn-activity {
+  display: inline-block; margin-top: .4rem; padding: .45rem 1.1rem; border-radius: 6px;
+  background: $plum; color: #fff !important; text-decoration: none; font-weight: 600;
+}
+.btn-activity:hover { opacity: .9; }
 
-.reading-label { font-weight: 700; margin: .8rem 0 .3rem; }
+.bibliography ul { list-style: none; padding-left: 0; font-size: .95rem; }
+.bibliography li { margin-bottom: .5rem; padding-left: 1.5rem; text-indent: -1.5rem; }
 
-/* Task boxes inside activities */
-.task-box { background: $lilac; border-radius: 14px; padding: 1rem 1.3rem; margin: 1rem 0; }
+/* Task boxes inside activity pages */
+.task-box { border-left: 3px solid $plum; padding: .2rem 0 .2rem 1rem; margin: 1.2rem 0; }
 .task-box > *:last-child { margin-bottom: 0; }
 
 /* Class list on the home page */
-.class-card {
-  display: block; background: $lilac; border-radius: 14px; padding: 1rem 1.3rem; margin: .8rem 0;
-  text-decoration: none; color: $plum;
-}
-.class-card:hover { outline: 2px solid $plum; }
-.class-card .num { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: $crimson; }
-.class-card .name { font-size: 1.2rem; font-weight: 700; display: block; }
-.class-card.upcoming { opacity: .55; pointer-events: none; }
+.class-card { display: block; border-top: 1px solid $rule; padding: 1rem 0; text-decoration: none; color: $text; }
+.class-card .num { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $muted; }
+.class-card .name { font-size: 1.2rem; font-weight: 650; color: $plum; display: block; }

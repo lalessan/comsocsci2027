@@ -1,0 +1,49 @@
+---
+title: "Bursts and fading of attention"
+subtitle: "Class 4 · How attention rises and decays, and predicting the Oscars"
+---
+
+::: {.summary}
+**Today.** In Class 3 we saw that attention is heavy-tailed: a few items get most of it.
+Today we look at how attention to a single item rises and fades over time, and use it to predict the Oscars.
+
+| | | |
+|---|---|---|
+| **1 · Lecture** | Bursts and fading | [time]{.timing} |
+| **2 · Activity** | Predicting the Oscars: bursts and fading | [time]{.timing} |
+
+**By the end of today, you can**
+
+1. describe how attention bursts and fades, and tell exogenous from endogenous bursts
+2. use the attention to the nominated films to make a prediction
+:::
+
+::: {.block .lecture}
+## 1 · Bursts and fading
+
+How attention to a single item rises and decays: exogenous and endogenous bursts, accelerating attention cycles,
+and the two stages of collective memory.
+
+*Slides and recording will be posted here after class.*
+:::
+
+::: {.block .activity}
+## 2 · Predicting the Oscars: bursts and fading
+
+[in pairs · coding]{.timing}
+
+Use the attention to this year's nominated films to predict the Oscars, and look at how their attention bursts and fades.
+
+*Activity coming soon.*
+:::
+
+::: {.block .readings}
+## Readings
+
+[Optional: the studies on bursts and fading from Class 3]{.reading-label}
+
+- Crane & Sornette (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS*.
+- Lehmann, Gonçalves, Ramasco & Cattuto (2012). Dynamical classes of collective attention in Twitter. *WWW*.
+- Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). Accelerating dynamics of collective attention. *Nature Communications*.
+- Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). The universal decay of collective memory and attention. *Nature Human Behaviour*.
+:::

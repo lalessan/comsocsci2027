@@ -23,6 +23,8 @@ website:
         menu:
           - href: classes/class03.qmd
             text: "3 · Patterns of collective attention"
+          - href: classes/class04.qmd
+            text: "4 · Bursts and fading of attention"
   page-footer:
     left: "Laura Alessandretti · DTU Compute"
     right: "Built with [Quarto](https://quarto.org)"

@@ -6,18 +6,19 @@ subtitle: "Class 3 · Collective attention and heavy-tailed distributions"
 ::: {.summary}
 **Today.** When something big happens, millions of people look it up at the same time.
 We look at how society's attention rises and fades, collect our own attention data from Wikipedia,
-and meet the statistical tool behind it, heavy-tailed distributions. We end with bursts and fading,
-and you try to predict the Oscars from attention data.
+and meet the statistical tool behind the first result: heavy-tailed distributions.
+Next class continues with how attention bursts and fades.
 
 | | | |
 |---|---|---|
-| **1 · Lecture** | Patterns of collective attention | [time]{.timing} |
-| **2 · Activity** | Download attention data with the Wikipedia API | [time]{.timing} |
-| **3 · Lecture** | Heavy-tailed distributions | [time]{.timing} |
-| **4 · Activity** | The big jump and infinite moments | [time]{.timing} |
-| **5 · Activity** | Plotting and fitting heavy-tailed data | [time]{.timing} |
-| **6 · Lecture** | Bursts and fading | [time]{.timing} |
-| **7 · Activity** | Predicting the Oscars: bursts and fading | [time]{.timing} |
+| **1 · Lecture** | Patterns of collective attention | [35 min]{.timing} |
+| **2 · Activity** | Download attention data with the Wikipedia API | [25 min]{.timing} |
+| | *Break* | [15 min]{.timing} |
+| **3 · Lecture** | Heavy-tailed distributions | [40 min]{.timing} |
+| **4 · Activity** | The big jump and infinite moments | [30 min]{.timing} |
+| | *Break* | [15 min]{.timing} |
+| **5 · Activity** | Plotting and fitting heavy-tailed data | [60 min]{.timing} |
+| | *Wrap-up* | [10 min]{.timing} |
 
 **By the end of today, you can**
 
@@ -25,7 +26,6 @@ and you try to predict the Oscars from attention data.
 2. download page views from the Wikipedia API
 3. explain why the mean and the standard deviation can mislead for heavy-tailed data
 4. plot a heavy-tailed distribution properly, and fit and compare candidate distributions by maximum likelihood
-5. describe how attention bursts and fades, and use it to make a prediction
 :::
 
 ::: {.block .lecture}
@@ -53,7 +53,7 @@ The seven studies are listed under [Readings](#readings).
 ::: {.block .activity}
 ## 2 · Download attention data with the Wikipedia API
 
-[in pairs · coding]{.timing}
+[25 min · in pairs · coding]{.timing}
 
 Daily, monthly or yearly views of every article in every language edition, from July 2015, free and without an account.
 Explore it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), then download page views with the
@@ -110,24 +110,6 @@ Log binning, the CCDF, why a straight line on log–log axes is a biased estimat
 [Open the activity](../activities/class03-plot-fit.ipynb){.primary}
 [Open in Colab](https://colab.research.google.com/github/lalessan/comsocsci2027/blob/main/activities/class03-plot-fit.ipynb)
 :::
-:::
-
-::: {.block .lecture}
-## 6 · Bursts and fading
-
-How attention to a single item rises and decays: exogenous and endogenous bursts, and the two stages of collective memory.
-
-*Slides and recording will be posted here after class.*
-:::
-
-::: {.block .activity}
-## 7 · Predicting the Oscars: bursts and fading
-
-[in pairs · coding]{.timing}
-
-Use the attention to this year's nominated films to predict the Oscars, and look at how their attention bursts and fades.
-
-*Activity coming soon.*
 :::
 
 ::: {.block .readings}

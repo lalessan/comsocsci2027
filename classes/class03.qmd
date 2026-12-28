@@ -5,33 +5,35 @@ subtitle: "Class 3 · Collective attention and heavy-tailed distributions"
 
 ::: {.summary}
 **Today.** When something big happens, millions of people look it up at the same time.
-We look at how society's attention rises and fades, collect our own attention data from Wikipedia,
-and meet the statistical tool behind the first result: heavy-tailed distributions.
-Next class continues with how attention bursts and fades.
+We start with five facts about collective attention, then collect our own attention data from Wikipedia.
+Two short method lectures follow the facts: heavy tails (why "average attention" can mislead) and bursts and decay
+(how attention rises and fades). We end by asking whether attention can predict an Oscar.
 
-| | | |
-|---|---|---|
-| **1 · Lecture** | Patterns of collective attention | [35 min]{.timing} |
-| **2 · Activity** | Download attention data with the Wikipedia API | [25 min]{.timing} |
-| | *Break* | [15 min]{.timing} |
-| **3 · Lecture** | Heavy-tailed distributions | [40 min]{.timing} |
-| **4 · Activity** | The big jump and infinite moments | [30 min]{.timing} |
-| | *Break* | [15 min]{.timing} |
-| **5 · Activity** | Plotting and fitting heavy-tailed data | [60 min]{.timing} |
-| | *Wrap-up* | [10 min]{.timing} |
+| Start | | | |
+|---|---|---|---|
+| 0:00 | **Lecture** | Five facts about collective attention | [35 min]{.timing} |
+| 0:35 | **Activity** | Collect the data with the Wikipedia API | [30 min]{.timing} |
+| 1:05 | | *Break* | [10 min]{.timing} |
+| 1:15 | **Lecture** | Method 1: heavy tails and why they matter | [30 min]{.timing} |
+| 1:45 | **Activity** | Infinite moments and the big jump | [30 min]{.timing} |
+| 2:15 | | *Break* | [10 min]{.timing} |
+| 2:25 | **Lecture** | Method 2: bursts and decay | [20 min]{.timing} |
+| 2:45 | **Activity** | Can attention predict an Oscar? | [60 min]{.timing} |
+| 3:45 | | *Debrief* | [15 min]{.timing} |
 
 **By the end of today, you can**
 
-1. name five empirical results on collective attention, and the data behind them
-2. download page views from the Wikipedia API
-3. explain why the mean and the standard deviation can mislead for heavy-tailed data
-4. plot a heavy-tailed distribution properly, and fit and compare candidate distributions by maximum likelihood
+1. name five empirical facts about collective attention, and the data behind them
+2. download daily page views for a list of articles with the Wikimedia API
+3. explain why the mean and the standard deviation mislead for heavy-tailed data, and what the big jump is
+4. measure a burst (peak, half-life) and tell an exponential decay from a power-law decay
+5. test whether attention predicts an outcome, and say what the test can and cannot show
 :::
 
 ::: {.block .lecture}
-## 1 · Patterns of collective attention
+## Five facts about collective attention
 
-How attention to news and topics rises and fades, and five results that research has found.
+How attention to news and topics rises and fades, five results that research has found, and Wikipedia page views as data.
 
 *Slides and recording will be posted here after class.*
 :::
@@ -51,21 +53,22 @@ The seven studies are listed under [Readings](#readings).
 :::
 
 ::: {.block .activity}
-## 2 · Download attention data with the Wikipedia API
+## Collect the data with the Wikipedia API
 
-[25 min · in pairs · coding]{.timing}
+[30 min · in groups · coding]{.timing}
 
-Daily, monthly or yearly views of every article in every language edition, from July 2015, free and without an account.
-Explore it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org), then download page views with the
-[Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html).
+Use the [Wikimedia page views API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html)
+to download the daily views of every Oscar nominee in the race list (Best Picture, Director, Actor and Actress, 2016–2025),
+and load the shared file with the 2025 views of all films of 2024. You use both datasets for the rest of the day.
+If your download is not done by the break, load the ready-made copy so you are not blocked later.
 
 *Activity coming soon.*
 :::
 
 ::: {.block .lecture}
-## 3 · Heavy-tailed distributions
+## Method 1 · Heavy tails and why they matter
 
-What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to tell whether your data are heavy-tailed.
+What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to plot heavy-tailed data.
 
 *Slides and recording will be posted here after class.*
 :::
@@ -79,13 +82,13 @@ What a heavy tail is, why the mean and the variance can be infinite, the big jum
 - **The big jump:** a large sum of heavy-tailed values is dominated by its largest term.
 - **Log-normal:** $\log X$ is normal. Heavy-tailed, but lighter than a power law; on log–log axes it bends down.
 - **For data analysis:** report the median and quantiles, not the mean and the standard deviation; extremes are part of the data.
-- **Is my data heavy-tailed?** (1) Plot it properly: log binning, or the CCDF. (2) Fit candidate distributions by maximum likelihood and compare them.
+- **Is my data heavy-tailed?** Plot it properly: log binning, or the CCDF on log–log axes. (Fitting comes in a later class.)
 
 **Two conventions for α.** Many papers, and the Python package `powerlaw`, write $p(x) \propto x^{-\alpha}$. Their α is **our α + 1**.
 :::
 
 ::: {.block .activity}
-## 4 · The big jump and infinite moments
+## Infinite moments and the big jump
 
 [30 min · in pairs · interactive]{.timing}
 
@@ -98,18 +101,24 @@ watch the mean and the standard deviation, find the values of α where they stop
 :::
 :::
 
-::: {.block .activity}
-## 5 · Plotting and fitting heavy-tailed data
+::: {.block .lecture}
+## Method 2 · Bursts and decay
 
-[60 min · in pairs · coding]{.timing}
+The anatomy of a burst on one Oscar nominee (baseline, peak, peak fraction, half-life); which axes make a decay straight
+(exponential on semi-log axes, power law on log–log axes, a kink for a two-stage decay); and fitting the decay after the peak.
 
-Log binning, the CCDF, why a straight line on log–log axes is a biased estimator, and maximum likelihood fits with the
-`powerlaw` package. Then: is attention to the films of 2024 a power law or a log-normal? A notebook with blanks to fill in.
-
-::: {.buttons}
-[Open the activity](../activities/class03-plot-fit.ipynb){.primary}
-[Open in Colab](https://colab.research.google.com/github/lalessan/comsocsci2027/blob/main/activities/class03-plot-fit.ipynb)
+*Slides and recording will be posted here after class.*
 :::
+
+::: {.block .activity}
+## Can attention predict an Oscar?
+
+[60 min · in groups · coding]{.timing}
+
+Does the most-viewed nominee win? How does attention fade after the ceremony, and does it fade like an exponential or a power law?
+Where do the Best Picture nominees sit in the tail of the 2024 films? You work on the data you collected this morning.
+
+*Activity coming soon.*
 :::
 
 ::: {.block .readings}

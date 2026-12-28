@@ -37,5 +37,3 @@ What to read before the next class: mandatory, and optional for those who want m
 ## Classes
 
 <a class="class-card" href="classes/class03.qmd"><span class="num">Class 3</span><span class="name">Patterns of collective attention</span>Collective attention and heavy-tailed distributions</a>
-
-<a class="class-card" href="classes/class04.qmd"><span class="num">Class 4</span><span class="name">Bursts and fading of attention</span>How attention rises and decays, and predicting the Oscars</a>

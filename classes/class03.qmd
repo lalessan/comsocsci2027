@@ -3,13 +3,22 @@ title: "Patterns of collective attention"
 subtitle: "Class 3"
 ---
 
-When something big happens, millions of people look it up at the same time. Today we start with five facts about
-collective attention and collect our own attention data from Wikipedia. Two short method lectures follow:
-heavy tails, and bursts and decay. We end by asking whether attention can predict an Oscar.
+**Collective attention** is the attention that a large population gives, together, to items such as news stories,
+topics, people or films: how it is divided among the items, and how it changes over time. Online, we can measure it
+from what people search for, read and share.
+
+Today we cover three things:
+
+1. **Findings.** What research has found about how collective attention works.
+2. **Heavy-tailed distributions.** A method to describe how attention is divided among items.
+3. **Bursts and decay.** A method to describe how attention to a single item rises and fades over time.
+
+The class alternates live lectures and practical activities. In the activities you collect your own attention data
+from Wikipedia and apply each method to it.
 
 **By the end of today, you can**
 
-1. name five facts about collective attention, and the data behind them
+1. describe key findings on how collective attention works, and the data behind them
 2. download daily page views for a list of articles with the Wikimedia API
 3. explain why the mean and the standard deviation mislead for heavy-tailed data
 4. measure a burst and tell an exponential decay from a power-law decay
@@ -17,7 +26,7 @@ heavy tails, and bursts and decay. We end by asking whether attention can predic
 
 | | | |
 |---|---|---|
-| 0:00 | Live lecture: Five facts about collective attention | 35 min |
+| 0:00 | Live lecture: Findings on collective attention | 35 min |
 | 0:35 | Activity: Collect the data | 30 min |
 | 1:05 | *Break* | 10 min |
 | 1:15 | Live lecture: Heavy tails | 30 min |
@@ -27,7 +36,9 @@ heavy tails, and bursts and decay. We end by asking whether attention can predic
 | 2:45 | Activity: Can attention predict an Oscar? (finish at home) | 15 min |
 
 ::: {.block .lecture data-time="35 min"}
-## Five facts about collective attention
+## Findings on collective attention
+
+Five findings from research:
 
 1. **Attention is heavy-tailed.** Most stories get little attention; a few get a great deal.
 2. **Attention decays quickly.** Most of a story's attention comes within hours or days.

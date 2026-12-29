@@ -61,7 +61,6 @@ The recording of the live lecture will be posted here after class.
 
 - McCombs & Shaw (1972). [The agenda-setting function of mass media](https://doi.org/10.1086/267990). *Public Opinion Quarterly*.
 - Downs (1972). [Up and down with ecology: the "issue-attention cycle"](https://fbaum.unc.edu/teaching/articles/Downs_Public_Interest_1972.pdf). *The Public Interest*.
-- Baumgartner et al. (2020). [The Pushshift Reddit dataset](https://doi.org/10.1609/icwsm.v14i1.7347). *ICWSM*.
 
 *The seven studies*
 
@@ -121,11 +120,8 @@ correct. The maximum is 4.
 ::: {.block .lecture data-time="30 min"}
 ### Heavy tails
 
-In the first part we saw that a few stories, hashtags and articles get most of the attention. In this lecture we
-look at the kind of distribution behind that pattern: heavy-tailed distributions. We see what makes a distribution
-heavy-tailed, and meet two common ones, the power law and the log-normal. We then go through three of their
-properties: the mean or the variance can be infinite, there is no typical scale, and a large sum is dominated by
-its largest term (the big jump). Finally, we see what this means for data analysis.
+In the first part we saw that a few pieces of content get most of the attention. In this lecture we
+look at the kind of distribution behind that pattern: heavy-tailed distributions. 
 
 <iframe class="slides" src="../slides/class03-B-heavy-tails.pdf" title="Slides: Heavy tails"></iframe>
 

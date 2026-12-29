@@ -3,18 +3,21 @@ title: "Patterns of collective attention"
 subtitle: "Class 3"
 ---
 
-**Collective attention** is the attention that a large population gives, together, to items such as news stories,
-topics, people or films: how it is divided among the items, and how it changes over time. Online, we can measure it
-from what people search for, read and share.
+Each of us is sometimes drawn to a piece of news or a topic. Computational social scientists ask what happens when we
+add up these choices: how many people pay attention to the same news story, topic or item, and for how long.
+This is **collective attention**. We can study it because it leaves traces: every search, page view or share records
+what someone paid attention to.
 
-Today we cover three things:
+Today has three parts.
 
-1. **Findings.** What research has found about how collective attention works.
-2. **Heavy-tailed distributions.** A method to describe how attention is divided among items.
-3. **Bursts and decay.** A method to describe how attention to a single item rises and fades over time.
+1. **Findings.** What research has found about collective attention.
+2. **Heavy-tailed distributions.** Attention is very unequal: most items get little, and a few get a lot. Data like this
+   often follow a heavy-tailed distribution. We see what these distributions are and what makes them special.
+3. **Bursts and decay.** Attention to a single item often rises suddenly and then fades. We see how to measure a burst,
+   and how to tell different shapes of decay apart.
 
-The class alternates live lectures and practical activities. In the activities you collect your own attention data
-from Wikipedia and apply each method to it.
+The class alternates live lectures and practical activities. In the activities you collect page views from Wikipedia
+and analyse them.
 
 **By the end of today, you can**
 

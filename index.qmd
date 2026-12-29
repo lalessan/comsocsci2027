@@ -14,7 +14,7 @@ See the [schedule](schedule.qmd) for dates.
 Each class has its own page. It starts with what we do that day and a timetable, then alternates two kinds of blocks:
 
 - **Live lecture.** Slides and recording are posted on the class page, for those who cannot attend.
-- **Activity.** Hands-on work in class, in pairs or groups. Some run in the browser; others are notebooks you open in Google Colab.
+- **Activity.** Hands-on work in class, with your group (you keep the same group throughout the course). Some run in the browser; others are notebooks you open in Google Colab.
 
 Each class page ends with a reading list and a bibliography.
 

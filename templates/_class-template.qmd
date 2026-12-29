@@ -25,7 +25,7 @@ What the lecture covers, and a few key points for those who missed it.
 [Slides (PDF)](../slides/classNN.pdf) · [Recording](https://...)
 :::
 
-::: {.block .activity data-time="30 min · in pairs"}
+::: {.block .activity data-time="30 min · in your group"}
 ## Activity title
 
 What students do, in one or two sentences.

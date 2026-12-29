@@ -23,7 +23,7 @@ and analyse them.
 **By the end of today, you can**
 
 1. describe key findings on how collective attention works, and the data behind them
-2. download daily page views for a list of articles with the Wikimedia API
+2. read a burst of attention in data: how fast it fades, and what its shape says about its cause
 3. explain why the mean and the standard deviation mislead for heavy-tailed data
 4. measure a burst and tell an exponential decay from a power-law decay
 5. test whether attention predicts an outcome
@@ -32,7 +32,7 @@ and analyse them.
 |------|------------------------------|------|
 | **0:00–1:05** | **Part 1 · Findings** | |
 | 0:00 | Live lecture: Findings on collective attention | 35 min |
-| 0:35 | Activity: Collect the data | 30 min |
+| 0:35 | Activity: Sketch it, then check it | 30 min |
 | | *Break* | 10 min |
 | **1:15–2:15** | **Part 2 · Heavy-tailed distributions** | |
 | 1:15 | Live lecture: Heavy tails | 30 min |
@@ -58,14 +58,25 @@ over time. We also introduce the data we use today, Wikipedia page views.
 The recording of the live lecture will be posted here after class.
 :::
 
-::: {.block .activity data-time="30 min · in groups"}
-### Collect the data
+::: {.block .activity data-time="30 min · in your group"}
+### Sketch it, then check it
 
-Use the Wikimedia page views API to download the daily views of the Oscar nominees for Best Picture, Director, Actor and
-Actress, 2016–2025, and load the shared file with the 2025 views of all films of 2024. You use both for the rest of the day.
-If your download is not done by the break, load the ready-made copy.
+Work with your group. Pick an event you remember: a news story, a film release, a death, a sports final.
+Before looking anything up, sketch on paper what you expect the daily views of its Wikipedia article to look like.
 
-Activity page: coming soon.
+Then find the real curve on [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and put it next to your sketch.
+Answer three questions about it:
+
+1. **How fast did attention fade?** After how many days were views below half of the peak?
+2. **What shape is the burst?** Did views jump suddenly, or build up before the peak? What does that say about its cause?
+3. **Does attention fade at one speed or two?** Switch to monthly views over all years, on a log scale.
+   After the peak, does the curve fall at one steady rate, or quickly at first and then much more slowly?
+
+Show your two curves to the group next to you. What did you get right, and what surprised you?
+
+*Ideas if you are stuck.* Question 3 works best for events from 2016 to 2019, for example the deaths of
+David Bowie or Prince (2016), the Grenfell Tower fire (2017) or the Notre-Dame de Paris fire (2019).
+For questions 1 and 2, compare a sudden event, such as the death of Pope Francis (2025), with a film release, such as Barbie (2023).
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}
@@ -83,7 +94,7 @@ What a heavy tail is, why the mean and the variance can be infinite, the big jum
 Slides and recording: posted after class.
 :::
 
-::: {.block .activity data-time="30 min · in pairs"}
+::: {.block .activity data-time="30 min · in your group"}
 ### Infinite moments and the big jump
 
 What does an "infinite" mean look like in a finite sample? Draw larger and larger samples, watch the mean and the
@@ -108,7 +119,7 @@ Slides and recording: posted after class.
 ### Can attention predict an Oscar?
 
 Does the most-viewed nominee win? How does attention fade after the ceremony: like an exponential or like a power law?
-You work on the data you collected this morning. Start in class and finish at home.
+You work on page-view data for the Oscar nominees that we provide. Start in class and finish at home.
 
 Before you start: attention has been used to predict outcomes before. Mestyán, Yasseri & Kertész (2013) predicted
 box-office success from Wikipedia activity before a film's release. And the story of Google Flu Trends

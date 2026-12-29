@@ -16,7 +16,7 @@ In this exercise you find out, by drawing larger and larger samples and watching
 **Notation (as in the slides).** Power law (Pareto) with $x_m = 1$: $P(X > x) = x^{-\alpha}$ for $x \ge 1$.
 The `powerlaw` package and many papers use $\alpha + 1$ instead.
 
-**What you hand in:** the table from Task 2, your answer to Task 3, and 2–3 sentences for Task 4. Work in pairs.
+**What you hand in:** the table from Task 2, your answer to Task 3, and 2–3 sentences for Task 4. Work with your group.
 
 ## Task 1 · Predict (5 min, no computer)
 
@@ -265,7 +265,7 @@ The top 1% of films get **${(100 * filmStats.top1share).toFixed(0)}%** of all vi
 
 ## Hand-in
 
-Submit, as one short document per pair:
+Submit, as one short document per group:
 
 1. **The table from Task 2**, with the four distributions, mean and standard deviation at the four values of $N$, five seeds each
    (or, if you prefer, the range across seeds).

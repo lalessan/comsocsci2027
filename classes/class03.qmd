@@ -89,8 +89,13 @@ that come in through other titles of the same article are counted too.
 factor of 2 (between half and double the real value), build-up within 10 percentage points, and the long-term bet
 correct. The maximum is 4.
 
-**4 · Explain.** Show your sketch and the real curve to the group next to you. Where were you furthest off, and why?
-What does the shape of your curve tell you about the cause of the burst?
+**4 · Explain.** Show your sketch and the real curve to the group next to you, and discuss:
+
+- Where were you furthest off, and why?
+- Look at the build-up and the decay around the peak. What do they tell you about how the event reached people?
+  Did everyone hear about it at once from the same source, for example the news or a release date, or did it
+  spread from person to person?
+- In the long term, did views go back to the level they had before day d or stay higher? Why do you think that is?
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}

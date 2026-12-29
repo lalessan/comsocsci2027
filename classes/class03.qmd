@@ -121,14 +121,17 @@ correct. The maximum is 4.
 ::: {.block .lecture data-time="30 min"}
 ### Heavy tails
 
-What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to plot heavy-tailed data.
+In the first part we saw that a few stories, hashtags and articles get most of the attention. In this lecture we
+look at the kind of distribution behind that pattern: heavy-tailed distributions. We see what makes a distribution
+heavy-tailed, and meet two common ones, the power law and the log-normal. We then go through three of their
+properties: the mean or the variance can be infinite, there is no typical scale, and a large sum is dominated by
+its largest term (the big jump). Finally, we see what this means for data analysis and how to plot heavy-tailed data.
 
-- A power law has $P(X > x) = (x / x_m)^{-\alpha}$. The mean is infinite for $\alpha \le 1$, the variance for $\alpha \le 2$.
-- A large sum of heavy-tailed values is dominated by its largest term: the big jump.
-- So report the median and quantiles, not the mean and the standard deviation.
-- Plot heavy-tailed data with log binning or the CCDF, on log–log axes.
+<iframe class="slides" src="../slides/class03-B-heavy-tails.pdf" title="Slides: Heavy tails"></iframe>
 
-Slides and recording: posted after class.
+[Download the slides (PDF)](../slides/class03-B-heavy-tails.pdf)
+
+The recording of the live lecture will be posted here after class.
 :::
 
 ::: {.block .activity data-time="30 min · in your group"}

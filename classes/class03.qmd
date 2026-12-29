@@ -125,7 +125,7 @@ In the first part we saw that a few stories, hashtags and articles get most of t
 look at the kind of distribution behind that pattern: heavy-tailed distributions. We see what makes a distribution
 heavy-tailed, and meet two common ones, the power law and the log-normal. We then go through three of their
 properties: the mean or the variance can be infinite, there is no typical scale, and a large sum is dominated by
-its largest term (the big jump). Finally, we see what this means for data analysis and how to plot heavy-tailed data.
+its largest term (the big jump). Finally, we see what this means for data analysis.
 
 <iframe class="slides" src="../slides/class03-B-heavy-tails.pdf" title="Slides: Heavy tails"></iframe>
 

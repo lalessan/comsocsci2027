@@ -37,7 +37,7 @@ format:
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     toc: true
-    toc-depth: 2
+    toc-depth: 3
     toc-title: "On this page"
     code-copy: true
 

@@ -22,7 +22,8 @@ h2 { font-weight: 650; font-size: 1.45rem; border-bottom: none; margin-top: 2.4r
 a { text-underline-offset: 3px; }
 .navbar .nav-link.active { text-decoration: underline; text-underline-offset: 6px; }
 table { font-size: .97rem; }
-td:first-child { color: $muted; white-space: nowrap; }
+td:first-child { color: $muted; white-space: nowrap; width: 7rem; }
+td strong { color: $plum; }
 
 /* The two block types of a class: live lecture and activity.
    Same shape; a small label above the heading says which one, and how long. */
@@ -31,7 +32,9 @@ td:first-child { color: $muted; white-space: nowrap; }
   display: block; font-size: .78rem; font-weight: 600; letter-spacing: .06em;
   text-transform: uppercase; color: $muted; margin-bottom: .2rem;
 }
-.block h2 { margin-top: 0; }
+.block h2, .block h3 { margin-top: 0; font-weight: 650; font-size: 1.3rem; color: $plum; }
+h2.part { margin-top: 3.5rem !important; padding-bottom: .3rem; border-bottom: 2px solid $plum; font-size: 1.6rem; }
+h2.part + .block { border-top: none; margin-top: 1rem; }
 .block.lecture::before  { content: "Live lecture · " attr(data-time); }
 
 /* Activities stand out: a pale panel, so students can spot where they work */

@@ -29,18 +29,23 @@ and analyse them.
 5. test whether attention predicts an outcome
 
 | | | |
-|---|---|---|
+|------|------------------------------|------|
+| **0:00–1:05** | **Part 1 · Findings** | |
 | 0:00 | Live lecture: Findings on collective attention | 35 min |
 | 0:35 | Activity: Collect the data | 30 min |
-| 1:05 | *Break* | 10 min |
+| | *Break* | 10 min |
+| **1:15–2:15** | **Part 2 · Heavy-tailed distributions** | |
 | 1:15 | Live lecture: Heavy tails | 30 min |
 | 1:45 | Activity: Infinite moments and the big jump | 30 min |
-| 2:15 | *Break* | 10 min |
+| | *Break* | 10 min |
+| **2:25–3:00** | **Part 3 · Bursts and decay** | |
 | 2:25 | Live lecture: Bursts and decay | 20 min |
 | 2:45 | Activity: Can attention predict an Oscar? (finish at home) | 15 min |
 
+## Part 1 · Findings {.part}
+
 ::: {.block .lecture data-time="35 min"}
-## Findings on collective attention
+### Findings on collective attention
 
 Five findings from research:
 
@@ -57,7 +62,7 @@ Slides and recording: posted after class.
 :::
 
 ::: {.block .activity data-time="30 min · in groups"}
-## Collect the data
+### Collect the data
 
 Use the Wikimedia page views API to download the daily views of the Oscar nominees for Best Picture, Director, Actor and
 Actress, 2016–2025, and load the shared file with the 2025 views of all films of 2024. You use both for the rest of the day.
@@ -66,8 +71,10 @@ If your download is not done by the break, load the ready-made copy.
 Activity page: coming soon.
 :::
 
+## Part 2 · Heavy-tailed distributions {.part}
+
 ::: {.block .lecture data-time="30 min"}
-## Heavy tails
+### Heavy tails
 
 What a heavy tail is, why the mean and the variance can be infinite, the big jump, and how to plot heavy-tailed data.
 
@@ -80,7 +87,7 @@ Slides and recording: posted after class.
 :::
 
 ::: {.block .activity data-time="30 min · in pairs"}
-## Infinite moments and the big jump
+### Infinite moments and the big jump
 
 What does an "infinite" mean look like in a finite sample? Draw larger and larger samples, watch the mean and the
 standard deviation, find where they stop settling, and decide whether "average views per film" means anything.
@@ -89,8 +96,10 @@ Runs in the browser.
 [Open the activity →](../activities/class03-mean-std.qmd){.btn-activity}
 :::
 
+## Part 3 · Bursts and decay {.part}
+
 ::: {.block .lecture data-time="20 min"}
-## Bursts and decay
+### Bursts and decay
 
 The anatomy of a burst: baseline, peak, half-life. Which axes make a decay a straight line: an exponential on
 semi-log axes, a power law on log–log axes. And how to fit the decay after the peak.
@@ -99,7 +108,7 @@ Slides and recording: posted after class.
 :::
 
 ::: {.block .activity data-time="start in class · finish at home · in groups"}
-## Can attention predict an Oscar?
+### Can attention predict an Oscar?
 
 Does the most-viewed nominee win? How does attention fade after the ceremony: like an exponential or like a power law?
 You work on the data you collected this morning. Start in class and finish at home.

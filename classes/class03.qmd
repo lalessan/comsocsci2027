@@ -57,16 +57,21 @@ The recording of the live lecture will be posted here after class.
 
 **Papers in the slides**
 
+*Background*
+
 - McCombs & Shaw (1972). [The agenda-setting function of mass media](https://doi.org/10.1086/267990). *Public Opinion Quarterly*.
 - Downs (1972). [Up and down with ecology: the "issue-attention cycle"](https://fbaum.unc.edu/teaching/articles/Downs_Public_Interest_1972.pdf). *The Public Interest*.
 - Baumgartner et al. (2020). [The Pushshift Reddit dataset](https://doi.org/10.1609/icwsm.v14i1.7347). *ICWSM*.
-- Wu & Huberman (2007). [Novelty and collective attention](https://doi.org/10.1073/pnas.0704916104). *PNAS*.
-- Weng, Flammini, Vespignani & Menczer (2012). [Competition among memes in a world with limited attention](https://doi.org/10.1038/srep00335). *Scientific Reports*.
-- Leskovec, Backstrom & Kleinberg (2009). [Meme-tracking and the dynamics of the news cycle](https://doi.org/10.1145/1557019.1557077). *KDD*.
-- Crane & Sornette (2008). [Robust dynamic classes revealed by measuring the response function of a social system](https://doi.org/10.1073/pnas.0803685105). *PNAS*.
-- Lehmann, Gonçalves, Ramasco & Cattuto (2012). [Dynamical classes of collective attention in Twitter](https://arxiv.org/abs/1111.1896). *WWW*.
-- Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). [Accelerating dynamics of collective attention](https://doi.org/10.1038/s41467-019-09311-w). *Nature Communications*.
-- Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). [The universal decay of collective memory and attention](https://doi.org/10.1038/s41562-018-0474-5). *Nature Human Behaviour*.
+
+*The seven studies*
+
+- **Study 1** · Wu & Huberman (2007). [Novelty and collective attention](https://doi.org/10.1073/pnas.0704916104). *PNAS*.
+- **Study 2** · Weng, Flammini, Vespignani & Menczer (2012). [Competition among memes in a world with limited attention](https://doi.org/10.1038/srep00335). *Scientific Reports*.
+- **Study 3** · Leskovec, Backstrom & Kleinberg (2009). [Meme-tracking and the dynamics of the news cycle](https://doi.org/10.1145/1557019.1557077). *KDD*.
+- **Study 4** · Crane & Sornette (2008). [Robust dynamic classes revealed by measuring the response function of a social system](https://doi.org/10.1073/pnas.0803685105). *PNAS*.
+- **Study 5** · Lehmann, Gonçalves, Ramasco & Cattuto (2012). [Dynamical classes of collective attention in Twitter](https://arxiv.org/abs/1111.1896). *WWW*.
+- **Study 6** · Lorenz-Spreen, Mønsted, Hövel & Lehmann (2019). [Accelerating dynamics of collective attention](https://doi.org/10.1038/s41467-019-09311-w). *Nature Communications*.
+- **Study 7** · Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási & Hidalgo (2019). [The universal decay of collective memory and attention](https://doi.org/10.1038/s41562-018-0474-5). *Nature Human Behaviour*.
 :::
 
 ::: {.block .activity data-time="30 min · in your group"}

@@ -144,6 +144,124 @@ The `powerlaw` package and many papers use $\alpha + 1$ instead.
 
 **What you hand in:** the table from Task 2, your answer to Task 3, and 2–3 sentences for Task 4. Work with your group.
 
+#### Step 0 · Population and sample (5 min)
+
+Two words matter in this activity.
+
+- The **population** is the distribution itself: the rule that generates the values. Think of it as all the values you
+  could ever draw. It has a **true mean** and a **true median**. They are fixed numbers, and the true mean can be infinite.
+- A **sample** is the $n$ values you actually drew. Its **sample mean** is $\bar x_n = \frac{1}{n}\sum_{i=1}^n x_i$, and
+  its **sample median** is the middle value. Both are always finite numbers, and they change every time you add a point.
+
+| | Population (the distribution) | Sample (your data) |
+|---|---|---|
+| What it is | the rule that generates values | $n$ values drawn from it |
+| Mean | true mean, may be infinite | sample mean, always finite |
+| Median | true median | middle value of the sample |
+| Changes when you draw more points? | no | yes |
+
+When the true mean is finite, the sample mean gets closer and closer to it as $n$ grows. When it is infinite,
+the sample mean has nothing to get close to. Watch both cases below.
+
+```{ojs}
+viewof pDist = Inputs.radio(["Gaussian", "Power law"], {value: "Gaussian", label: "Population"})
+viewof pAlpha = Inputs.range([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
+viewof pDraw = Inputs.button("Draw a new sample")
+```
+
+```{ojs}
+P_N = 1000
+pSample = { pDraw; return sample(pDist, pAlpha, 1000 + pDraw, P_N); }
+pTrue = pDist === "Gaussian" ? {mean: 10, median: 10}
+  : {mean: pAlpha > 1 ? pAlpha / (pAlpha - 1) : Infinity, median: Math.pow(2, 1 / pAlpha)}
+// how many points have been drawn so far: one at a time at first, then faster
+pN = {
+  pSample;
+  let n = 1;
+  while (true) {
+    yield n;
+    if (n >= P_N) return;
+    await Promises.delay(n < 20 ? 400 : 40);
+    n = n < 20 ? n + 1 : Math.min(P_N, n + Math.ceil(n / 40));
+  }
+}
+pRun = {
+  const out = []; let s = 0;
+  for (let i = 0; i < pN; i++) {
+    s += pSample[i];
+    out.push({n: i + 1, value: s / (i + 1), what: "sample mean"});
+    if (i < 300 || (i + 1) % 10 === 0) out.push({n: i + 1, value: d3.median(pSample.subarray(0, i + 1)), what: "sample median"});
+  }
+  return out;
+}
+```
+
+```{ojs}
+{
+  const xs = pSample.subarray(0, pN), last = xs[pN - 1];
+  const sMean = d3.mean(xs), sMed = d3.median(xs);
+  const isG = pDist === "Gaussian";
+  const xMax = isG ? 18 : Math.max(50, d3.max(xs) * 1.3);
+  const grid = isG ? d3.range(2, 18.01, 0.05) : d3.range(0, Math.log10(xMax) + 0.001, 0.01).map(e => 10 ** e);
+  const pdf = isG ? grid.map(x => ({x, y: Math.exp(-((x - 10) ** 2) / 8) / Math.sqrt(8 * Math.PI)}))
+                  : grid.map(x => ({x, y: pAlpha * x ** (-pAlpha - 1)}));
+  const yMax = d3.max(pdf, d => d.y);
+  const rng = d3.randomLcg(7);
+  const dots = Array.from(xs, (x, i) => ({x, y: -yMax * (0.15 + 0.7 * rng()), last: i === pN - 1}));
+  const ok = x => isFinite(x) && x <= xMax;
+  const trueL = [{x: pTrue.mean, c: "#58355E"}, {x: pTrue.median, c: "#0F8B8D"}].filter(d => ok(d.x));
+  const sampL = [{x: sMean, c: "#58355E"}, {x: sMed, c: "#0F8B8D"}].filter(d => ok(d.x));
+  return Plot.plot({
+    width: 720, height: 330, marginLeft: 20, marginRight: 20,
+    x: {type: isG ? "linear" : "log", domain: [isG ? 2 : 1, xMax], label: "value x" + (isG ? "" : " (log scale)")},
+    y: {domain: [-yMax, yMax * 1.1], axis: null},
+    marks: [
+      Plot.areaY(pdf, {x: "x", y: "y", fill: "#58355E", fillOpacity: 0.12}),
+      Plot.line(pdf, {x: "x", y: "y", stroke: "#58355E"}),
+      Plot.text(["population: the true distribution"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
+      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "bottom-right", dy: -4, fill: "#6f6874", fontSize: 13}),
+      Plot.ruleY([0], {stroke: "#bbb"}),
+      Plot.dot(dots, {x: "x", y: "y", r: d => d.last ? 6 : 2.5, fill: d => d.last ? "#EC0B43" : "#58355E", fillOpacity: d => d.last ? 1 : 0.45}),
+      Plot.ruleX(trueL, {x: "x", stroke: "c", strokeWidth: 2, strokeDasharray: "6,4", y1: 0, y2: yMax * 1.1}),
+      Plot.ruleX(sampL, {x: "x", stroke: "c", strokeWidth: 2.5, y1: -yMax, y2: 0})
+    ]
+  });
+}
+```
+
+```{ojs}
+md`<span style="color:#58355E">**- - -** true mean</span> &nbsp; <span style="color:#0F8B8D">**- - -** true median</span> &nbsp; (above the line: population) &nbsp;·&nbsp; <span style="color:#58355E">**———** sample mean</span> &nbsp; <span style="color:#0F8B8D">**———** sample median</span> &nbsp; (below: sample)
+
+**n = ${pN}** · newest point (red): ${pSample[pN - 1].toFixed(2)} ·
+sample mean **${d3.mean(pSample.subarray(0, pN)).toFixed(2)}** (true mean ${isFinite(pTrue.mean) ? pTrue.mean.toFixed(2) : "∞"}) ·
+sample median **${d3.median(pSample.subarray(0, pN)).toFixed(2)}** (true median ${pTrue.median.toFixed(2)})`
+```
+
+```{ojs}
+Plot.plot({
+  width: 720, height: 240, marginLeft: 50,
+  x: {domain: [1, P_N], label: "n: number of points drawn so far →"},
+  y: {label: "↑ value", grid: true, type: pDist === "Gaussian" ? "linear" : "log"},
+  color: {domain: ["sample mean", "sample median"], range: ["#58355E", "#0F8B8D"], legend: true},
+  marks: [
+    Plot.line(pRun, {x: "n", y: "value", stroke: "what", strokeWidth: 2}),
+    isFinite(pTrue.mean) ? Plot.ruleY([pTrue.mean], {stroke: "#58355E", strokeDasharray: "5,4"}) : null,
+    Plot.ruleY([pTrue.median], {stroke: "#0F8B8D", strokeDasharray: "5,4"}),
+    Plot.dot(pRun.filter(d => d.n === pN), {x: "n", y: "value", fill: "what", r: 4})
+  ]
+})
+```
+
+The top plot shows the population (the curve) and your sample (the dots, newest in red). The bottom plot records the
+sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
+Dashed lines are the true values.
+
+::: {.task-box}
+1. With the **Gaussian**, press *Draw a new sample* a few times. How fast do the sample mean and median approach the true values?
+2. Switch to the **power law** with α = 1.5, then α = 0.8. What happens to the sample mean each time a very large point arrives? And to the median?
+3. For α = 0.8 the true mean is infinite. What does the sample mean do as $n$ grows?
+:::
+
 #### Task 1 · Predict (5 min, no computer)
 
 ::: {.task-box}
@@ -162,8 +280,16 @@ Hint: slide "When are the mean and the variance infinite?"
 
 #### The simulation
 
-Each line is one sample (one *seed*), drawn point by point. The plots show the mean and the standard deviation
-of the first $n$ points, as $n$ grows to 100,000. Different seeds give different samples from the same distribution.
+This is the bottom plot of Step 0, scaled up. Each line is again one sample growing point by point, now up to
+100,000 points, and you see several samples at once (one per *seed*, the starting point of the random numbers).
+The left plot is the running sample mean, the right one the running sample standard deviation.
+
+Two things to note when reading these plots:
+
+- **The x-axis is n, the number of points drawn so far,** not the values themselves. Reading a line from left to right
+  means watching one sample grow.
+- **The x-axis is logarithmic:** 10, 100, 1,000, … are equally spaced. Without it, the first 1,000 points would be
+  squeezed into the left edge.
 
 ```{ojs}
 viewof dist = Inputs.radio(["Gaussian", "Power law", "Log-normal"], {value: "Power law", label: "Distribution"})

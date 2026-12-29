@@ -63,3 +63,6 @@ h2.part + .block { border-top: none; margin-top: 1rem; }
 .class-card { display: block; border-top: 1px solid $rule; padding: 1rem 0; text-decoration: none; color: $text; }
 .class-card .num { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $muted; }
 .class-card .name { font-size: 1.2rem; font-weight: 650; color: $plum; display: block; }
+
+/* Embedded slides */
+iframe.slides { width: 100%; aspect-ratio: 16 / 10; border: 1px solid $rule; border-radius: 6px; margin: .6rem 0 .3rem; }

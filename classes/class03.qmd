@@ -47,18 +47,15 @@ and analyse them.
 ::: {.block .lecture data-time="35 min"}
 ### Findings on collective attention
 
-Five findings from research:
+In this lecture we look at what research has found about collective attention. We go through five key findings from
+studies of news sites, social media and Wikipedia: how attention is shared among stories, and how it rises and fades
+over time. We also introduce the data we use today, Wikipedia page views.
 
-1. **Attention is heavy-tailed.** Most stories get little attention; a few get a great deal.
-2. **Attention decays quickly.** Most of a story's attention comes within hours or days.
-3. **The shape of a burst reveals its cause.** Outside shocks peak suddenly; bursts that spread by word of mouth build up and fade symmetrically.
-4. **Attention cycles have accelerated.** Topics now rise and fade faster than a few years ago.
-5. **Collective memory decays in two stages.** A fast drop, then a slow decline over decades.
+<iframe class="slides" src="../slides/class03-A-findings.pdf" title="Slides: Findings on collective attention"></iframe>
 
-We measure attention with Wikipedia page views: daily views of every article, from July 2015, free to download.
-Try it at [pageviews.wmcloud.org](https://pageviews.wmcloud.org).
+[Download the slides (PDF)](../slides/class03-A-findings.pdf)
 
-Slides and recording: posted after class.
+The recording of the live lecture will be posted here after class.
 :::
 
 ::: {.block .activity data-time="30 min · in groups"}

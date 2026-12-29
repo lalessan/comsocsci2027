@@ -8,6 +8,7 @@ project:
     - "activities/*.ipynb"
   resources:
     - "data/*.csv"
+    - "slides/*.pdf"
 
 website:
   title: "Computational Social Science · 2027"

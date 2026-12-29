@@ -110,6 +110,10 @@ Slides and recording: posted after class.
 Does the most-viewed nominee win? How does attention fade after the ceremony: like an exponential or like a power law?
 You work on the data you collected this morning. Start in class and finish at home.
 
+Before you start: attention has been used to predict outcomes before. Mestyán, Yasseri & Kertész (2013) predicted
+box-office success from Wikipedia activity before a film's release. And the story of Google Flu Trends
+(Lazer et al. 2014) shows how such predictions can fail.
+
 Activity page: coming soon.
 :::
 
@@ -135,11 +139,13 @@ Activity page: coming soon.
 - Crane, R. & Sornette, D. (2008). Robust dynamic classes revealed by measuring the response function of a social system. *PNAS* 105(41), 15649–15653.
 - Downs, A. (1972). Up and down with ecology: the "issue-attention cycle". *The Public Interest* 28, 38–50.
 - Lehmann, J., Gonçalves, B., Ramasco, J. J. & Cattuto, C. (2012). Dynamical classes of collective attention in Twitter. *Proceedings of WWW 2012*, 251–260.
+- Lazer, D., Kennedy, R., King, G. & Vespignani, A. (2014). The parable of Google Flu: traps in big data analysis. *Science* 343(6176), 1203–1205.
 - Leskovec, J., Backstrom, L. & Kleinberg, J. (2009). Meme-tracking and the dynamics of the news cycle. *Proceedings of KDD 2009*, 497–506.
 - Lorenz-Spreen, P., Mønsted, B. M., Hövel, P. & Lehmann, S. (2019). Accelerating dynamics of collective attention. *Nature Communications* 10, 1759.
 - McCombs, M. E. & Shaw, D. L. (1972). The agenda-setting function of mass media. *Public Opinion Quarterly* 36(2), 176–187.
+- Mestyán, M., Yasseri, T. & Kertész, J. (2013). Early prediction of movie box office success based on Wikipedia activity big data. *PLoS ONE* 8(8), e71226.
 - Nair, J., Wierman, A. & Zwart, B. (2022). *The Fundamentals of Heavy Tails*. Cambridge University Press.
 - Newman, M. E. J. (2005). Power laws, Pareto distributions and Zipf's law. *Contemporary Physics* 46(5), 323–351.
-- Ratkiewicz, J., Fortunato, S., Flammini, A., Menczer, F. & Vespignani, A. (2010). Characterizing and modeling the dynamics of online popularity. *Physical Review Letters* 105, 158701.
+- Weng, L., Flammini, A., Vespignani, A. & Menczer, F. (2012). Competition among memes in a world with limited attention. *Scientific Reports* 2, 335.
 - Wu, F. & Huberman, B. A. (2007). Novelty and collective attention. *PNAS* 104(45), 17599–17601.
 :::

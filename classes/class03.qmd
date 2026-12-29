@@ -59,7 +59,7 @@ The recording of the live lecture will be posted here after class.
 ::: {.block .activity data-time="30 min · in your group"}
 ### Sketch it, then check it
 
-Work with your group. Pick an event you remember, such as a news story, a film release, a death, a sports final.
+Work with your group. Pick an event you remember, such as a piece of news, a film release, a death, a sports final.
 Before looking anything up, sketch on paper what you expect the daily views of its Wikipedia article to look like.
 
 Then find the real curve on [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and compare it with your sketch.

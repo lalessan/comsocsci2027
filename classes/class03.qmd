@@ -12,13 +12,11 @@ Web search, page views and social media posts record what people paid attention 
 Today has three parts.
 
 1. **Findings.** What research has found about collective attention.
-2. **Heavy-tailed distributions.** Attention is very unequal: most items get little, and a few get a lot. Data like this
-   often follow a heavy-tailed distribution. We see what these distributions are and what makes them special.
+2. **Heavy-tailed distributions.** Attention is unequal: most items get little, and a few get a lot. Data like this
+   often follow a heavy-tailed distribution. We see how these distributions look like.
 3. **Bursts and decay.** Attention to a single piece of content often rises and fades fast. We see how to measure a burst,
    and how to tell different shapes of decay apart.
 
-The class alternates live lectures and practical activities. In the activities you collect page views from Wikipedia
-and analyse them.
 
 **By the end of today, you can**
 
@@ -48,7 +46,7 @@ and analyse them.
 ### Findings on collective attention
 
 In this lecture we look at what research has found about collective attention. We go through five key findings from
-studies of news sites, social media and Wikipedia: how attention is shared among stories, and how it rises and fades
+studies of news, social media and Wikipedia: how attention is shared among stories, and how it rises and fades
 over time. We also introduce the data we use today, Wikipedia page views.
 
 <iframe class="slides" src="../slides/class03-A-findings.pdf" title="Slides: Findings on collective attention"></iframe>
@@ -61,10 +59,10 @@ The recording of the live lecture will be posted here after class.
 ::: {.block .activity data-time="30 min · in your group"}
 ### Sketch it, then check it
 
-Work with your group. Pick an event you remember: a news story, a film release, a death, a sports final.
+Work with your group. Pick an event you remember, such as a news story, a film release, a death, a sports final.
 Before looking anything up, sketch on paper what you expect the daily views of its Wikipedia article to look like.
 
-Then find the real curve on [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and put it next to your sketch.
+Then find the real curve on [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and compare it with your sketch.
 Answer three questions about it:
 
 1. **How fast did attention fade?** After how many days were views below half of the peak?
@@ -74,9 +72,7 @@ Answer three questions about it:
 
 Show your two curves to the group next to you. What did you get right, and what surprised you?
 
-*Ideas if you are stuck.* Question 3 works best for events from 2016 to 2019, for example the deaths of
-David Bowie or Prince (2016), the Grenfell Tower fire (2017) or the Notre-Dame de Paris fire (2019).
-For questions 1 and 2, compare a sudden event, such as the death of Pope Francis (2025), with a film release, such as Barbie (2023).
+*Ideas if you are stuck.* Question 3 works best for events from 2016 to 2019.
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}

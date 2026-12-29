@@ -30,7 +30,7 @@ Today has three parts.
 |------|------------------------------|------|
 | **0:00–1:05** | **Part 1 · Findings** | |
 | 0:00 | Live lecture: Findings on collective attention | 35 min |
-| 0:35 | Activity: Sketch it, then check it | 30 min |
+| 0:35 | Activity: Predict a burst of attention | 30 min |
 | | *Break* | 10 min |
 | **1:15–2:15** | **Part 2 · Heavy-tailed distributions** | |
 | 1:15 | Live lecture: Heavy tails | 30 min |
@@ -57,28 +57,40 @@ The recording of the live lecture will be posted here after class.
 :::
 
 ::: {.block .activity data-time="30 min · in your group"}
-### Sketch it, then check it
+### Predict a burst of attention
 
-Work with your group. Pick an event you remember, such as a piece of news, a film release, a death, a sports final.
+Work with your group. Pick an event, such as a piece of news, a film release, a death, a sports final.
+It must have happened after July 2015, when the page-view data start. If you also want to see long-term trends,
+pick an event from the first years, 2016 to 2019. Find the date it happened (look it up if you don't remember it):
+this is **day d**.
 
-**1 · Bet.** Before looking anything up, sketch on paper what you expect the daily views of its Wikipedia article
-to look like, and write down four bets:
+**1 · Bet.** Before looking at any page views, sketch on paper what you expect the daily views of its Wikipedia
+article to look like, from 15 days before day d to 15 days after. Then write down four bets:
 
-- **Peak.** How many views on the busiest day?
-- **Half-life.** How many days after the peak until views fall below half of the peak?
-- **Build-up.** Of the views in the 30 days around the peak, what share came *before* the peak?
-- **Two speeds?** On monthly views over all years (log scale), does attention fall at one steady rate,
-  or fast at first and then much more slowly?
+- **Peak.** The peak is the day with the most views. Which day is it (d, d+1, …), and how many views does it get?
+- **Half-life.** How many days after the peak until daily views first drop below half of the peak views?
+- **Build-up.** Of all the views in those 30 days, what share comes before day d?
+- **Long term.** After the spike has died down, do monthly views go back to the level they had before day d,
+  or stay higher and decline only slowly over the years?
 
-**2 · Check.** Find the real curve on [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and measure the same four things.
+**2 · Check.** Open [pageviews.wmcloud.org](https://pageviews.wmcloud.org) and type the article's title.
+In the options panel, leave **Platform** on *All* and **Agent** on *User*, which leaves out bots. Set **Project** to
+the Wikipedia language your article is in (for example en.wikipedia.org), and tick **Include redirects**, so views
+that come in through other titles of the same article are counted too.
 
-**3 · Score.** For the peak and the half-life, count how many times you were off: betting 20,000 views when the real
-peak was 80,000 is off by 4×. For the build-up, count percentage points. A right answer on the last bet earns a bonus.
+- With **Date type** *Daily*, set the dates from 15 days before day d to 15 days after. Read off the peak and the
+  half-life.
+- For the build-up, note the total views shown for these 30 days. Then change the end date to the day before day d
+  and note the new total. Divide the second total by the first.
+- For the long term, set **Date type** to *Monthly*, choose the longest date range, and switch the chart to a
+  logarithmic scale. Compare the months before day d with the years after.
 
-**4 · Explain.** Share your scores with the group next to you. Where were you furthest off, and why?
-What does your build-up tell you about the cause of the burst?
+**3 · Score.** Give yourselves one point for each bet you got roughly right: peak views and half-life within a
+factor of 2 (between half and double the real value), build-up within 10 percentage points, and the long-term bet
+correct. The maximum is 4.
 
-*Ideas if you are stuck.* The last bet works best for events from 2016 to 2019.
+**4 · Explain.** Show your sketch and the real curve to the group next to you. Where were you furthest off, and why?
+What does the shape of your curve tell you about the cause of the burst?
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}

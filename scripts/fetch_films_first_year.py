@@ -55,23 +55,65 @@ def category_members_with_qid(category):
         params.update(d["continue"])
 
 
+def _dates_from_entities(d, out):
+    for q, e in (d or {}).get("entities", {}).items():
+        dates = []
+        for c in e.get("claims", {}).get("P577", []):
+            v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+            if not v or v.get("precision", 0) < 10:
+                continue
+            y, m, day = v["time"][1:11].split("-")
+            dates.append(dt.date(int(y), int(m), max(int(day), 1)))
+        if dates:
+            out[q] = min(dates)
+
+
 def release_dates(qids):
-    """Wikidata id -> earliest P577 date with month or day precision."""
+    """Wikidata id -> earliest P577 date with month or day precision.
+    A batch fails as a whole if one id is invalid, so failed batches are retried one id at a time."""
     out, qids = {}, [q for q in qids if q]
+    base = "https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims&format=json&ids="
     for i in range(0, len(qids), 50):
-        url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&props=claims&format=json&ids="
-               + "|".join(qids[i:i + 50]))
-        d = get_json(url)
-        for q, e in d.get("entities", {}).items():
-            dates = []
-            for c in e.get("claims", {}).get("P577", []):
-                v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
-                if not v or v.get("precision", 0) < 10:
-                    continue
-                y, m, day = v["time"][1:11].split("-")
-                dates.append(dt.date(int(y), int(m), max(int(day), 1)))
+        batch = qids[i:i + 50]
+        d = get_json(base + "|".join(batch))
+        if not d or "entities" not in d:
+            for q in batch:
+                _dates_from_entities(get_json(base + q), out)
+        else:
+            _dates_from_entities(d, out)
+        time.sleep(0.2)
+    return out
+
+
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                      "september", "october", "november", "december"], 1)}
+
+
+def infobox_dates(titles):
+    """Fallback: first date in the 'released' field of the Wikipedia infobox."""
+    import re
+    out = {}
+    for i in range(0, len(titles), 50):
+        params = {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                  "titles": "|".join(titles[i:i + 50]), "format": "json", "formatversion": "2"}
+        d = get_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params))
+        for p in d.get("query", {}).get("pages", []):
+            try:
+                text = p["revisions"][0]["slots"]["main"]["content"]
+            except (KeyError, IndexError):
+                continue
+            m = re.search(r"\|\s*released\s*=(.*?)(?:\n\s*\||\n\}\})", text, re.S | re.I)
+            if not m:
+                continue
+            field, dates = m.group(1), []
+            for y, mo, da in re.findall(r"\{\{\s*(?:film date|start date)[^|}]*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*(?:\|\s*(\d{1,2}))?", field, re.I):
+                dates.append(dt.date(int(y), int(mo), int(da or 1)))
+            for da, mo, y in re.findall(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", field):
+                if mo.lower() in MONTHS: dates.append(dt.date(int(y), MONTHS[mo.lower()], int(da)))
+            for mo, da, y in re.findall(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})", field):
+                if mo.lower() in MONTHS: dates.append(dt.date(int(y), MONTHS[mo.lower()], int(da)))
             if dates:
-                out[q] = min(dates)
+                out[p["title"]] = min(dates)
         time.sleep(0.2)
     return out
 
@@ -89,9 +131,18 @@ def main():
     qid = category_members_with_qid(CATEGORY)
     print(f"{len(qid)} articles in {CATEGORY}")
     rel = release_dates(list(qid.values()))
+    date = {t: rel.get(q) for t, q in qid.items()}
+    missing = [t for t, d in date.items() if d is None]
+    print(f"{len(qid) - len(missing)} dates from Wikidata, {len(missing)} missing", flush=True)
+    fb = infobox_dates(missing)
+    date.update(fb)
+    print(f"{len(fb)} more dates from the infobox", flush=True)
+    end_ok = dt.date.today() - dt.timedelta(days=366)
     rows = []
     for i, (t, q) in enumerate(qid.items()):
-        d = rel.get(q)
+        d = date.get(t)
+        if d is not None and d > end_ok:   # first year not complete yet
+            d = None
         if d is None:
             continue
         rows.append((t, d.isoformat(), views_first_year(t, d)))

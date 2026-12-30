@@ -12,12 +12,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/fetch_films_data.py
+      - run: python scripts/fetch_films_first_year.py
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/films_2024_views_2025.csv
+          git add data/films_2024_first_year.csv
           git commit -m "Update films page-view data" || echo "no changes"
           git pull --rebase
           git push

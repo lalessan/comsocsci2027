@@ -134,37 +134,40 @@ The recording of the live lecture will be posted here after class.
 ::: {.block .activity data-time="30 min · in your group"}
 ### Infinite moments and the big jump
 
-In the lecture we saw that the $k$-th moment of a power law is infinite when $k \ge \alpha$:
-the mean is infinite for $\alpha \le 1$, the variance for $\alpha \le 2$.
-But any real sample has a finite mean and a finite standard deviation. So what does "infinite" look like in data?
-In this exercise you find out, by drawing larger and larger samples and watching the mean and the standard deviation as you add points.
+In the lecture we saw that for some heavy-tailed distributions the mean, or even the variance, is infinite.
+For a power law, the mean is infinite when $\alpha \le 1$, and the variance when $\alpha \le 2$.
+Yet if you take any real dataset, say the Wikipedia views of 3,000 films, and compute its mean and variance, you always
+get a finite number. So what does an infinite mean look like in real data? In this activity you find out with simulations.
 
-**Notation (as in the slides).** Power law (Pareto) with $x_m = 1$: $P(X > x) = x^{-\alpha}$ for $x \ge 1$.
-The `powerlaw` package and many papers use $\alpha + 1$ instead.
+#### Step 0 · Distribution and sample (5 min)
 
-**What you hand in:** the table from Task 2, your answer to Task 3, and 2–3 sentences for Task 4. Work with your group.
+In this activity we keep two things apart.
 
-#### Step 0 · Population and sample (5 min)
+- The **distribution** is the probability model that generates the data. We use three:
+  - Gaussian: $f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-(x-\mu)^2/2\sigma^2}$, with $\mu = 10$ and $\sigma = 2$
+  - Power law: $f(x) = \frac{\alpha\, x_m^\alpha}{x^{\alpha+1}}$ for $x \ge x_m$, with $x_m = 1$
+  - Log-normal: $f(x) = \frac{1}{x\,\sigma\sqrt{2\pi}}\, e^{-(\ln x-\mu)^2/2\sigma^2}$, with $\mu = 0$ and $\sigma = 1.5$
 
-Two words matter in this activity.
+  A distribution has a **mean**, $E[X] = \int x\, f(x)\, dx$, and a **median** $m$, the value with half of the
+  probability on each side: $P(X \le m) = 1/2$. These are fixed numbers. The mean is infinite when the integral diverges.
+- A **sample** is a dataset of $n$ values drawn at random and independently from the distribution. Its
+  **sample mean** $\bar x = \frac{1}{n}\sum_i x_i$ and its **sample median** (the middle value after sorting) are
+  computed from the data. They are always finite, and they change when you draw new values.
 
-- The **population** is the distribution itself: the rule that generates the values. Think of it as all the values you
-  could ever draw. It has a **true mean** and a **true median**. They are fixed numbers, and the true mean can be infinite.
-- A **sample** is the $n$ values you actually drew. Its **sample mean** is $\bar x_n = \frac{1}{n}\sum_{i=1}^n x_i$, and
-  its **sample median** is the middle value. Both are always finite numbers, and they change every time you add a point.
+The sample mean is an estimate of the mean of the distribution. If $E[X]$ is finite, the sample mean gets closer and
+closer to it as $n$ grows (the law of large numbers). If $E[X]$ is infinite, there is nothing for it to get close to.
 
-| | Population (the distribution) | Sample (your data) |
+| | Distribution (the model) | Sample (the data) |
 |---|---|---|
-| What it is | the rule that generates values | $n$ values drawn from it |
-| Mean | true mean, may be infinite | sample mean, always finite |
-| Median | true median | middle value of the sample |
+| What it is | the probability model that generates values | $n$ values drawn from it |
+| Mean | $E[X]$, may be infinite | sample mean $\bar x$, always finite |
+| Median | $m$, with $P(X \le m) = 1/2$ | middle value of the sorted sample |
 | Changes when you draw more points? | no | yes |
 
-When the true mean is finite, the sample mean gets closer and closer to it as $n$ grows. When it is infinite,
-the sample mean has nothing to get close to. Watch both cases below.
+Watch both cases below.
 
 ```{ojs}
-viewof pDist = Inputs.radio(["Gaussian", "Power law"], {value: "Gaussian", label: "Population"})
+viewof pDist = Inputs.radio(["Gaussian", "Power law"], {value: "Gaussian", label: "Distribution"})
 viewof pAlpha = Inputs.range([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
 viewof pDraw = Inputs.button("Draw a new sample")
 ```
@@ -218,7 +221,7 @@ pRun = {
     marks: [
       Plot.areaY(pdf, {x: "x", y: "y", fill: "#58355E", fillOpacity: 0.12}),
       Plot.line(pdf, {x: "x", y: "y", stroke: "#58355E"}),
-      Plot.text(["population: the true distribution"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
+      Plot.text(["distribution: the curve f(x)"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
       Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "bottom-right", dy: -4, fill: "#6f6874", fontSize: 13}),
       Plot.ruleY([0], {stroke: "#bbb"}),
       Plot.dot(dots, {x: "x", y: "y", r: d => d.last ? 6 : 2.5, fill: d => d.last ? "#EC0B43" : "#58355E", fillOpacity: d => d.last ? 1 : 0.45}),
@@ -230,11 +233,11 @@ pRun = {
 ```
 
 ```{ojs}
-md`<span style="color:#58355E">**- - -** true mean</span> &nbsp; <span style="color:#0F8B8D">**- - -** true median</span> &nbsp; (above the line: population) &nbsp;·&nbsp; <span style="color:#58355E">**———** sample mean</span> &nbsp; <span style="color:#0F8B8D">**———** sample median</span> &nbsp; (below: sample)
+md`<span style="color:#58355E">**- - -** mean of the distribution</span> &nbsp; <span style="color:#0F8B8D">**- - -** median of the distribution</span> &nbsp; (above the line) &nbsp;·&nbsp; <span style="color:#58355E">**———** sample mean</span> &nbsp; <span style="color:#0F8B8D">**———** sample median</span> &nbsp; (below the line: the sample)
 
 **n = ${pN}** · newest point (red): ${pSample[pN - 1].toFixed(2)} ·
-sample mean **${d3.mean(pSample.subarray(0, pN)).toFixed(2)}** (true mean ${isFinite(pTrue.mean) ? pTrue.mean.toFixed(2) : "∞"}) ·
-sample median **${d3.median(pSample.subarray(0, pN)).toFixed(2)}** (true median ${pTrue.median.toFixed(2)})`
+sample mean **${d3.mean(pSample.subarray(0, pN)).toFixed(2)}** (distribution mean ${isFinite(pTrue.mean) ? pTrue.mean.toFixed(2) : "∞"}) ·
+sample median **${d3.median(pSample.subarray(0, pN)).toFixed(2)}** (distribution median ${pTrue.median.toFixed(2)})`
 ```
 
 ```{ojs}
@@ -252,14 +255,14 @@ Plot.plot({
 })
 ```
 
-The top plot shows the population (the curve) and your sample (the dots, newest in red). The bottom plot records the
+The top plot shows the distribution (the curve) and your sample (the dots, newest in red). The bottom plot records the
 sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
-Dashed lines are the true values.
+Dashed lines are the mean and median of the distribution.
 
 ::: {.task-box}
-1. With the **Gaussian**, press *Draw a new sample* a few times. How fast do the sample mean and median approach the true values?
+1. With the **Gaussian**, press *Draw a new sample* a few times. How fast do the sample mean and median approach the mean and median of the distribution?
 2. Switch to the **power law** with α = 1.5, then α = 0.8. What happens to the sample mean each time a very large point arrives? And to the median?
-3. For α = 0.8 the true mean is infinite. What does the sample mean do as $n$ grows?
+3. For α = 0.8 the mean of the distribution is infinite. What does the sample mean do as $n$ grows?
 :::
 
 #### Task 1 · Predict (5 min, no computer)

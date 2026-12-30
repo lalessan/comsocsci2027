@@ -323,18 +323,28 @@ The left plot shows the distribution (the curve) and your sample (the dots, newe
 sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
 Dashed lines are the mean and median of the distribution.
 
-#### Challenge 1 · The big jump principle (7 min)
+#### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
 
-In the lecture we saw that a large sum of heavy-tailed values is dominated by its largest term. Here you can watch it
-happen: the last row of the table above shows what share of the sum of all points comes from the single largest point.
+The last row of the table above shows the share of the sum that comes from the largest point. As the sample grows,
+does that share shrink, or does one point keep carrying a big part of the total?
 
 ::: {.task-box}
-**Catch a big jump.** Find a sample of at least 100 points in which one single point makes up more than half of the
-sum of all the points. Try the Gaussian, then the power law with different values of α. Use *Draw a new sample* and
-the slider.
+*Predict first:* for which distributions do you expect the share to shrink as $n$ grows from 100 to 1,000?
 
-*Hand in:* the distribution, α and $n$ where you caught it. What did the sample mean do at that moment, and the
-sample median? Why?
+Then fill in this table, splitting the rows within your group. For each row, draw 5 samples and read the share at
+$n$ = 100 and at $n$ = 1,000 (move the slider). Write down the middle value of the five.
+
+| | share at $n$ = 100 | share at $n$ = 1,000 |
+|---|---|---|
+| Gaussian | | |
+| Power law, α = 2.5 | | |
+| Power law, α = 1.5 | | |
+| Power law, α = 1.0 | | |
+| Power law, α = 0.6 | | |
+
+*Hand in:* the table and two sentences. For which distributions does the largest point's share shrink with $n$, and
+for which does it stay the same? At which α does the behaviour change, and which property from the lecture changes
+at the same α?
 :::
 
 #### The simulation, scaled up
@@ -627,7 +637,7 @@ html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem
 
 Submit, as one short document per group, your answers to the three challenges:
 
-1. **The big jump principle:** where you caught the big jump, and what the mean and the median did.
+1. **The big jump principle:** your table, and your two sentences.
 2. **Infinite moments:** your two values of α, and one sentence on real datasets.
 3. **Data analysis:** your two numbers, and your one-line summary for the journalist.
 

@@ -140,7 +140,7 @@ For a power law, the mean is infinite when $\alpha \le 1$, and the variance when
 Yet if you take any real dataset and compute its mean and variance, you always get a finite number. This is true even
 when the data are well described by a heavy-tailed distribution, as the Wikipedia views of the 3,000 films of 2024 are. So what does an infinite mean look like in real data? In this activity you find out with simulations.
 
-#### Step 0 · Distribution and sample (5 min)
+#### Before you start: distribution and sample (5 min)
 
 In this activity we keep two things apart.
 
@@ -161,7 +161,16 @@ In this activity we keep two things apart.
 The sample mean is an estimate of the mean of the distribution. If $E[X]$ is finite, the sample mean gets closer and
 closer to it as $n$ grows (the law of large numbers). If $E[X]$ is infinite, there is nothing for it to get close to.
 
-Watch both cases below.
+The activity has three challenges. Each one comes with its own interactive figure: read the short introduction,
+play with the figure, then answer the question in the box.
+
+:::: {.challenge}
+#### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
+
+The last row of the table under the figure shows the share of the sum that comes from the largest point. As the sample grows,
+does that share shrink, or does one point keep carrying a big part of the total?
+
+[Interactive figure 1 · Watch a sample grow]{.fig-label}
 
 ```{ojs}
 // Slider with its value written with a decimal point, whatever the browser language
@@ -291,7 +300,7 @@ Plot.plot({
   y: {label: "↑ value", grid: true, type: pDist === "Gaussian" ? "linear" : "log"},
   color: {domain: ["sample mean", "sample median"], range: ["#58355E", "#0F8B8D"]},
   marks: [
-    Plot.line(pRun, {x: "n", y: "value", stroke: "what", strokeWidth: 2}),
+    Plot.line(pRun, {x: "n", y: "value", stroke: "what", z: "what", strokeWidth: 2}),
     isFinite(pTrue.mean) ? Plot.ruleY([pTrue.mean], {stroke: "#58355E", strokeDasharray: "5,4"}) : null,
     Plot.ruleY([pTrue.median], {stroke: "#0F8B8D", strokeDasharray: "5,4"}),
     Plot.dot(pRun.filter(d => d.n === pN), {x: "n", y: "value", fill: "what", r: 4})
@@ -323,11 +332,6 @@ The left plot shows the distribution (the curve) and your sample (the dots, newe
 sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
 Dashed lines are the mean and median of the distribution.
 
-#### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
-
-The last row of the table above shows the share of the sum that comes from the largest point. As the sample grows,
-does that share shrink, or does one point keep carrying a big part of the total?
-
 ::: {.task-box}
 *Predict first:* for which distributions do you expect the share to shrink as $n$ grows from 100 to 1,000?
 
@@ -346,10 +350,18 @@ $n$ = 100 and at $n$ = 1,000 (move the slider). Write down the middle value of t
 for which does it stay the same? At which α does the behaviour change, and which property from the lecture changes
 at the same α?
 :::
+::::
 
-#### The simulation, scaled up
+:::: {.challenge}
+#### Challenge 2 · Infinite moments: how finite is "finite"? (10 min)
 
-This is the bottom plot of Step 0, scaled up. Each line is again one sample growing point by point, now up to
+In the lecture we saw that for a power law the mean is infinite when $\alpha \le 1$, and the variance when
+$\alpha \le 2$. Above these values they are finite, so the sample mean and the sample standard deviation should
+settle as $n$ grows. But how large does $n$ have to be?
+
+[Interactive figure 2 · Many samples, up to 100,000 points]{.fig-label}
+
+This is the right plot of figure 1, scaled up. Each line is again one sample growing point by point, now up to
 100,000 points, and you see several samples at once (one per *seed*, the starting point of the random numbers).
 The left plot is the running sample mean, the right one the running sample standard deviation.
 
@@ -480,14 +492,8 @@ Inputs.table(checkpointTable("std"), {layout: "auto"})
 :::
 :::
 
-#### Challenge 2 · Infinite moments: how finite is "finite"? (10 min)
-
-In the lecture we saw that for a power law the mean is infinite when $\alpha \le 1$, and the variance when
-$\alpha \le 2$. Above these values they are finite, so the sample mean and the sample standard deviation should
-settle as $n$ grows. But how large does $n$ have to be?
-
 ::: {.task-box}
-Use the simulation above with 5 seeds. Call a quantity *settled* when, at $n$ = 100,000, the largest and the smallest
+Use figure 2 with 5 seeds. Call a quantity *settled* when, at $n$ = 100,000, the largest and the smallest
 value across the five seeds differ by less than 10%. Read the values from the tables.
 
 **Find the smallest α for which the mean is settled, and the smallest α for which the standard deviation is settled.**
@@ -501,31 +507,20 @@ like the films below.
 When a moment is infinite, the running value does not converge. It drifts upward, with sudden jumps each time
 an extreme value enters the sample, and different seeds disagree more and more as $N$ grows.
 :::
+::::
 
+:::: {.challenge}
 #### Challenge 3 · What this means for data analysis (8 min)
 
-Page views in 2025 of the English Wikipedia articles in *Category:2024 films*, the same data as in the lecture.
-Below, the films are added one at a time, in a random order (the seed sets the order).
+The data: page views in 2025 of the 2,885 English Wikipedia articles in *Category:2024 films*, the same data as in the
+lecture.
 
 ```{ojs}
 films = FileAttachment("../data/films_2024_views_2025.csv").csv({typed: true})
 viewsAll = films.map(d => +d.views_2025).filter(v => v > 0)
-viewof filmSeeds = rangeEN([1, 10], {step: 1, value: 5, label: "Number of random orders"})
 ```
 
 ```{ojs}
-filmRuns = {
-  const rows = [], n = viewsAll.length;
-  const grid = Array.from(new Set(d3.range(0, 121).map(k => Math.round(10 * Math.pow(n / 10, k / 120))))).filter(v => v <= n);
-  for (let s = 1; s <= filmSeeds; s++) {
-    const x = d3.shuffler(d3.randomLcg(s))(Float64Array.from(viewsAll));
-    const r = running(x, s, grid);
-    // running median on the same grid
-    r.forEach(d => { d.median = d3.median(x.subarray(0, d.n)); });
-    rows.push(...r.map(d => ({...d, seed: `order ${s}`})));
-  }
-  return rows;
-}
 filmStats = {
   const v = Float64Array.from(viewsAll).sort((a, b) => b - a);
   const mean = d3.mean(v), top = Math.ceil(v.length / 100);
@@ -536,32 +531,7 @@ filmStats = {
     belowMean: v.filter(x => x < mean).length / v.length
   };
 }
-filmPlot = (key, label) => Plot.plot({
-  width: 340, height: 260, marginLeft: 60,
-  x: {type: "log", label: "number of films n"},
-  y: {label, grid: true, tickFormat: "s"},
-  color: {range: colors},
-  marks: [Plot.line(filmRuns, {x: "n", y: key, stroke: "seed", strokeWidth: 1.5})]
-})
 ```
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-4}
-```{ojs}
-filmPlot("mean", "running mean of views")
-```
-:::
-::: {.g-col-12 .g-col-md-4}
-```{ojs}
-filmPlot("median", "running median of views")
-```
-:::
-::: {.g-col-12 .g-col-md-4}
-```{ojs}
-filmPlot("std", "running std of views")
-```
-:::
-:::
 
 ```{ojs}
 md`All ${filmStats.n.toLocaleString("en")} films with at least one view:
@@ -575,6 +545,8 @@ The top 1% of films get **${(100 * filmStats.top1share).toFixed(0)}%** of all vi
 
 A journalist writes: *"A 2024 film got, on average, 142,731 Wikipedia views in 2025."* Is that a good summary?
 Below, you can remove the most viewed films one by one and watch what happens to the mean and to the median.
+
+[Interactive figure 3 · Drop the blockbusters]{.fig-label}
 
 ```{ojs}
 viewof dropK = rangeEN([0, 1000], {step: 1, value: 0, label: "Films removed (k)", width: 460})
@@ -607,7 +579,7 @@ Plot.plot({
   color: {domain: ["mean", "median"], range: ["#58355E", "#0F8B8D"]},
   marks: [
     Plot.ruleY([0.5], {stroke: "#EC0B43", strokeDasharray: "5,4"}),
-    Plot.line(dropCurve.filter(d => d.k <= dropK), {x: "k", y: "value", stroke: "what", strokeWidth: 2.5}),
+    Plot.line(dropCurve.filter(d => d.k <= dropK), {x: "k", y: "value", stroke: "what", z: "what", strokeWidth: 2.5}),
     Plot.dot([dropNow.mean, dropNow.median], {x: "k", y: "value", fill: "what", r: 5}),
     Plot.text([0.5], {x: 990, y: d => d, text: () => "half", dy: -8, textAnchor: "end", fill: "#EC0B43", fontSize: 12})
   ]
@@ -632,6 +604,7 @@ html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem
 
 *Hand in:* the two numbers, and the one-line summary of attention to these films that you would give the journalist instead.
 :::
+::::
 
 #### Hand-in
 

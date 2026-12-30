@@ -79,3 +79,8 @@ iframe.slides { width: 100%; aspect-ratio: 16 / 10; border: 1px solid $rule; bor
   border: 1px solid $rule; border-radius: 6px; padding: .1rem .4rem; background: #fff;
 }
 .cell-output-display svg { background: transparent !important; }
+
+/* Challenges inside an activity: one card per challenge, with its own figure */
+.challenge { background: #fff; border: 1px solid $rule; border-radius: 10px; padding: 1rem 1.3rem .4rem; margin: 1.6rem 0; }
+.challenge > h4:first-child, .challenge h4.anchored:first-of-type { margin-top: 0; color: $plum; font-weight: 700; }
+.fig-label { display: block; margin: 1rem 0 .3rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: $muted; font-weight: 600; }

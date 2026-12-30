@@ -142,7 +142,7 @@ For a power law, the mean is infinite when $\alpha \le 1$, and the variance when
 Yet if you take any real dataset and compute its mean and variance, you always get a finite number. This is true even
 when the data are well described by a heavy-tailed distribution, as the Wikipedia views of the 3,000 films of 2024 are. So what does an infinite mean look like in real data? In this activity you find out with simulations.
 
-#### Before you start: distribution and sample (5 min)
+#### Before you start: distribution and sample (3 min)
 
 In this activity we keep two things apart.
 
@@ -545,43 +545,45 @@ value across the five seeds differ by less than 10%. The table under the plots s
 ::::
 
 :::: {.challenge}
-#### Exercise 3 · What this means for data analysis (8 min)
+#### Exercise 3 · Back to real data: the big jump and stable summaries (10 min)
 
-The data: page views in 2025 of the 2,885 English Wikipedia articles in *Category:2024 films*, the same data as in the
-lecture.
+Now a real dataset: the English Wikipedia articles in *Category:2024 films*, with the page views each film got
+in the **365 days after its release** (release dates from Wikidata or the article's infobox; films without one are left out). Counting the same time window for every film
+makes them comparable: a film released in December is not penalised compared to one released in January.
 
 ```{ojs}
-films = FileAttachment("../data/films_2024_views_2025.csv").csv({typed: true})
-viewsAll = films.map(d => +d.views_2025).filter(v => v > 0)
+films = FileAttachment("../data/films_2024_first_year.csv").csv({typed: true})
+filmsRanked = films.map(d => ({title: d.title, views: +d.views_first_year,
+    release: d.release_date instanceof Date ? d.release_date.toISOString().slice(0, 10) : String(d.release_date)}))
+  .filter(d => d.views > 0 && d.release >= "2023-01-01" && d.release <= "2025-12-31").sort((a, b) => b.views - a.views).map((d, i) => ({...d, rank: i + 1}))
+viewsAll = filmsRanked.map(d => d.views)
 ```
 
 ```{ojs}
 filmStats = {
-  const v = Float64Array.from(viewsAll).sort((a, b) => b - a);
-  const mean = d3.mean(v), top = Math.ceil(v.length / 100);
-  return {
-    n: v.length, mean, median: d3.median(v), std: d3.deviation(v), max: v[0],
-    maxTitle: films.find(d => +d.views_2025 === v[0]).title,
-    top1share: d3.sum(v.subarray(0, top)) / d3.sum(v),
-    belowMean: v.filter(x => x < mean).length / v.length
-  };
+  const v = viewsAll, mean = d3.mean(v), top = Math.ceil(v.length / 100);
+  return {n: v.length, mean, median: d3.median(v), max: v[0], maxTitle: filmsRanked[0].title,
+          top1share: d3.sum(v.slice(0, top)) / d3.sum(v), belowMean: v.filter(x => x < mean).length / v.length};
 }
 ```
 
 ```{ojs}
-md`All ${filmStats.n.toLocaleString("en")} films with at least one view:
-mean **${Math.round(filmStats.mean).toLocaleString("en")}** views,
-median **${Math.round(filmStats.median).toLocaleString("en")}**,
-standard deviation **${Math.round(filmStats.std).toLocaleString("en")}**.
-Most viewed: *${filmStats.maxTitle}*, ${filmStats.max.toLocaleString("en")} views.
-The top 1% of films get **${(100 * filmStats.top1share).toFixed(0)}%** of all views;
-**${(100 * filmStats.belowMean).toFixed(0)}%** of films have fewer views than the mean.`
+md`${filmStats.n.toLocaleString("en")} films. Mean **${Math.round(filmStats.mean).toLocaleString("en")}** views,
+median **${Math.round(filmStats.median).toLocaleString("en")}**. Most viewed: *${filmStats.maxTitle}*,
+${filmStats.max.toLocaleString("en")} views. The top 1% of films get **${(100 * filmStats.top1share).toFixed(0)}%**
+of all views, and **${(100 * filmStats.belowMean).toFixed(0)}%** of films have fewer views than the mean.
+
+A journalist writes: *"A 2024 film got, on average, ${Math.round(filmStats.mean).toLocaleString("en")} Wikipedia
+views in its first year."* Is that a good summary? The two parts below help you answer.`
 ```
 
-A journalist writes: *"A 2024 film got, on average, 142,731 Wikipedia views in 2025."* Is that a good summary?
-Below, you can remove the most viewed films one by one and watch what happens to the mean and to the median.
+##### Part A · The big jump in real data
 
-[Interactive figure 3 · Drop the blockbusters]{.fig-label}
+[Interactive figure 3a · Drop the blockbusters]{.fig-label}
+
+On the left, every dot is a film, ranked from the most viewed (rank 1) to the least viewed. Move the slider to
+remove the most viewed films one by one: the removed films turn red. On the right, you see what happens to the mean
+and to the median of the films that are left.
 
 ```{ojs}
 viewof dropK = rangeEN([0, 1000], {step: 1, value: 0, label: "Films removed (k)", width: 460})
@@ -589,7 +591,7 @@ viewof dropK = rangeEN([0, 1000], {step: 1, value: 0, label: "Films removed (k)"
 
 ```{ojs}
 dropCurve = {
-  const v = Float64Array.from(viewsAll).sort((a, b) => b - a), m0 = d3.mean(v), md0 = d3.median(v);
+  const v = Float64Array.from(viewsAll), m0 = d3.mean(v), md0 = d3.median(v);
   const out = []; let sum = d3.sum(v);
   for (let k = 0; k <= 1000; k++) {
     if (k > 0) sum -= v[k - 1];
@@ -605,12 +607,40 @@ dropNow = ({
 ```
 
 ::: {.grid}
-::: {.g-col-12 .g-col-md-7}
+::: {.g-col-12 .g-col-md-6}
+**The films, ranked by views**
+
+```{ojs}
+{
+  const removed = filmsRanked.slice(0, dropK), kept = filmsRanked.slice(dropK);
+  const labels = [filmsRanked[0]].concat(dropK > 1 ? [filmsRanked[dropK - 1]] : []);
+  return Plot.plot({
+    width: 380, height: 320, marginLeft: 60, marginRight: 15,
+    style: {fontSize: "11px"},
+    x: {type: "log", label: "rank →", tickFormat: d => d.toLocaleString("en"), ticks: [1, 10, 100, 1000]},
+    y: {type: "log", label: "↑ views in the first year", grid: true, domain: [1, 4e7],
+        ticks: [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7], tickFormat: d => d >= 1e6 ? `${d / 1e6} million` : d.toLocaleString("en")},
+    marks: [
+      Plot.dot(kept, {x: "rank", y: "views", r: 1.8, fill: "#58355E", fillOpacity: 0.35}),
+      Plot.dot(removed, {x: "rank", y: "views", r: 2.6, fill: "#EC0B43"}),
+      Plot.text(labels, {x: "rank", y: "views", text: d => `${d.rank === 1 ? "" : `no. ${d.rank}: `}${d.title.replace(/ \((\d{4} )?film\)$/, "")}`, dx: 7, dy: d => d.rank === 1 ? -4 : 10,
+                         textAnchor: "start", fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
+      Plot.tip(filmsRanked, Plot.pointer({x: "rank", y: "views",
+        title: d => `${d.title}\nrank ${d.rank}, ${d.views.toLocaleString("en")} views\nreleased ${d.release}`}))
+    ]
+  });
+}
+```
+:::
+::: {.g-col-12 .g-col-md-6}
+**Mean and median of the films left**
+
 ```{ojs}
 Plot.plot({
-  width: 440, height: 280, marginLeft: 50,
+  width: 380, height: 320, marginLeft: 50, marginRight: 15,
+  style: {fontSize: "11px"},
   x: {domain: [0, 1000], label: "k: number of most viewed films removed →"},
-  y: {domain: [0, 1.05], label: "↑ value, as a share of the value for all films", grid: true, tickFormat: "%"},
+  y: {domain: [0, 1.05], label: "↑ share of the value for all films", grid: true, tickFormat: "%"},
   color: {domain: ["mean", "median"], range: ["#58355E", "#0F8B8D"]},
   marks: [
     Plot.ruleY([0.5], {stroke: "#EC0B43", strokeDasharray: "5,4"}),
@@ -621,23 +651,97 @@ Plot.plot({
 })
 ```
 :::
-::: {.g-col-12 .g-col-md-5}
+:::
+
 ```{ojs}
-html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem;margin-top:2rem">
-  <thead><tr><th></th><th style="text-align:right;padding:.15rem .8rem;white-space:nowrap">views, ${dropK} removed</th></tr></thead>
-  <tbody>
-  <tr><td><span style="color:#58355E">●</span> mean</td><td style="text-align:right;padding:.15rem .8rem"><b>${Math.round(dropNow.mean.abs).toLocaleString("en")}</b></td></tr>
-  <tr><td><span style="color:#0F8B8D">●</span> median</td><td style="text-align:right;padding:.15rem .8rem"><b>${Math.round(dropNow.median.abs).toLocaleString("en")}</b></td></tr>
-  <tr><td>films left</td><td style="text-align:right;padding:.15rem .8rem">${(viewsAll.length - dropK).toLocaleString("en")} of ${viewsAll.length.toLocaleString("en")}</td></tr>
-  </tbody></table>`
+html`<table class="table table-sm" style="table-layout:fixed;width:100%;max-width:40rem;margin:.6rem auto 0 auto;font-variant-numeric:tabular-nums">
+  <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+  <thead><tr><th>${dropK.toLocaleString("en")} films removed</th><th>mean</th><th>median</th></tr></thead>
+  <tbody><tr><td>views</td>
+    <td><b>${Math.round(dropNow.mean.abs).toLocaleString("en")}</b></td>
+    <td><b>${Math.round(dropNow.median.abs).toLocaleString("en")}</b></td></tr>
+  <tr><td>share of views removed</td><td colspan="2">${(100 * d3.sum(viewsAll.slice(0, dropK)) / d3.sum(viewsAll)).toFixed(1)}%</td></tr>
+  <tr><td>films left</td><td colspan="2">${(viewsAll.length - dropK).toLocaleString("en")} of ${viewsAll.length.toLocaleString("en")}</td></tr></tbody></table>`
 ```
-:::
-:::
 
 ::: {.task-box}
-**How many of the most viewed films do you have to remove to cut the mean in half? And to cut the median in half?**
+This is Exercise 1 again, now with real films instead of simulated points.
 
-*Hand in:* the two numbers, and the one-line summary of attention to these films that you would give the journalist instead.
+**What share of all views goes to the 10 most viewed films? When you remove them, by how much do the mean and the
+median drop? How many films do you have to remove to cut the mean in half, and the median in half?**
+
+*Hand in:* the numbers, and one sentence: is the big jump principle at work in this dataset?
+:::
+
+##### Part B · Are the mean and the median stable?
+
+[Interactive figure 3b · Resample the films]{.fig-label}
+
+This dataset is one sample of films. To see how much the mean and the median depend on which films happen to be in
+it, we *resample*: draw the same number of films at random from the dataset, with replacement (some
+films appear twice, some not at all), and compute the mean and the median again. Each click draws five resamples,
+like the five seeds in Exercise 2, and the table shows the same difference as there.
+
+```{ojs}
+viewof resampleClick = Inputs.button("Resample the films", {value: 0, reduce: v => v + 1})
+```
+
+```{ojs}
+resamples = {
+  const rng = d3.randomLcg(1000 + resampleClick), n = viewsAll.length, out = [];
+  for (let s = 1; s <= 5; s++) {
+    const x = new Float64Array(n);
+    for (let i = 0; i < n; i++) x[i] = viewsAll[Math.floor(rng() * n)];
+    out.push({s, mean: d3.mean(x), median: d3.median(x)});
+  }
+  return out;
+}
+```
+
+```{ojs}
+{
+  const rows = resamples.flatMap(d => [
+    {what: "mean", s: d.s, rel: d.mean / filmStats.mean},
+    {what: "median", s: d.s, rel: d.median / filmStats.median}]);
+  return Plot.plot({
+    width: 640, height: 150, marginLeft: 70, marginRight: 20,
+    x: {domain: [0.5, 1.5], label: "value in the resample, as a share of the value in the dataset →", tickFormat: "%", grid: true},
+    y: {domain: ["mean", "median"], label: null},
+    color: {domain: ["mean", "median"], range: ["#58355E", "#0F8B8D"]},
+    marks: [
+      Plot.ruleX([1], {stroke: "#999", strokeDasharray: "4,3"}),
+      Plot.dot(rows, {x: d => Math.min(Math.max(d.rel, 0.5), 1.5), y: "what", fill: "what", r: 6, fillOpacity: 0.8})
+    ]
+  });
+}
+```
+
+```{ojs}
+{
+  const row = (key, label) => {
+    const v = resamples.map(d => d[key]), lo = d3.min(v), hi = d3.max(v), diff = (hi - lo) / lo * 100;
+    return html`<tr><td>${label}</td><td>${Math.round(lo).toLocaleString("en")}</td><td>${Math.round(hi).toLocaleString("en")}</td>
+      <td><b>${diff.toLocaleString("en", {maximumFractionDigits: diff < 10 ? 1 : 0})}%</b></td></tr>`;
+  };
+  return html`<table class="table table-sm" style="table-layout:fixed;width:100%;max-width:40rem;margin:.6rem auto 0 auto;font-variant-numeric:tabular-nums">
+    <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+    <thead><tr><th>five resamples</th><th>smallest</th><th>largest</th><th>difference</th></tr></thead>
+    <tbody>${row("mean", "mean")}${row("median", "median")}</tbody></table>`;
+}
+```
+
+::: {.task-box}
+This is Exercise 2 again, now with real data: there are no seeds, but resampling plays the same role.
+
+**Press *Resample the films* a few times. Are the mean and the median stable? How large is the difference across the
+five resamples, compared to what you saw in Exercise 2?**
+
+*Hand in:* the two differences, and three sentences.
+
+1. Are the mean and the median of film views stable? Compare with Exercise 2.
+2. We counted each film's views in the first year after its release, not in a calendar year. Which finding from
+   Part 1 of today's class makes this choice important?
+3. The one-line summary of attention to these films that you would give the journalist instead of the mean.
 :::
 ::::
 

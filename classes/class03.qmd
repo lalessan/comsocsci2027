@@ -241,16 +241,16 @@ viewof pN = {
   return Plot.plot({
     width: 380, height: 320, marginLeft: 10, marginRight: 10,
     x: {type: isG ? "linear" : "log", domain: [isG ? 2 : 1, xMax], label: "value x" + (isG ? "" : " (log scale)")},
-    y: {domain: [-yMax, yMax * 1.1], axis: null},
+    y: {domain: [-yMax * 1.15, yMax * 1.1], axis: null},
     marks: [
       Plot.areaY(pdf, {x: "x", y: "y", fill: "#58355E", fillOpacity: 0.12}),
       Plot.line(pdf, {x: "x", y: "y", stroke: "#58355E"}),
       Plot.text(["distribution: the curve f(x)"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
-      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "bottom-right", dy: -4, fill: "#6f6874", fontSize: 13}),
+      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "bottom-right", dy: -2, fill: "#6f6874", fontSize: 12, fillOpacity: 1, stroke: "#f6f3f7", strokeWidth: 4, paintOrder: "stroke"}),
       Plot.ruleY([0], {stroke: "#bbb"}),
       Plot.dot(dots, {x: "x", y: "y", r: d => d.last ? 6 : 2.5, fill: d => d.last ? "#EC0B43" : "#58355E", fillOpacity: d => d.last ? 1 : 0.45}),
       Plot.ruleX(trueL, {x: "x", stroke: "c", strokeWidth: 2, strokeDasharray: "6,4", y1: 0, y2: yMax * 1.1}),
-      Plot.ruleX(sampL, {x: "x", stroke: "c", strokeWidth: 2.5, y1: -yMax, y2: 0})
+      Plot.ruleX(sampL, {x: "x", stroke: "c", strokeWidth: 2.5, y1: -yMax * 0.95, y2: 0})
     ]
   });
 }

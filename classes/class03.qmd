@@ -116,7 +116,7 @@ correct. The maximum is 4.
   spread from person to person?
 - In the long term, did views go back to the level they had before day d or stay higher? Why do you think that is?
 
-Write your bets, scores and answers in your group's [hand-in notebook](#hand-in).
+Write your bets, scores and answers in your group's [hand-in notebook](#class-hand-in).
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}
@@ -613,7 +613,7 @@ html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem
 
 #### Hand-in
 
-Write your answers to the three challenges in your group's [hand-in notebook](#hand-in).
+Write your answers to the three challenges in your group's [hand-in notebook](#class-hand-in).
 
 ::: {.callout-note collapse="true"}
 ## About the simulation
@@ -647,7 +647,7 @@ box-office success from Wikipedia activity before a film's release. And the stor
 Activity page: coming soon.
 :::
 
-## Hand-in {#hand-in}
+## Hand-in {#class-hand-in}
 
 Each group hands in **one notebook for the whole class**, with your answers to the three activities.
 

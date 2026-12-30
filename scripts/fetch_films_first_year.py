@@ -105,12 +105,20 @@ def infobox_dates(titles):
                 text = p["revisions"][0]["slots"]["main"]["content"]
             except (KeyError, IndexError):
                 continue
-            m = re.search(r"\|\s*released\s*=(.*?)(?:\n\s*\||\n\}\})", text, re.S | re.I)
+            m = re.search(r"\|\s*released\s*=(.*?)(?=\n\s*\|\s*[a-z_ ]+=|\n\}\})", text, re.S | re.I)
             if not m:
                 continue
             field, dates = m.group(1), []
-            for y, mo, da in re.findall(r"\{\{\s*(?:film date|start date)[^|}]*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*(?:\|\s*(\d{1,2}))?", field, re.I):
-                dates.append(dt.date(int(y), int(mo), int(da or 1)))
+            # {{Film date|df=y|2024|7|22|place|2024|7|26|US}}: every year|month|day triple counts
+            for tpl in re.findall(r"\{\{\s*(?:film date|start date)(.*?)\}\}", field, re.S | re.I):
+                parts = [x.strip() for x in tpl.split("|") if "=" not in x]
+                for j in range(len(parts) - 1):
+                    if re.fullmatch(r"\d{4}", parts[j]) and re.fullmatch(r"\d{1,2}", parts[j + 1]):
+                        day = parts[j + 2] if j + 2 < len(parts) and re.fullmatch(r"\d{1,2}", parts[j + 2]) else "1"
+                        try:
+                            dates.append(dt.date(int(parts[j]), int(parts[j + 1]), int(day)))
+                        except ValueError:
+                            pass
             for da, mo, y in re.findall(r"(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})", field):
                 if mo.lower() in MONTHS: dates.append(dt.date(int(y), MONTHS[mo.lower()], int(da)))
             for mo, da, y in re.findall(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})", field):
@@ -127,7 +135,9 @@ def views_first_year(title, start):
     url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
            f"en.wikipedia.org/all-access/user/{t}/daily/{start:%Y%m%d}00/{end:%Y%m%d}00")
     d = get_json(url)
-    return sum(i["views"] for i in d["items"]) if d else 0
+    items = [i for i in (d or {}).get("items", []) if i["views"] > 0]
+    first = f"{items[0]['timestamp'][:4]}-{items[0]['timestamp'][4:6]}-{items[0]['timestamp'][6:8]}" if items else ""
+    return sum(i["views"] for i in items), first   # first: first day with views (about when the article appeared)
 
 
 def main():
@@ -148,14 +158,14 @@ def main():
             d = None
         if d is None:
             continue
-        rows.append((t, d.isoformat(), views_first_year(t, d)))
+        rows.append((t, d.isoformat(), *views_first_year(t, d)))
         time.sleep(0.05)
         if i % 250 == 0:
             print(f"{i}/{len(qid)}", flush=True)
     rows.sort(key=lambda r: -r[2])
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["title", "release_date", "views_first_year"])
+        w.writerow(["title", "release_date", "views_first_year", "first_day_with_views"])
         w.writerows(rows)
     print(f"wrote {OUT}: {len(rows)} films with a release date (of {len(qid)}), "
           f"{sum(r[2] == 0 for r in rows)} with zero views")

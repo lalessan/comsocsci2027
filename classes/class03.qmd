@@ -115,6 +115,8 @@ correct. The maximum is 4.
   Did everyone hear about it at once from the same source, for example the news or a release date, or did it
   spread from person to person?
 - In the long term, did views go back to the level they had before day d or stay higher? Why do you think that is?
+
+Write your bets, scores and answers in your group's [hand-in notebook](#hand-in).
 :::
 
 ## Part 2 · Heavy-tailed distributions {.part}
@@ -611,11 +613,7 @@ html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem
 
 #### Hand-in
 
-Submit, as one short document per group, your answers to the three challenges:
-
-1. **The big jump principle:** your table, and your two sentences.
-2. **Infinite moments:** your two values of α, and one sentence on real datasets.
-3. **Data analysis:** your two numbers, and your one-line summary for the journalist.
+Write your answers to the three challenges in your group's [hand-in notebook](#hand-in).
 
 ::: {.callout-note collapse="true"}
 ## About the simulation
@@ -648,6 +646,16 @@ box-office success from Wikipedia activity before a film's release. And the stor
 
 Activity page: coming soon.
 :::
+
+## Hand-in {#hand-in}
+
+Each group hands in **one notebook for the whole class**, with your answers to the three activities.
+
+1. Open the template: [Open in Colab](https://colab.research.google.com/github/lalessan/comsocsci2027/blob/main/handins/class03-handin.ipynb){.btn-activity} or [download it](../handins/class03-handin.ipynb){download="class03-handin.ipynb"}. In Colab, choose *File → Save a copy in Drive* first.
+2. Fill it in as you go. Text and tables go in the ✍️ cells, and you can paste screenshots of the figures straight into them.
+3. Upload the `.ipynb` file on DTU Learn **before the next class**.
+
+A hand-in counts as complete when every question has a genuine attempt.
 
 ## Reading list
 

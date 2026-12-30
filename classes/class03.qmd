@@ -160,13 +160,6 @@ In this activity we keep two things apart.
 The sample mean is an estimate of the mean of the distribution. If $E[X]$ is finite, the sample mean gets closer and
 closer to it as $n$ grows (the law of large numbers). If $E[X]$ is infinite, there is nothing for it to get close to.
 
-| | Distribution (the model) | Sample (the data) |
-|---|---|---|
-| What it is | the probability model that generates values | $n$ values drawn from it |
-| Mean | $E[X]$, may be infinite | sample mean $\bar x$, always finite |
-| Median | $m$, with $P(X \le m) = 1/2$ | middle value of the sorted sample |
-| Changes when you draw more points? | no | yes |
-
 Watch both cases below.
 
 ```{ojs}
@@ -180,17 +173,6 @@ P_N = 1000
 pSample = { pDraw; return sample(pDist, pAlpha, 1000 + pDraw, P_N); }
 pTrue = pDist === "Gaussian" ? {mean: 10, median: 10}
   : {mean: pAlpha > 1 ? pAlpha / (pAlpha - 1) : Infinity, median: Math.pow(2, 1 / pAlpha)}
-// how many points have been drawn so far: one at a time at first, then faster
-pN = {
-  pSample;
-  let n = 1;
-  while (true) {
-    yield n;
-    if (n >= P_N) return;
-    await Promises.delay(n < 20 ? 400 : 40);
-    n = n < 20 ? n + 1 : Math.min(P_N, n + Math.ceil(n / 40));
-  }
-}
 pRun = {
   const out = []; let s = 0;
   for (let i = 0; i < pN; i++) {
@@ -199,6 +181,40 @@ pRun = {
     if (i < 300 || (i + 1) % 10 === 0) out.push({n: i + 1, value: d3.median(pSample.subarray(0, i + 1)), what: "sample median"});
   }
   return out;
+}
+```
+
+```{ojs}
+viewof pN = {
+  pSample;
+  const form = html`<div style="display:flex;align-items:center;gap:.8rem;margin:.3rem 0 .6rem 0;font-variant-numeric:tabular-nums">
+    <button type="button" class="btn btn-sm btn-outline-secondary" style="width:6rem">▶ Play</button>
+    <input type="range" min="1" max="${P_N}" step="1" value="1" style="flex:1">
+    <span style="width:11rem">n = 1 point drawn</span></div>`;
+  const btn = form.querySelector("button"), range = form.querySelector("input"), out = form.querySelector("span");
+  let timer = null;
+  const set = n => {
+    form.value = n; range.value = n;
+    out.textContent = `n = ${n} point${n > 1 ? "s" : ""} drawn`;
+    form.dispatchEvent(new Event("input", {bubbles: true}));
+  };
+  const stop = () => { clearTimeout(timer); timer = null; btn.textContent = "▶ Play"; };
+  const tick = () => {
+    let n = form.value;
+    if (n >= P_N) { stop(); return; }
+    n = n < 20 ? n + 1 : Math.min(P_N, n + Math.ceil(n / 40));
+    set(n);
+    timer = setTimeout(tick, n < 20 ? 400 : 40);
+  };
+  btn.onclick = () => {
+    if (timer) { stop(); return; }
+    if (form.value >= P_N) set(1);
+    btn.textContent = "❚❚ Pause"; tick();
+  };
+  range.addEventListener("input", e => { e.stopPropagation(); stop(); set(+range.value); });
+  invalidation.then(stop);
+  form.value = 1;
+  return form;
 }
 ```
 
@@ -236,11 +252,22 @@ pRun = {
 ```
 
 ```{ojs}
-md`<span style="color:#58355E">**- - -** mean of the distribution</span> &nbsp; <span style="color:#0F8B8D">**- - -** median of the distribution</span> &nbsp; (above the line) &nbsp;·&nbsp; <span style="color:#58355E">**———** sample mean</span> &nbsp; <span style="color:#0F8B8D">**———** sample median</span> &nbsp; (below the line: the sample)
-
-**n = ${pN}** · newest point (red): ${pSample[pN - 1].toFixed(2)} ·
-sample mean **${d3.mean(pSample.subarray(0, pN)).toFixed(2)}** (distribution mean ${isFinite(pTrue.mean) ? pTrue.mean.toFixed(2) : "∞"}) ·
-sample median **${d3.median(pSample.subarray(0, pN)).toFixed(2)}** (distribution median ${pTrue.median.toFixed(2)})`
+{
+  const item = (c, dash, label) => `<span style="display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap">
+    <svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
+  const xs = pSample.subarray(0, pN), f = v => isFinite(v) ? v.toFixed(2) : "∞";
+  const td = 'style="text-align:right;padding:.15rem .8rem;width:9rem"';
+  const row = 'style="display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-size:.9rem"';
+  return html`<div style="margin-bottom:.8rem"><div ${row}>${item("#58355E", true, "mean of the distribution")}${item("#0F8B8D", true, "median of the distribution")}</div>
+    <div ${row}>${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}</div></div>
+  <table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem">
+    <thead><tr><th></th><th ${td}>sample (n = ${pN})</th><th ${td}>distribution</th></tr></thead>
+    <tbody>
+      <tr><td>mean</td><td ${td}><b>${f(d3.mean(xs))}</b></td><td ${td}>${f(pTrue.mean)}</td></tr>
+      <tr><td>median</td><td ${td}><b>${f(d3.median(xs))}</b></td><td ${td}>${f(pTrue.median)}</td></tr>
+      <tr><td>newest point <span style="color:#EC0B43">●</span></td><td ${td}>${f(xs[pN - 1])}</td><td ${td}></td></tr>
+    </tbody></table>`;
+}
 ```
 
 ```{ojs}

@@ -445,67 +445,89 @@ theory = {
   };
 }
 
-colors = ["#58355E", "#EC0B43", "#0F8B8D", "#EC9A29", "#8A7A8D", "#2E86AB", "#A23B72", "#3B1F2B", "#6A994E", "#BC4749"]
+colors = ["#58355E", "#EC0B43", "#0F8B8D", "#EC9A29", "#6A994E", "#2E86AB", "#A23B72", "#8A7A8D", "#3B1F2B", "#C9A227"]
+seedNames = d3.range(firstSeed, firstSeed + nSeeds).map(s => `seed ${s}`)
+seedColor = name => colors[seedNames.indexOf(name) % colors.length]
+
+// readable numbers: no SI prefixes ("200m"), no scientific notation
+function niceNum(v) {
+  if (v == null || !isFinite(v)) return "–";
+  const a = Math.abs(v);
+  if (a >= 1e9) return (v / 1e9).toLocaleString("en", {maximumSignificantDigits: 3}) + " billion";
+  if (a >= 1e6) return (v / 1e6).toLocaleString("en", {maximumSignificantDigits: 3}) + " million";
+  return v.toLocaleString("en", {maximumSignificantDigits: 3});
+}
+
+// on a log axis: 1, 2, 5, 10, 20, 50, … or only powers of ten when the range is wide
+function logTicks([lo, hi]) {
+  const t = [];
+  for (let k = Math.floor(Math.log10(lo)); k <= Math.ceil(Math.log10(hi)); k++)
+    for (const m of [1, 2, 5]) { const v = m * 10 ** k; if (v >= lo && v <= hi) t.push(v); }
+  if (t.length < 4) return d3.ticks(lo, hi, 5);
+  return t.length > 8 ? t.filter(v => Number.isInteger(Math.log10(v) + 1e-12) || Math.abs(Math.log10(v) - Math.round(Math.log10(v))) < 1e-9) : t;
+}
 
 function momentPlot(key, label) {
   const showTheory = opts.includes("Show theoretical value") && theory[key] !== null;
+  const logY = opts.includes("Log y-axis");
   return Plot.plot({
-    width: 340, height: 280, marginLeft: 55,
-    x: {type: "log", label: "sample size n"},
-    y: {type: opts.includes("Log y-axis") ? "log" : "linear", label, grid: true},
-    color: {range: colors},
+    width: 380, height: 300, marginLeft: 60, marginRight: 30,
+    style: {fontSize: "11px"},
+    x: {type: "log", label: "n: number of points drawn so far →", ticks: [10, 100, 1000, 10000, 100000],
+        tickFormat: d => d.toLocaleString("en")},
+    y: {type: logY ? "log" : "linear", label: `↑ ${label}`, grid: true, tickFormat: niceNum,
+        ticks: logY ? logTicks(d3.extent(runs, d => d[key])) : 5},
+    color: {domain: seedNames, range: seedNames.map((d, i) => colors[i % colors.length])},
     marks: [
-      Plot.line(runs, {x: "n", y: key, stroke: "seed", strokeWidth: 1.5}),
-      showTheory ? Plot.ruleY([theory[key]], {stroke: "black", strokeDasharray: "4,3"}) : null,
-      Plot.ruleX(checkpoints, {stroke: "#ccc"})
+      Plot.line(runs, {x: "n", y: key, stroke: "seed", z: "seed", strokeWidth: 1.6}),
+      showTheory ? Plot.ruleY([theory[key]], {stroke: "black", strokeDasharray: "4,3"}) : null
     ]
   });
 }
+
+```
+
+```{ojs}
+html`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.1rem;font-size:.85rem;margin:.4rem 0 .3rem 0">
+  ${seedNames.map(n => html`<span style="display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap">
+    <svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${seedColor(n)}" stroke-width="2.5"/></svg>${n}</span>`)}
+  ${opts.includes("Show theoretical value") ? html`<span style="display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap">
+    <svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="black" stroke-width="1.5" stroke-dasharray="4,3"/></svg>distribution value</span>` : ""}
+</div>`
 ```
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
 ```{ojs}
-momentPlot("mean", "running mean")
+momentPlot("mean", "sample mean")
 ```
 :::
 ::: {.g-col-12 .g-col-md-6}
 ```{ojs}
-momentPlot("std", "running standard deviation")
+momentPlot("std", "sample standard deviation")
 ```
 :::
 :::
 
 ```{ojs}
-fmt = v => v >= 1e5 ? v.toExponential(2) : v.toPrecision(4)
-checkpointTable = key => d3.groups(runs.filter(d => checkpoints.includes(d.n)), d => d.seed).map(([seed, r]) => {
-  const row = {seed};
-  for (const d of r) row[`N = ${d.n.toLocaleString("en")}`] = fmt(d[key]);
-  return row;
-})
-md`**Values at N = 100, 1,000, 10,000, 100,000** · ${dist}${dist === "Power law" ? `, α = ${alpha}` : ""}`
+spreadTable = {
+  const last = runs.filter(d => d.n === NMAX);
+  const row = (key, label) => {
+    const v = last.map(d => d[key]), lo = d3.min(v), hi = d3.max(v);
+    const diff = (hi - lo) / lo * 100;
+    return html`<tr><td>${label}</td><td>${niceNum(lo)}</td><td>${niceNum(hi)}</td>
+      <td><b>${diff > 1000 ? "> 1,000%" : diff.toLocaleString("en", {maximumFractionDigits: diff < 10 ? 1 : 0}) + "%"}</b></td></tr>`;
+  };
+  return html`<table class="table table-sm" style="table-layout:fixed;width:100%;max-width:40rem;margin:.6rem auto 0 auto;font-variant-numeric:tabular-nums">
+    <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+    <thead><tr><th>at n = 100,000</th><th>smallest</th><th>largest</th><th>difference</th></tr></thead>
+    <tbody>${row("mean", "sample mean")}${row("std", "sample std")}</tbody></table>`;
+}
 ```
-
-::: {.grid}
-::: {.g-col-12 .g-col-md-6}
-**Mean**
-
-```{ojs}
-Inputs.table(checkpointTable("mean"), {layout: "auto"})
-```
-:::
-::: {.g-col-12 .g-col-md-6}
-**Standard deviation**
-
-```{ojs}
-Inputs.table(checkpointTable("std"), {layout: "auto"})
-```
-:::
-:::
 
 ::: {.task-box}
 Use figure 2 with 5 seeds. Call a quantity *settled* when, at $n$ = 100,000, the largest and the smallest
-value across the five seeds differ by less than 10%. Read the values from the tables.
+value across the five seeds differ by less than 10%. The table under the plots shows this difference.
 
 **Find the smallest α for which the mean is settled, and the smallest α for which the standard deviation is settled.**
 

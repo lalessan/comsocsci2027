@@ -169,10 +169,11 @@ play with the figure, then answer the question in the box.
 :::: {.challenge}
 #### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
 
-In the figure below, the left plot shows the distribution (the curve) and your sample (the dots, the newest in red).
-The right plot records the sample mean and median after each new point: reading it from left to right is the same
-as watching the sample grow. Dashed lines are the mean and median of the distribution. Play with it for a minute to
-get familiar with it: switch the distribution, change α, press *Play* and move the slider.
+In the figure below, the left plot shows the distribution (the curve) and a sample of size $n$ (the dots, the newest
+in red). The right plot records the sample mean and median as new points are drawn: reading it from left to right is
+the same as watching the sample grow. Dashed lines are the mean and median of the distribution. Play with it for a
+minute to get familiar with it: switch the distribution, change α to set the parameter of the power law, press
+*Draw a new sample* to draw a different sample, and press *Play* or move the slider to run the simulation.
 
 [Interactive figure 1 · Watch a sample grow]{.fig-label}
 
@@ -351,9 +352,14 @@ $n$ = 100 and at $n$ = 1,000 (move the slider). Write down the middle value of t
 | Power law, α = 1.0 | | |
 | Power law, α = 0.6 | | |
 
-*Hand in:* the table and two sentences. For which distributions does the largest point's share shrink with $n$, and
-for which does it stay the same? At which α does the behaviour change, and which property from the lecture changes
-at the same α?
+*Mean or median?* Set α = 0.6, press *Play* and watch the right plot. When a very large point arrives, what happens
+to the sample mean? And to the sample median?
+
+*Hand in:* the table and three sentences.
+
+1. For which distributions does the largest point's share shrink with $n$, and for which does it stay the same?
+2. At which α does the behaviour change, and which property from the lecture changes at the same α?
+3. Why does one huge point move the sample mean a lot but the sample median hardly at all?
 :::
 ::::
 

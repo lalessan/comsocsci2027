@@ -531,15 +531,15 @@ value across the five seeds differ by less than 10%. The table under the plots s
 
 **Find the smallest α for which the mean is settled, and the smallest α for which the standard deviation is settled.**
 
-*Hand in:* your two values of α, and one sentence on what they mean for a real dataset with a few thousand points,
-like the films below.
+**Both values are larger than the thresholds from the lecture** (the mean is finite for α > 1, the variance for
+α > 2). **Why?** Think back to the largest point's share in Challenge 1.
+
+*Hand in:* your two values of α, and two sentences.
+
+1. Why does a finite mean not settle at 100,000 points when α is close to 1?
+2. What do your two values mean for a real dataset with a few thousand points, like the films below?
 :::
 
-::: {.callout-tip collapse="true"}
-## Hint: what does "keeps moving" look like?
-When a moment is infinite, the running value does not converge. It drifts upward, with sudden jumps each time
-an extreme value enters the sample, and different seeds disagree more and more as $N$ grows.
-:::
 ::::
 
 :::: {.challenge}

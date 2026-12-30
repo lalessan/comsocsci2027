@@ -167,8 +167,10 @@ play with the figure, then answer the question in the box.
 :::: {.challenge}
 #### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
 
-The last row of the table under the figure shows the share of the sum that comes from the largest point. As the sample grows,
-does that share shrink, or does one point keep carrying a big part of the total?
+In the figure below, the left plot shows the distribution (the curve) and your sample (the dots, the newest in red).
+The right plot records the sample mean and median after each new point: reading it from left to right is the same
+as watching the sample grow. Dashed lines are the mean and median of the distribution. Play with it for a minute to
+get familiar with it: switch the distribution, change α, press *Play* and move the slider.
 
 [Interactive figure 1 · Watch a sample grow]{.fig-label}
 
@@ -328,12 +330,13 @@ Plot.plot({
 }
 ```
 
-The left plot shows the distribution (the curve) and your sample (the dots, newest in red). The right plot records the
-sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
-Dashed lines are the mean and median of the distribution.
-
 ::: {.task-box}
-*Predict first:* for which distributions do you expect the share to shrink as $n$ grows from 100 to 1,000?
+We now use the figure to see the big jump principle in practice. The last row of the table under the figure shows
+the share of the sum that comes from the largest point. As the sample grows, does that share shrink, or does one
+point keep carrying a big part of the total?
+
+*Predict first:* for which distributions (Gaussian or power law) do you expect the share to shrink as $n$ grows
+from 100 to 1,000?
 
 Then fill in this table, splitting the rows within your group. For each row, draw 5 samples and read the share at
 $n$ = 100 and at $n$ = 1,000 (move the slider). Write down the middle value of the five.

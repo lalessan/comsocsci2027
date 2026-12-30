@@ -188,7 +188,7 @@ pRun = {
 viewof pN = {
   pSample;
   const form = html`<div style="display:flex;align-items:center;gap:.8rem;margin:.3rem 0 .6rem 0;font-variant-numeric:tabular-nums">
-    <button type="button" class="btn btn-sm btn-outline-secondary" style="width:6rem">▶ Play</button>
+    <button type="button" style="white-space:nowrap;min-width:6.5rem">▶ Play</button>
     <input type="range" min="1" max="${P_N}" step="1" value="1" style="flex:1">
     <span style="width:11rem">n = 1 point drawn</span></div>`;
   const btn = form.querySelector("button"), range = form.querySelector("input"), out = form.querySelector("span");
@@ -218,6 +218,10 @@ viewof pN = {
 }
 ```
 
+:::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+**The distribution and your sample**
+
 ```{ojs}
 {
   const xs = pSample.subarray(0, pN), last = xs[pN - 1];
@@ -234,7 +238,7 @@ viewof pN = {
   const trueL = [{x: pTrue.mean, c: "#58355E"}, {x: pTrue.median, c: "#0F8B8D"}].filter(d => ok(d.x));
   const sampL = [{x: sMean, c: "#58355E"}, {x: sMed, c: "#0F8B8D"}].filter(d => ok(d.x));
   return Plot.plot({
-    width: 720, height: 330, marginLeft: 20, marginRight: 20,
+    width: 380, height: 320, marginLeft: 10, marginRight: 10,
     x: {type: isG ? "linear" : "log", domain: [isG ? 2 : 1, xMax], label: "value x" + (isG ? "" : " (log scale)")},
     y: {domain: [-yMax, yMax * 1.1], axis: null},
     marks: [
@@ -250,6 +254,26 @@ viewof pN = {
   });
 }
 ```
+:::
+::: {.g-col-12 .g-col-md-6}
+**Sample mean and median as n grows**
+
+```{ojs}
+Plot.plot({
+  width: 380, height: 320, marginLeft: 45,
+  x: {domain: [1, P_N], label: "n: number of points drawn so far →"},
+  y: {label: "↑ value", grid: true, type: pDist === "Gaussian" ? "linear" : "log"},
+  color: {domain: ["sample mean", "sample median"], range: ["#58355E", "#0F8B8D"]},
+  marks: [
+    Plot.line(pRun, {x: "n", y: "value", stroke: "what", strokeWidth: 2}),
+    isFinite(pTrue.mean) ? Plot.ruleY([pTrue.mean], {stroke: "#58355E", strokeDasharray: "5,4"}) : null,
+    Plot.ruleY([pTrue.median], {stroke: "#0F8B8D", strokeDasharray: "5,4"}),
+    Plot.dot(pRun.filter(d => d.n === pN), {x: "n", y: "value", fill: "what", r: 4})
+  ]
+})
+```
+:::
+::::
 
 ```{ojs}
 {
@@ -270,22 +294,7 @@ viewof pN = {
 }
 ```
 
-```{ojs}
-Plot.plot({
-  width: 720, height: 240, marginLeft: 50,
-  x: {domain: [1, P_N], label: "n: number of points drawn so far →"},
-  y: {label: "↑ value", grid: true, type: pDist === "Gaussian" ? "linear" : "log"},
-  color: {domain: ["sample mean", "sample median"], range: ["#58355E", "#0F8B8D"], legend: true},
-  marks: [
-    Plot.line(pRun, {x: "n", y: "value", stroke: "what", strokeWidth: 2}),
-    isFinite(pTrue.mean) ? Plot.ruleY([pTrue.mean], {stroke: "#58355E", strokeDasharray: "5,4"}) : null,
-    Plot.ruleY([pTrue.median], {stroke: "#0F8B8D", strokeDasharray: "5,4"}),
-    Plot.dot(pRun.filter(d => d.n === pN), {x: "n", y: "value", fill: "what", r: 4})
-  ]
-})
-```
-
-The top plot shows the distribution (the curve) and your sample (the dots, newest in red). The bottom plot records the
+The left plot shows the distribution (the curve) and your sample (the dots, newest in red). The right plot records the
 sample mean and median **after each new point**: reading it from left to right is the same as watching the sample grow.
 Dashed lines are the mean and median of the distribution.
 

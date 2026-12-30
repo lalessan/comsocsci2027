@@ -292,8 +292,9 @@ Plot.plot({
     <svg width="24" height="10"><line x1="0" x2="24" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
   const xs = pSample.subarray(0, pN), f = v => isFinite(v) ? v.toFixed(2) : "∞";
   const td = 'style="text-align:right;padding:.15rem .8rem;width:9rem;white-space:nowrap"';
-  return html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem">
-    <thead><tr><th></th><th ${td}>sample (n = ${pN})</th><th ${td}>distribution</th></tr></thead>
+  return html`<table style="font-variant-numeric:tabular-nums;table-layout:fixed;width:34rem;max-width:100%;font-size:.95rem">
+    <colgroup><col style="width:16rem"><col style="width:9rem"><col style="width:9rem"></colgroup>
+    <thead><tr><th></th><th ${td}>sample</th><th ${td}>distribution</th></tr></thead>
     <tbody>
       <tr><td>mean</td><td ${td}><b>${f(d3.mean(xs))}</b></td><td ${td}>${f(pTrue.mean)}</td></tr>
       <tr><td>median</td><td ${td}><b>${f(d3.median(xs))}</b></td><td ${td}>${f(pTrue.median)}</td></tr>

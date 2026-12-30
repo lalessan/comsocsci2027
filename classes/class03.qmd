@@ -252,15 +252,16 @@ viewof pN = {
 {
   const item = (c, dash, label) => `<span style="display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap">
     <svg width="24" height="10"><line x1="0" x2="24" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
-  return html`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;font-size:.85rem;margin:.2rem 0 .4rem 0">
-    ${item("#58355E", true, "distribution mean")}${item("#0F8B8D", true, "distribution median")}
-    ${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}</div>`;
+  return html`<div style="display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:.25rem 2rem;font-size:.85rem;margin:.2rem 0 .5rem 0">
+    ${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}
+    ${item("#58355E", true, "distribution mean")}${item("#0F8B8D", true, "distribution median")}</div>`;
 }
 ```
 
 :::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
-**The distribution and your sample**
+**The distribution and your sample**  
+[Curve: the distribution. Dots: the sample.]{style="font-size:.85rem;color:#6f6874"}
 
 ```{ojs}
 {
@@ -284,8 +285,6 @@ viewof pN = {
     marks: [
       Plot.areaY(pdf, {x: "x", y: "y", fill: "#58355E", fillOpacity: 0.12}),
       Plot.line(pdf, {x: "x", y: "y", stroke: "#58355E"}),
-      Plot.text(["distribution: the curve f(x)"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
-      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "right", y: -yMax * 0.075, fill: "#6f6874", fontSize: 12, stroke: "#f6f3f7", strokeWidth: 4, paintOrder: "stroke"}),
       Plot.ruleY([0], {stroke: "#bbb"}),
       Plot.dot(dots, {x: "x", y: "y", r: d => d.last ? 6 : 2.5, fill: d => d.last ? "#EC0B43" : "#58355E", fillOpacity: d => d.last ? 1 : 0.45}),
       Plot.ruleX(trueL, {x: "x", stroke: "c", strokeWidth: 2, strokeDasharray: "6,4", y1: 0, y2: yMax * 1.1}),
@@ -296,7 +295,8 @@ viewof pN = {
 ```
 :::
 ::: {.g-col-12 .g-col-md-6}
-**Sample mean and median as n grows**
+**Sample mean and median as n grows**  
+[Each curve: its value after n points.]{style="font-size:.85rem;color:#6f6874"}
 
 ```{ojs}
 Plot.plot({

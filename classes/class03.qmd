@@ -238,7 +238,7 @@ viewof pN = {
   const xs = pSample.subarray(0, pN), last = xs[pN - 1];
   const sMean = d3.mean(xs), sMed = d3.median(xs);
   const isG = pDist === "Gaussian";
-  const xMax = isG ? 18 : Math.max(50, d3.max(xs) * 1.3);
+  const xMax = isG ? 18 : Math.max(50, d3.max(pSample) * 1.3);  // fixed for the whole sample, so the axis does not jump
   const grid = isG ? d3.range(2, 18.01, 0.05) : d3.range(0, Math.log10(xMax) + 0.001, 0.01).map(e => 10 ** e);
   const pdf = isG ? grid.map(x => ({x, y: Math.exp(-((x - 10) ** 2) / 8) / Math.sqrt(8 * Math.PI)}))
                   : grid.map(x => ({x, y: pAlpha * x ** (-pAlpha - 1)}));

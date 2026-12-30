@@ -1,7 +1,8 @@
 """Build data/films_2024_first_year.csv for class 3.
 
-English Wikipedia articles in Category:2024 films, their release date (earliest
-"publication date", P577, on Wikidata, with at least month precision), and their
+English Wikipedia articles in Category:2024 films, their release date (the earliest
+date in the "released" field of the article's infobox; if there is none, the earliest
+non-deprecated "publication date", P577, on Wikidata, with at least month precision), and their
 page views by people (agent=user, all access) in the 365 days from the release date.
 Only the Python standard library is needed:
 
@@ -59,6 +60,8 @@ def _dates_from_entities(d, out):
     for q, e in (d or {}).get("entities", {}).items():
         dates = []
         for c in e.get("claims", {}).get("P577", []):
+            if c.get("rank") == "deprecated":   # e.g. planned dates that were later postponed
+                continue
             v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
             if not v or v.get("precision", 0) < 10:
                 continue
@@ -130,13 +133,13 @@ def views_first_year(title, start):
 def main():
     qid = category_members_with_qid(CATEGORY)
     print(f"{len(qid)} articles in {CATEGORY}")
-    rel = release_dates(list(qid.values()))
-    date = {t: rel.get(q) for t, q in qid.items()}
-    missing = [t for t, d in date.items() if d is None]
-    print(f"{len(qid) - len(missing)} dates from Wikidata, {len(missing)} missing", flush=True)
-    fb = infobox_dates(missing)
+    # The infobox is what readers see, so it comes first; Wikidata (non-deprecated dates) is the fallback.
+    date = infobox_dates(list(qid))
+    print(f"{len(date)} dates from the infobox", flush=True)
+    rel = release_dates([q for t, q in qid.items() if t not in date])
+    fb = {t: rel[q] for t, q in qid.items() if t not in date and q in rel}
     date.update(fb)
-    print(f"{len(fb)} more dates from the infobox", flush=True)
+    print(f"{len(fb)} more dates from Wikidata", flush=True)
     end_ok = dt.date.today() - dt.timedelta(days=366)
     rows = []
     for i, (t, q) in enumerate(qid.items()):

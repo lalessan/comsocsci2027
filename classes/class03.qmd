@@ -252,8 +252,8 @@ viewof pN = {
 {
   const item = (c, dash, label) => `<span style="display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap">
     <svg width="24" height="10"><line x1="0" x2="24" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
-  return html`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.1rem;font-size:.85rem;margin:.2rem 0 .4rem 0">
-    ${item("#58355E", true, "mean of the distribution")}${item("#0F8B8D", true, "median of the distribution")}
+  return html`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;font-size:.85rem;margin:.2rem 0 .4rem 0">
+    ${item("#58355E", true, "distribution mean")}${item("#0F8B8D", true, "distribution median")}
     ${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}</div>`;
 }
 ```

@@ -219,6 +219,16 @@ viewof pN = {
 }
 ```
 
+```{ojs}
+{
+  const item = (c, dash, label) => `<span style="display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap">
+    <svg width="24" height="10"><line x1="0" x2="24" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
+  return html`<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.1rem;font-size:.85rem;margin:.2rem 0 .4rem 0">
+    ${item("#58355E", true, "mean of the distribution")}${item("#0F8B8D", true, "median of the distribution")}
+    ${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}</div>`;
+}
+```
+
 :::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
 **The distribution and your sample**
@@ -241,12 +251,12 @@ viewof pN = {
   return Plot.plot({
     width: 380, height: 320, marginLeft: 10, marginRight: 10,
     x: {type: isG ? "linear" : "log", domain: [isG ? 2 : 1, xMax], label: "value x" + (isG ? "" : " (log scale)")},
-    y: {domain: [-yMax * 1.15, yMax * 1.1], axis: null},
+    y: {domain: [-yMax, yMax * 1.1], axis: null},
     marks: [
       Plot.areaY(pdf, {x: "x", y: "y", fill: "#58355E", fillOpacity: 0.12}),
       Plot.line(pdf, {x: "x", y: "y", stroke: "#58355E"}),
       Plot.text(["distribution: the curve f(x)"], {frameAnchor: "top-right", fill: "#58355E", fontSize: 13}),
-      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "bottom-right", dy: -2, fill: "#6f6874", fontSize: 12, fillOpacity: 1, stroke: "#f6f3f7", strokeWidth: 4, paintOrder: "stroke"}),
+      Plot.text([`sample: the ${pN} points drawn so far`], {frameAnchor: "right", y: -yMax * 0.075, fill: "#6f6874", fontSize: 12, stroke: "#f6f3f7", strokeWidth: 4, paintOrder: "stroke"}),
       Plot.ruleY([0], {stroke: "#bbb"}),
       Plot.dot(dots, {x: "x", y: "y", r: d => d.last ? 6 : 2.5, fill: d => d.last ? "#EC0B43" : "#58355E", fillOpacity: d => d.last ? 1 : 0.45}),
       Plot.ruleX(trueL, {x: "x", stroke: "c", strokeWidth: 2, strokeDasharray: "6,4", y1: 0, y2: yMax * 1.1}),
@@ -279,13 +289,10 @@ Plot.plot({
 ```{ojs}
 {
   const item = (c, dash, label) => `<span style="display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap">
-    <svg width="30" height="10"><line x1="0" x2="30" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
+    <svg width="24" height="10"><line x1="0" x2="24" y1="5" y2="5" stroke="${c}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6,4"' : ""}/></svg>${label}</span>`;
   const xs = pSample.subarray(0, pN), f = v => isFinite(v) ? v.toFixed(2) : "∞";
   const td = 'style="text-align:right;padding:.15rem .8rem;width:9rem;white-space:nowrap"';
-  const row = 'style="display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-size:.9rem"';
-  return html`<div style="margin-bottom:.8rem"><div ${row}>${item("#58355E", true, "mean of the distribution")}${item("#0F8B8D", true, "median of the distribution")}</div>
-    <div ${row}>${item("#58355E", false, "sample mean")}${item("#0F8B8D", false, "sample median")}</div></div>
-  <table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem">
+  return html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem">
     <thead><tr><th></th><th ${td}>sample (n = ${pN})</th><th ${td}>distribution</th></tr></thead>
     <tbody>
       <tr><td>mean</td><td ${td}><b>${f(d3.mean(xs))}</b></td><td ${td}>${f(pTrue.mean)}</td></tr>

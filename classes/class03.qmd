@@ -136,17 +136,20 @@ The recording of the live lecture will be posted here after class.
 
 In the lecture we saw that for some heavy-tailed distributions the mean, or even the variance, is infinite.
 For a power law, the mean is infinite when $\alpha \le 1$, and the variance when $\alpha \le 2$.
-Yet if you take any real dataset, say the Wikipedia views of 3,000 films, and compute its mean and variance, you always
-get a finite number. So what does an infinite mean look like in real data? In this activity you find out with simulations.
+Yet if you take any real dataset and compute its mean and variance, you always get a finite number. This is true even
+when the data are well described by a heavy-tailed distribution, as the Wikipedia views of the 3,000 films of 2024 are. So what does an infinite mean look like in real data? In this activity you find out with simulations.
 
 #### Step 0 · Distribution and sample (5 min)
 
 In this activity we keep two things apart.
 
 - The **distribution** is the probability model that generates the data. We use three:
-  - Gaussian: $f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-(x-\mu)^2/2\sigma^2}$, with $\mu = 10$ and $\sigma = 2$
-  - Power law: $f(x) = \frac{\alpha\, x_m^\alpha}{x^{\alpha+1}}$ for $x \ge x_m$, with $x_m = 1$
-  - Log-normal: $f(x) = \frac{1}{x\,\sigma\sqrt{2\pi}}\, e^{-(\ln x-\mu)^2/2\sigma^2}$, with $\mu = 0$ and $\sigma = 1.5$
+
+  | Distribution | Density $f(x)$ | Parameters used here |
+  |---|---|---|
+  | Gaussian | $\displaystyle \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$ | $\mu = 10$, $\sigma = 2$ |
+  | Power law | $\displaystyle \frac{\alpha\, x_m^{\alpha}}{x^{\alpha+1}}$ for $x \ge x_m$ | $x_m = 1$, $\alpha$ varies |
+  | Log-normal | $\displaystyle \frac{1}{x\,\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(\ln x-\mu)^2}{2\sigma^2}\right)$ | $\mu = 0$, $\sigma = 1.5$ |
 
   A distribution has a **mean**, $E[X] = \int x\, f(x)\, dx$, and a **median** $m$, the value with half of the
   probability on each side: $P(X \le m) = 1/2$. These are fixed numbers. The mean is infinite when the integral diverges.

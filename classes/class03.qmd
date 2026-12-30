@@ -169,7 +169,7 @@ play with the figure, then answer the question in the box.
 :::: {.challenge}
 #### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
 
-In the figure below, the left plot shows the distribution (the curve) and a sample of size $n$ (the dots, the newest
+In the figure below, the left plot shows the distribution (the curve) and a sample of size $n$ (the dots, the largest
 in red). The right plot records the sample mean and median as new points are drawn: reading it from left to right is
 the same as watching the sample grow. Dashed lines are the mean and median of the distribution. Play with it for a
 minute to get familiar with it: switch the distribution, change α to set the parameter of the power law, press
@@ -274,7 +274,9 @@ viewof pN = {
                   : grid.map(x => ({x, y: pAlpha * x ** (-pAlpha - 1)}));
   const yMax = d3.max(pdf, d => d.y);
   const rng = d3.randomLcg(7);
-  const dots = Array.from(xs, (x, i) => ({x, y: -yMax * (0.15 + 0.7 * rng()), last: i === pN - 1}));
+  const iMax = d3.maxIndex(xs);
+  const dots = Array.from(xs, (x, i) => ({x, y: -yMax * (0.15 + 0.7 * rng()), last: i === iMax}))
+    .sort((a, b) => a.last - b.last);  // largest point drawn on top
   const ok = x => isFinite(x) && x <= xMax;
   const trueL = [{x: pTrue.mean, c: "#58355E"}, {x: pTrue.median, c: "#0F8B8D"}].filter(d => ok(d.x));
   const sampL = [{x: sMean, c: "#58355E"}, {x: sMed, c: "#0F8B8D"}].filter(d => ok(d.x));
@@ -327,7 +329,7 @@ Plot.plot({
     <tbody>
       <tr><td>mean</td><td ${td}><b>${f(d3.mean(xs))}</b></td><td ${td}>${f(pTrue.mean)}</td></tr>
       <tr><td>median</td><td ${td}><b>${f(d3.median(xs))}</b></td><td ${td}>${f(pTrue.median)}</td></tr>
-      <tr><td>newest point <span style="color:#EC0B43">●</span></td><td ${td}>${f(xs[pN - 1])}</td><td ${td}></td></tr>
+      <tr><td>largest point <span style="color:#EC0B43">●</span></td><td ${td}>${f(d3.max(xs))}</td><td ${td}></td></tr>
       <tr><td>largest point ÷ sum of all points</td><td ${td}><b>${(100 * d3.max(xs) / d3.sum(xs)).toFixed(1)}%</b></td><td ${td}></td></tr>
     </tbody></table>`;
 }
@@ -537,7 +539,7 @@ value across the five seeds differ by less than 10%. The table under the plots s
 *Hand in:* your two values of α, and two sentences.
 
 1. Why does a finite mean not settle at 100,000 points when α is close to 1?
-2. What do your two values mean for a real dataset with a few thousand points, like the films below?
+2. What do your two values mean for a real dataset with a few thousand points?
 :::
 
 ::::

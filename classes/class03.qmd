@@ -163,11 +163,11 @@ In this activity we keep two things apart.
 The sample mean is an estimate of the mean of the distribution. If $E[X]$ is finite, the sample mean gets closer and
 closer to it as $n$ grows (the law of large numbers). If $E[X]$ is infinite, there is nothing for it to get close to.
 
-The activity has three challenges. Each one comes with its own interactive figure: read the short introduction,
+The activity has three exercises. Each one comes with its own interactive figure: read the short introduction,
 play with the figure, then answer the question in the box.
 
 :::: {.challenge}
-#### Challenge 1 · The big jump principle: does the largest point stay big? (7 min)
+#### Exercise 1 · The big jump principle: does the largest point stay big? (7 min)
 
 In the figure below, the left plot shows the distribution (the curve) and a sample of size $n$ (the dots, the largest
 in red). The right plot records the sample mean and median as new points are drawn: reading it from left to right is
@@ -366,7 +366,7 @@ to the sample mean? And to the sample median?
 ::::
 
 :::: {.challenge}
-#### Challenge 2 · Infinite moments: how finite is "finite"? (10 min)
+#### Exercise 2 · Infinite moments: how finite is "finite"? (10 min)
 
 In the lecture we saw that for a power law the mean is infinite when $\alpha \le 1$, and the variance when
 $\alpha \le 2$. Above these values they are finite, so the sample mean and the sample standard deviation should
@@ -534,7 +534,7 @@ value across the five seeds differ by less than 10%. The table under the plots s
 **Find the smallest α for which the mean is settled, and the smallest α for which the standard deviation is settled.**
 
 **Both values are larger than the thresholds from the lecture** (the mean is finite for α > 1, the variance for
-α > 2). **Why?** Think back to the largest point's share in Challenge 1.
+α > 2). **Why?** Think back to the largest point's share in Exercise 1.
 
 *Hand in:* your two values of α, and two sentences.
 
@@ -545,7 +545,7 @@ value across the five seeds differ by less than 10%. The table under the plots s
 ::::
 
 :::: {.challenge}
-#### Challenge 3 · What this means for data analysis (8 min)
+#### Exercise 3 · What this means for data analysis (8 min)
 
 The data: page views in 2025 of the 2,885 English Wikipedia articles in *Category:2024 films*, the same data as in the
 lecture.
@@ -643,7 +643,7 @@ html`<table style="font-variant-numeric:tabular-nums;width:auto;font-size:.95rem
 
 #### Hand-in
 
-Write your answers to the three challenges in your group's [hand-in notebook](#class-hand-in).
+Write your answers to the three exercises in your group's [hand-in notebook](#class-hand-in).
 
 ::: {.callout-note collapse="true"}
 ## About the simulation

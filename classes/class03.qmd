@@ -164,8 +164,23 @@ closer to it as $n$ grows (the law of large numbers). If $E[X]$ is infinite, the
 Watch both cases below.
 
 ```{ojs}
+// Slider with its value written with a decimal point, whatever the browser language
+function rangeEN(extent, options = {}) {
+  const r = Inputs.range(extent, options);
+  const num = r.querySelector("input[type=number]");
+  const out = document.createElement("output");
+  const digits = (String(options.step ?? 1).split(".")[1] || "").length;
+  const show = () => out.textContent = (+r.value).toFixed(digits);
+  out.style.cssText = "min-width:3.2rem;font-variant-numeric:tabular-nums;margin-right:.6rem;order:-1";
+  num.style.display = "none"; num.after(out); show();
+  r.addEventListener("input", show);
+  return r;
+}
+```
+
+```{ojs}
 viewof pDist = Inputs.radio(["Gaussian", "Power law"], {value: "Gaussian", label: "Distribution"})
-viewof pAlpha = Inputs.range([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
+viewof pAlpha = rangeEN([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
 viewof pDraw = Inputs.button("Draw a new sample")
 ```
 
@@ -337,9 +352,9 @@ Two things to note when reading these plots:
 
 ```{ojs}
 viewof dist = Inputs.radio(["Gaussian", "Power law", "Log-normal"], {value: "Power law", label: "Distribution"})
-viewof alpha = Inputs.range([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
-viewof nSeeds = Inputs.range([1, 10], {step: 1, value: 5, label: "Number of seeds"})
-viewof firstSeed = Inputs.number({value: 1, label: "First seed", step: 1, min: 1})
+viewof alpha = rangeEN([0.5, 4], {step: 0.1, value: 1.5, label: "α (power law only)"})
+viewof nSeeds = rangeEN([1, 10], {step: 1, value: 5, label: "Number of seeds"})
+viewof firstSeed = rangeEN([1, 100], {step: 1, value: 1, label: "First seed"})
 viewof opts = Inputs.checkbox(["Log y-axis", "Show theoretical value"], {label: "Options", value: ["Log y-axis"]})
 ```
 
@@ -485,7 +500,7 @@ Below, the films are added one at a time, in a random order (the seed sets the o
 ```{ojs}
 films = FileAttachment("../data/films_2024_views_2025.csv").csv({typed: true})
 viewsAll = films.map(d => +d.views_2025).filter(v => v > 0)
-viewof filmSeeds = Inputs.range([1, 10], {step: 1, value: 5, label: "Number of random orders"})
+viewof filmSeeds = rangeEN([1, 10], {step: 1, value: 5, label: "Number of random orders"})
 ```
 
 ```{ojs}
@@ -552,7 +567,7 @@ A journalist writes: *"A 2024 film got, on average, 142,731 Wikipedia views in 2
 Below, you can remove the most viewed films one by one and watch what happens to the mean and to the median.
 
 ```{ojs}
-viewof dropK = Inputs.range([0, 1000], {step: 1, value: 0, label: "Films removed (k)", width: 460})
+viewof dropK = rangeEN([0, 1000], {step: 1, value: 0, label: "Films removed (k)", width: 460})
 ```
 
 ```{ojs}

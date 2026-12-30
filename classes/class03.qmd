@@ -2,6 +2,7 @@
 title: "Patterns of collective attention"
 subtitle: "Class 3"
 echo: false
+code-copy: false
 ---
 
 Each of us pays attention to some news and topics and ignores others. 
@@ -190,7 +191,7 @@ viewof pN = {
   const form = html`<div style="display:flex;align-items:center;gap:.8rem;margin:.3rem 0 .6rem 0;font-variant-numeric:tabular-nums">
     <button type="button" style="white-space:nowrap;min-width:6.5rem">▶ Play</button>
     <input type="range" min="1" max="${P_N}" step="1" value="1" style="flex:1">
-    <span style="width:11rem">n = 1 point drawn</span></div>`;
+    <span style="width:12.5rem;flex:none;white-space:nowrap">n = 1 point drawn</span></div>`;
   const btn = form.querySelector("button"), range = form.querySelector("input"), out = form.querySelector("span");
   let timer = null;
   const set = n => {

@@ -1,12 +1,13 @@
-"""Build data/films_2024_first_year.csv for class 3.
+"""Build data/films_2024.csv for class 3.
 
 English Wikipedia articles in Category:2024 films, their release date (the earliest
 date in the "released" field of the article's infobox; if there is none, the earliest
 non-deprecated "publication date", P577, on Wikidata, with at least month precision), and their
-page views by people (agent=user, all access) in the 365 days from the release date.
+page views by people (agent=user, all access) from 30 days before the release date to 364 days
+after it (395 days: the pre-release interest and the whole first year).
 Only the Python standard library is needed:
 
-    python scripts/fetch_films_first_year.py
+    python scripts/fetch_films_2024.py
 
 It is run by the GitHub Actions workflow "Fetch class 3 data".
 """
@@ -17,7 +18,7 @@ CONTACT = os.environ.get("WIKIMEDIA_CONTACT") or (
     f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}" if "GITHUB_REPOSITORY" in os.environ else "")
 UA = f"comsocsci-course-data/1.0 (teaching material; {CONTACT}) python-urllib"
 CATEGORY = "Category:2024 films"
-OUT = Path(__file__).resolve().parent.parent / "data" / "films_2024_first_year.csv"
+OUT = Path(__file__).resolve().parent.parent / "data" / "films_2024.csv"
 
 
 def get_json(url, tries=8):
@@ -129,8 +130,8 @@ def infobox_dates(titles):
     return out
 
 
-def views_first_year(title, start):
-    end = start + dt.timedelta(days=364)
+def views_window(title, release):
+    start, end = release - dt.timedelta(days=30), release + dt.timedelta(days=364)
     t = urllib.parse.quote(title.replace(" ", "_"), safe="")
     url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
            f"en.wikipedia.org/all-access/user/{t}/daily/{start:%Y%m%d}00/{end:%Y%m%d}00")
@@ -158,14 +159,14 @@ def main():
             d = None
         if d is None:
             continue
-        rows.append((t, d.isoformat(), *views_first_year(t, d)))
+        rows.append((t, d.isoformat(), *views_window(t, d)))
         time.sleep(0.05)
         if i % 250 == 0:
             print(f"{i}/{len(qid)}", flush=True)
     rows.sort(key=lambda r: -r[2])
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["title", "release_date", "views_first_year", "first_day_with_views"])
+        w.writerow(["title", "release_date", "views", "first_day_with_views"])
         w.writerows(rows)
     print(f"wrote {OUT}: {len(rows)} films with a release date (of {len(qid)}), "
           f"{sum(r[2] == 0 for r in rows)} with zero views")

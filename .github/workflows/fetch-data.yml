@@ -12,12 +12,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/fetch_films_first_year.py
+      - run: python scripts/fetch_films_2024.py
+      - run: python scripts/fetch_oscars_2025.py
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/films_2024_first_year.csv
-          git commit -m "Update films page-view data" || echo "no changes"
+          git add data/films_2024.csv data/oscars_2025_nominees.csv data/oscars_2025_daily.csv
+          git commit -m "Update films and Oscar page-view data" || echo "no changes"
           git pull --rebase
           git push

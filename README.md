@@ -26,7 +26,11 @@ quarto preview
 
 ## Data
 
-`data/films_2024_views_2025.csv`: English Wikipedia articles in *Category:2024 films* and their page views by people in 2025.
-Rebuild it with the **Fetch class 3 data** workflow (Actions tab → Run workflow), or `python scripts/fetch_films_data.py`.
+Class 3 uses three files, rebuilt by the **Fetch class 3 data** workflow (Actions tab → Run workflow):
+
+- `data/films_2024.csv`: articles in *Category:2024 films*, release date, and page views from 30 days before release to 364 days after (`scripts/fetch_films_2024.py`).
+- `data/oscars_2025_nominees.csv` and `data/oscars_2025_daily.csv`: nominees of the 97th Academy Awards and their daily page views, September 2024 to May 2025 (`scripts/fetch_oscars_2025.py`).
+
+`data/films_2024_views_2025.csv` (views in calendar 2025, `scripts/fetch_films_data.py`) is the data behind the films figures in the heavy-tails slides.
 
 Solutions to the activities are not kept in this repository.

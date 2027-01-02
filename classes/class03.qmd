@@ -42,6 +42,35 @@ Today has three parts.
 | 2:25 | Live lecture: Bursts and decay | 20 min |
 | 2:45 | Activity: Can attention predict an Oscar? (finish at home) | 15 min |
 
+## Data for today {#data}
+
+We use two datasets of English Wikipedia page views, built for this class. Both count views by people only (no bots),
+on all platforms. The code that builds them is on GitHub, and you can rerun it.
+
+| Dataset | What is in it | Used in |
+|---|---|---|
+| **Films** · [films_2024.csv](../data/films_2024.csv){download="films_2024.csv"} | One row per article in [*Category:2024 films*](https://en.wikipedia.org/wiki/Category:2024_films): release date, first day with views, and total views from 30 days before release to 364 days after. | Activity 2 |
+| **Oscar nominees** · [oscars_2025_nominees.csv](../data/oscars_2025_nominees.csv){download="oscars_2025_nominees.csv"} and [oscars_2025_daily.csv](../data/oscars_2025_daily.csv){download="oscars_2025_daily.csv"} | The films nominated at the 97th Academy Awards (nominations 23 January 2025, ceremony 2 March 2025): categories nominated and won, and daily views from 1 September 2024 to 31 May 2025. | Activity 3 |
+
+::: {.callout-note collapse="true"}
+## How the data were built, and the choices we made
+
+- **Release date:** the earliest date in the *released* field of the article's infobox, which is often a festival
+  premiere. If the infobox has none, the earliest Wikidata publication date (P577). Films with no date are left out.
+- **Window:** every film gets the same window relative to its own release, so that a film released in December is
+  compared fairly with one released in January. It starts one month early because interest often builds before release
+  (trailers, festivals).
+- **Late articles:** some articles were written long after the film came out, so their views are undercounted. The
+  column *first_day_with_views* shows when the article started getting views. We keep these films.
+- **Oscar nominees:** nominations and wins come from Wikidata (P1411 *nominated for* and P166 *award received*, for the
+  97th Academy Awards). For awards to people, such as Best Actress, the film is the one named in the statement.
+
+Code: [fetch_films_2024.py](https://github.com/lalessan/comsocsci2027/blob/main/scripts/fetch_films_2024.py) and
+[fetch_oscars_2025.py](https://github.com/lalessan/comsocsci2027/blob/main/scripts/fetch_oscars_2025.py), run by the
+[Fetch class 3 data](https://github.com/lalessan/comsocsci2027/blob/main/.github/workflows/fetch-data.yml) workflow.
+Page views come from the [Wikimedia pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html).
+:::
+
 ## Part 1 · Findings {.part}
 
 ::: {.block .lecture data-time="35 min"}
@@ -547,13 +576,12 @@ value across the five seeds differ by less than 10%. The table under the plots s
 :::: {.challenge}
 #### Exercise 3 · Back to real data: the big jump and stable summaries (10 min)
 
-Now a real dataset: the English Wikipedia articles in *Category:2024 films*, with the page views each film got
-in the **365 days after its release** (release dates from Wikidata or the article's infobox; films without one are left out). Counting the same time window for every film
-makes them comparable: a film released in December is not penalised compared to one released in January.
+Now real data: the [films dataset](#data), with the Wikipedia page views of each 2024 film from one month before its
+release to one year after.
 
 ```{ojs}
-films = FileAttachment("../data/films_2024_first_year.csv").csv({typed: true})
-filmsRanked = films.map(d => ({title: d.title, views: +d.views_first_year,
+films = FileAttachment("../data/films_2024.csv").csv({typed: true})
+filmsRanked = films.map(d => ({title: d.title, views: +d.views,
     release: d.release_date instanceof Date ? d.release_date.toISOString().slice(0, 10) : String(d.release_date)}))
   .filter(d => d.views > 0 && d.release >= "2023-01-01" && d.release <= "2025-12-31").sort((a, b) => b.views - a.views).map((d, i) => ({...d, rank: i + 1}))
 viewsAll = filmsRanked.map(d => d.views)
@@ -574,7 +602,7 @@ ${filmStats.max.toLocaleString("en")} views. The top 1% of films get **${(100 * 
 of all views, and **${(100 * filmStats.belowMean).toFixed(0)}%** of films have fewer views than the mean.
 
 A journalist writes: *"A 2024 film got, on average, ${Math.round(filmStats.mean).toLocaleString("en")} Wikipedia
-views in its first year."* Is that a good summary? The two parts below help you answer.`
+views around its release."* Is that a good summary? The two parts below help you answer.`
 ```
 
 ##### Part A · The big jump in real data
@@ -618,7 +646,7 @@ dropNow = ({
     width: 380, height: 320, marginLeft: 60, marginRight: 15,
     style: {fontSize: "11px"},
     x: {type: "log", label: "rank →", tickFormat: d => d.toLocaleString("en"), ticks: [1, 10, 100, 1000]},
-    y: {type: "log", label: "↑ views in the first year", grid: true, domain: [1, 4e7],
+    y: {type: "log", label: "↑ views", grid: true, domain: [1, 4e7],
         ticks: [10, 100, 1e3, 1e4, 1e5, 1e6, 1e7], tickFormat: d => d >= 1e6 ? `${d / 1e6} million` : d.toLocaleString("en")},
     marks: [
       Plot.dot(kept, {x: "rank", y: "views", r: 1.8, fill: "#58355E", fillOpacity: 0.35}),
@@ -739,8 +767,8 @@ five resamples, compared to what you saw in Exercise 2?**
 *Hand in:* the two differences, and three sentences.
 
 1. Are the mean and the median of film views stable? Compare with Exercise 2.
-2. We counted each film's views in the first year after its release, not in a calendar year. Which finding from
-   Part 1 of today's class makes this choice important?
+2. We counted each film's views in a window around its release (one month before to one year after), not in a
+   calendar year. Which finding from Part 1 of today's class makes this choice important?
 3. The one-line summary of attention to these films that you would give the journalist instead of the mean.
 :::
 ::::

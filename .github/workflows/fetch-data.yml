@@ -1,6 +1,12 @@
 name: Fetch class 3 data
 on:
   workflow_dispatch:
+    inputs:
+      which:
+        description: "Which data to fetch"
+        type: choice
+        options: [all, films, oscars]
+        default: all
 permissions:
   contents: write
 jobs:
@@ -12,13 +18,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/fetch_films_2024.py
-      - run: python scripts/fetch_oscars_2025.py
+      - if: inputs.which != 'oscars'
+        run: python scripts/fetch_films_2024.py
+      - if: inputs.which != 'films'
+        run: python scripts/fetch_oscars_2025.py
       - name: Commit data
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/films_2024.csv data/oscars_2025_nominees.csv data/oscars_2025_daily.csv
+          git add data/*.csv
           git commit -m "Update films and Oscar page-view data" || echo "no changes"
           git pull --rebase
           git push

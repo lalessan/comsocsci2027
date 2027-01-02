@@ -7,8 +7,9 @@
 
 Nominations and wins come from Wikidata: statements "nominated for" (P1411) and
 "award received" (P166) with the qualifier "statement is subject of" (P805) = 97th Academy
-Awards. For nominations given to people (actors, directors, ...), the film is the qualifier
-"for work" (P1686). Only the Python standard library is needed:
+Awards. For nominations given to people (actors, directors, ...) or songs, the film is the
+qualifier "for work" (P1686). Only films (by their Wikidata "instance of") with an English
+Wikipedia article are kept. Only the Python standard library is needed:
 
     python scripts/fetch_oscars_2025.py
 """
@@ -50,29 +51,48 @@ def ceremony_qid():
 
 
 QUERY = """
-SELECT ?film ?article ?categoryLabel ?won WHERE {
+SELECT ?subject ?work ?category ?won WHERE {
   { ?subject p:P1411 ?st . ?st ps:P1411 ?category ; pq:P805 wd:%(q)s . BIND(false AS ?won) }
   UNION
   { ?subject p:P166 ?st . ?st ps:P166 ?category ; pq:P805 wd:%(q)s . BIND(true AS ?won) }
   OPTIONAL { ?st pq:P1686 ?work . }
-  BIND(COALESCE(?work, ?subject) AS ?film)
-  ?film wdt:P31/wdt:P279* wd:Q11424 .
-  ?article schema:about ?film ; schema:isPartOf <https://en.wikipedia.org/> .
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 """
+# instance-of (P31) values that count as a film
+FILM_CLASSES = {"Q11424", "Q24862", "Q93204", "Q202866", "Q24869", "Q506240", "Q17517379", "Q20667187",
+                "Q112158242", "Q29168811", "Q226730", "Q1259759", "Q18011172"}
 
 
-def nominees(q):
-    url = "https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(QUERY % {"q": q})
-    d = get_json(url)
-    films = defaultdict(lambda: {"nominated": set(), "won": set()})
+def entities(qids, props):
+    out, qids = {}, sorted(set(qids))
+    for i in range(0, len(qids), 50):
+        d = get_json("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&languages=en"
+                     f"&props={props}&ids=" + "|".join(qids[i:i + 50]))
+        out.update((d or {}).get("entities", {}))
+        time.sleep(0.2)
+    return out
+
+
+def nominees(q, film_titles):
+    d = get_json("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(QUERY % {"q": q}))
+    rows = []
     for b in d["results"]["bindings"]:
-        title = urllib.parse.unquote(b["article"]["value"].rsplit("/", 1)[1]).replace("_", " ")
-        cat = b["categoryLabel"]["value"]
-        films[title]["nominated"].add(cat)          # a win is also a nomination
-        if b["won"]["value"] == "true":
-            films[title]["won"].add(cat)
+        subj = b["subject"]["value"].rsplit("/", 1)[1]
+        work = b["work"]["value"].rsplit("/", 1)[1] if "work" in b else None
+        rows.append((work or subj, b["category"]["value"].rsplit("/", 1)[1], b["won"]["value"] == "true"))
+    ent = entities([r[0] for r in rows], "claims|sitelinks")
+    cats = entities([r[1] for r in rows], "labels")
+    films = defaultdict(lambda: {"nominated": set(), "won": set()})
+    for qid, cat, won in rows:
+        e = ent.get(qid, {})
+        title = e.get("sitelinks", {}).get("enwiki", {}).get("title")
+        p31 = {c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") for c in e.get("claims", {}).get("P31", [])}
+        if not title or not (p31 & FILM_CLASSES or title in film_titles):
+            continue
+        label = cats.get(cat, {}).get("labels", {}).get("en", {}).get("value", cat)
+        films[title]["nominated"].add(label)          # a win is also a nomination
+        if won:
+            films[title]["won"].add(label)
     return films
 
 
@@ -86,13 +106,11 @@ def daily(title):
 
 def main():
     q = ceremony_qid()
-    films = nominees(q)
+    fpath = DATA / "films_2024.csv"
+    release = {r["title"]: r["release_date"] for r in csv.DictReader(open(fpath, encoding="utf-8"))} if fpath.exists() else {}
+    films = nominees(q, set(release))
     print(f"97th Academy Awards = {q}: {len(films)} films, "
           f"{sum(len(f['nominated']) for f in films.values())} nominations, {sum(len(f['won']) for f in films.values())} wins")
-    release = {}
-    fpath = DATA / "films_2024.csv"
-    if fpath.exists():
-        release = {r["title"]: r["release_date"] for r in csv.DictReader(open(fpath, encoding="utf-8"))}
     rows, days = [], []
     for t, f in sorted(films.items(), key=lambda kv: (-len(kv[1]["nominated"]), kv[0])):
         series = daily(t)

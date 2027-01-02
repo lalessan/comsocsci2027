@@ -644,6 +644,8 @@ dropNow = ({
 {
   const removed = filmsRanked.slice(0, dropK), kept = filmsRanked.slice(dropK);
   const labels = dropK > 0 ? [filmsRanked[dropK - 1]] : [];   // the last film removed
+  const labelText = d => { const t = `no. ${d.rank}: ${d.title.replace(/ \((\d{4} )?film\)$/, "")}`;
+                           return t.length > 34 ? t.slice(0, 33) + "…" : t; };
   return Plot.plot({
     width: 380, height: 320, marginLeft: 60, marginRight: 15,
     style: {fontSize: "11px"},
@@ -653,8 +655,11 @@ dropNow = ({
     marks: [
       Plot.dot(kept, {x: "rank", y: "views", r: 1.8, fill: "#58355E", fillOpacity: 0.35}),
       Plot.dot(removed, {x: "rank", y: "views", r: 2.6, fill: "#EC0B43"}),
-      Plot.text(labels, {x: "rank", y: "views", text: d => `no. ${d.rank}: ${d.title.replace(/ \((\d{4} )?film\)$/, "")}`, dx: 7, dy: 10,
-                         textAnchor: "start", fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
+      // label to the right of the dot near the top ranks, to the left further down, so it stays inside the plot
+      Plot.text(labels.filter(d => d.rank <= 15), {x: "rank", y: "views", text: labelText, textAnchor: "start", dx: 8, dy: 10,
+                         fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
+      Plot.text(labels.filter(d => d.rank > 15), {x: "rank", y: "views", text: labelText, textAnchor: "end", dx: -8, dy: -8,
+                         fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
       Plot.tip(filmsRanked, Plot.pointer({x: "rank", y: "views",
         title: d => `${d.title}\nrank ${d.rank}, ${d.views.toLocaleString("en")} views\nreleased ${d.release}`}))
     ]

@@ -47,10 +47,13 @@ Today has three parts.
 We use two datasets of English Wikipedia page views, built for this class. Both count views by people only (no bots),
 on all platforms. The code that builds them is on GitHub, and you can rerun it.
 
-| Dataset | What is in it | Used in |
-|---|---|---|
-| **Films** · [films_2024.csv](../data/films_2024.csv){download="films_2024.csv"} | One row per article in [*Category:2024 films*](https://en.wikipedia.org/wiki/Category:2024_films): release date, first day with views, and total views from 30 days before release to 364 days after. | Activity 2 |
-| **Oscar nominees** · [oscars_2025_nominees.csv](../data/oscars_2025_nominees.csv){download="oscars_2025_nominees.csv"} and [oscars_2025_daily.csv](../data/oscars_2025_daily.csv){download="oscars_2025_daily.csv"} | The films nominated at the 97th Academy Awards (nominations 23 January 2025, ceremony 2 March 2025): categories nominated and won, and daily views from 1 September 2024 to 31 May 2025. | Activity 3 |
+- **Films** · [films_2024.csv](../data/films_2024.csv){download="films_2024.csv"} · used in activity 2.
+  One row per article in [*Category:2024 films*](https://en.wikipedia.org/wiki/Category:2024_films): release date,
+  first day with views, and total views from 30 days before release to 364 days after.
+- **Oscar nominees** · [oscars_2025_nominees.csv](../data/oscars_2025_nominees.csv){download="oscars_2025_nominees.csv"}
+  and [oscars_2025_daily.csv](../data/oscars_2025_daily.csv){download="oscars_2025_daily.csv"} · used in activity 3.
+  The 50 films nominated at the 97th Academy Awards (nominations 23 January 2025, ceremony 2 March 2025): the
+  categories each film was nominated in and won, and daily views from 1 September 2024 to 31 May 2025.
 
 ::: {.callout-note collapse="true"}
 ## How the data were built, and the choices we made
@@ -62,8 +65,7 @@ on all platforms. The code that builds them is on GitHub, and you can rerun it.
   (trailers, festivals).
 - **Late articles:** some articles were written long after the film came out, so their views are undercounted. The
   column *first_day_with_views* shows when the article started getting views. We keep these films.
-- **Oscar nominees:** nominations and wins come from Wikidata (P1411 *nominated for* and P166 *award received*, for the
-  97th Academy Awards). For awards to people, such as Best Actress, the film is the one named in the statement.
+- **Oscar nominees:** nominations and wins come from the table in the Wikipedia article [97th Academy Awards](https://en.wikipedia.org/wiki/97th_Academy_Awards), where the winner is listed first in each category. For awards to people or songs, such as Best Actress, the film is the one named next to them.
 
 Code: [fetch_films_2024.py](https://github.com/lalessan/comsocsci2027/blob/main/scripts/fetch_films_2024.py) and
 [fetch_oscars_2025.py](https://github.com/lalessan/comsocsci2027/blob/main/scripts/fetch_oscars_2025.py), run by the
